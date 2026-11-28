@@ -40,7 +40,7 @@ D-015 (stem by ending), D-016 (red-team findings accepted), D-017 (contrast test
 ## Next most valuable step
 Decide what "similar in meaning" is for real LSJ glosses, and build the group labels, because every remaining test design depends on those two.
 
-## Queue
+## Queue:
 1. Meaning-similarity measure for LSJ glosses, fixed without looking at related pairs; measure how often two random words count as similar (criterion 3).
 2. Wiktionary extract ingested twice and joined to LSJ; group labels: inherited etymology, named-language loans, labelled Pre-Greek; coverage of each label (criteria 1, 3; R-002 F2).
 3. Third red-team round: the cluster-counting contrast test, the stem-by-ending unit and its ending list, the amended rules (criterion 4).
