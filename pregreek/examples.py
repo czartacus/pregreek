@@ -109,15 +109,29 @@ def _clean(token: str) -> tuple[str, bool]:
     return unicodedata.normalize("NFC", kept), is_stem
 
 
+def _letters(word: str) -> int:
+    return sum(1 for ch in unicodedata.normalize("NFD", word) if ch.isalpha())
+
+
 def parse_group(text: str) -> list[Form]:
     """Split one printed example group into forms.
 
     Members are separated by "/" or ":". Inside a member, text after the first
     space that starts with a hyphen (a genitive ending such as "-γγος") is
     dropped. Optional letters in parentheses give one form with and one without.
+    A whole form in parentheses after a space, as in "X (Y)", is a further
+    member of the group (red-team finding R-002 F9: these used to be dropped).
     """
     forms: list[Form] = []
+    members: list[str] = []
     for member in re.split(r"[/:]", text):
+        asides = re.findall(r"(?<=\s)\(([^()]*)\)", member)
+        members.append(re.sub(r"(?<=\s)\([^()]*\)", " ", member))
+        for aside in asides:
+            # a single letter in parentheses is a note on a sound, not a form
+            members.extend(w for w in re.split(r"[\s,;]+", aside)
+                           if not w.startswith("-") and _letters(w) >= 2)
+    for member in members:
         member = member.strip()
         if not member:
             continue

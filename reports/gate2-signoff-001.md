@@ -47,3 +47,17 @@ NOT SIGNED OFF as a model of how the author APPLIES them. Compared as whole word
 - The source is the 2007 online version. The 2014 book may differ.
 - The stem comparison is a blunt device (drop up to three final segments). A proper treatment of Greek endings would change the middle row of the table.
 - The check was made by an AI system reading page images. A specialist should repeat it before anything is published.
+
+## Addendum, 2026-11-28: sign-off amended after the second red-team round
+
+The red team checked this sign-off against the source pages (`redteam/R-002.md`, findings 4 to 6). The outcome, after a second encoder re-read each page and I re-read pages 15 and 23:
+
+| Item | Red-team claim | What the page shows | Result |
+|---|---|---|---|
+| 5.4 | An alternation of labial stops with zero or with the vowel u is missing | The section states three interchanges; the one with the lost sound F was encoded only as a labial against `w`. The text itself says F is usually not written, and the examples show it as zero or as the second half of a diphthong | My sign-off missed this. Added as extended rules: labial against zero, and vowel plus labial against the diphthong (15 rules). The stated formula stays literal |
+| 6.5 | The reverse order of consonants is missing | The statement names a stop and a resonant without an order, and the examples show both | Added as literal rules (5) |
+| 6.2 | No short against long `a`; the "short vowel plus two consonants" statement encoded only for equal consonants | Length is stated for i and u; the two-consonant statement is tentative and names no consonants | `a` against long `a` added as extended. The general schema is deliberately NOT spelled out (it would be over 1,000 rules); its printed examples are reachable in two steps with existing rules |
+| 6.1 item 1i | The formula should have long e, not long a | Read at high resolution: the formula is printed with long a. The examples have the Attic-Ionic vowel | No change. Recorded as a limit: these examples are not reproduced |
+| 5.9 / B3 | The rough breathing blocks initial-position rules | No alternation of aspiration is stated or exemplified | No rule added. Recorded as a limit |
+
+The rule list now has 292 rules: 145 literal, 147 extended. The sign-off keeps its limited sense: this is an encoding of what the essay states, checked twice against the pages by agents and by an AI coordinator, not by a specialist.

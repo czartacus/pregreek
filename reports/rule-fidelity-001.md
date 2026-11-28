@@ -1,5 +1,11 @@
 # Rule-encoding fidelity report
 
+> **Correction, 2026-11-28 (red-team round 2, findings 3 and 7).** Two faults in this report, both mine.
+> 1. A pair whose stems became IDENTICAL after trimming was counted as "reproduced by the rules". It is not: no rule is involved, the two words simply share a stem. 30 of the 389 pairs were of this kind. Without them the headline figures fall from 56 / 71 / 75% (literal rules, stems, within 1 / 2 / 3 steps) to 49 / 63 / 68%, and from 89% to 81% with the extended rules.
+> 2. The example parser dropped a whole form printed in parentheses after another form. With the parser corrected there are 431 pairs, not 389.
+>
+> The figures below are left as first published. They are superseded by `reports/permissiveness-001.md`, which measures fidelity again for each way of applying the rules, with both faults corrected. The conclusion drawn from this report stands: whole-word, one-rule comparison reproduces a minority of the author's own examples.
+
 Rule set: `beekes2007` with 140 literal and 131 extended rules.
 
 Each example group in the source was parsed into forms, and every pair of forms in a group was tested.

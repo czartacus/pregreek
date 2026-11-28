@@ -40,3 +40,24 @@ def test_specificity_stays_quiet_for_a_single_class_rule_set():
     result = out["rate"]
     assert result["rej"] / result["n"] <= LIMIT, result
     assert out["min_distinct"] == 19, out
+
+
+@pytest.mark.slow
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="R-002 F1: contrast test over-rejects when one word has several variants")
+def test_r002_f1_contrast_test_with_clustered_variants():
+    """Equal rate of variation in both groups, four variants per varying word.
+
+    The red team measured 38 rejections in 200 lexicons at the 5% level. This
+    test fails (as expected) until the test counts clusters, not pairs.
+    """
+    import random
+
+    from redteam import r002_repro as rt
+
+    def build(s):
+        lex = rt.base_lex(s, 750, 750)
+        return lex, rt.add_variants(lex, random.Random(900 + s), 0.02, 0.02, 4)
+
+    rejected, n = rt.rejections(100, build)
+    assert rejected <= 10, f"{rejected} of {n} rejected at the 5% level"

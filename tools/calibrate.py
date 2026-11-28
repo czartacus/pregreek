@@ -15,6 +15,7 @@ import random
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from pregreek.contrast3 import cluster_contrast_test
 from pregreek.stats import flag_contrast_test, shuffle_test, specificity_test
 from pregreek.synth import CONSONANTS, DEFAULT_TRUE_RULES, VOWELS, SynthConfig, generate
 
@@ -42,15 +43,16 @@ def derive_seed(scenario: str, seed: int, test: str) -> int:
 
 
 def run_one(task: tuple) -> dict:
-    scenario, planted, confound, seed, n_shuffles, do_spec = task
+    scenario, planted, confound, seed, n_shuffles, do_spec, contrast = task
+    contrast_fn = cluster_contrast_test if contrast == "clusters" else flag_contrast_test
     lex = generate(SynthConfig(seed=seed, n_inherited=1200, n_substrate=300, n_clusters=40,
                                cluster_size=4, family_rate=0.1,
                                planted_rate=planted, confound_rate=confound,
                                random_counts=scenario in RANDOM_COUNT_SCENARIOS))
     sh = shuffle_test(lex.entries, DEFAULT_TRUE_RULES, 1, lex.sim, n_shuffles,
                       random.Random(derive_seed(scenario, seed, "shuffle")))
-    ct = flag_contrast_test(lex.entries, DEFAULT_TRUE_RULES, 1, lex.sim, "substrate", n_shuffles,
-                            random.Random(derive_seed(scenario, seed, "contrast")))
+    ct = contrast_fn(lex.entries, DEFAULT_TRUE_RULES, 1, lex.sim, "substrate", n_shuffles,
+                     random.Random(derive_seed(scenario, seed, "contrast")))
     out = {
         "scenario": scenario, "seed": seed,
         "shuffle": {"p": sh.p_value, "n_form_pairs": sh.n_form_pairs,
@@ -106,7 +108,7 @@ def markdown(report: dict, args) -> str:
     lines = [
         "# Calibration report",
         "",
-        f"runs={args.runs}, spec-runs={args.spec_runs}, shuffles={args.shuffles}; "
+        f"contrast test: {args.contrast}; runs={args.runs}, spec-runs={args.spec_runs}, shuffles={args.shuffles}; "
         f"specificity: {SPEC_RULESETS} rule sets, {SPEC_SHUFFLES} shuffles. "
         f"Rejection = p <= {ALPHA}; interval is a 95% Wilson interval.",
         "",
@@ -131,11 +133,13 @@ def main(argv=None) -> None:
     ap.add_argument("--spec-runs", type=int, default=40)
     ap.add_argument("--shuffles", type=int, default=199)
     ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--contrast", choices=("pairs", "clusters"), default="pairs",
+                    help="what the contrast test counts: similar form pairs or clusters of them")
     ap.add_argument("--out", required=True)
     ap.add_argument("--md", required=True)
     args = ap.parse_args(argv)
 
-    tasks = [(name, planted, confound, seed, args.shuffles, seed < args.spec_runs)
+    tasks = [(name, planted, confound, seed, args.shuffles, seed < args.spec_runs, args.contrast)
              for name, planted, confound in SCENARIOS for seed in range(args.runs)]
     if args.jobs > 1:
         with ProcessPoolExecutor(max_workers=args.jobs) as pool:
@@ -145,7 +149,7 @@ def main(argv=None) -> None:
 
     report = summarize(results)
     meta = {"runs": args.runs, "spec_runs": args.spec_runs, "shuffles": args.shuffles,
-            "alpha": ALPHA, "specificity_rulesets": SPEC_RULESETS,
+            "contrast": args.contrast, "alpha": ALPHA, "specificity_rulesets": SPEC_RULESETS,
             "specificity_shuffles": SPEC_SHUFFLES}
     for path in (args.out, args.md):
         Path(path).parent.mkdir(parents=True, exist_ok=True)

@@ -67,3 +67,11 @@ def test_validate_rows(tmp_path):
     )
     errors = validate_rows(bad)
     assert len(errors) >= 5
+
+
+def test_a_whole_form_in_parentheses_is_a_member_of_the_group():
+    # red-team finding R-002 F9: "X (Y)" used to lose Y
+    assert spellings("λόγος (λέγω)") == ["λόγος", "λέγω"]
+    assert spellings("λόγος (λέγω, λογίζομαι) / λύκος") == ["λόγος", "λέγω", "λογίζομαι", "λύκος"]
+    assert spellings("λόγος (-ου)") == ["λόγος"]                 # an ending, not a form
+    assert len(parse_group("λό(γ)ος")) == 2                      # optional letter: still two forms of one member

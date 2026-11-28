@@ -87,6 +87,14 @@ for st in LAB:
     add("5.4", (st,), ("w",))
 add("5.4", ("m",), ("w",))
 add("5.4", ("m",), (), ext=True, name="m/0")
+# T-017 item 1: the section states labial stop / w and m / w; zero and u as the Greek reflex of w are
+# the encoder's extension (the author says w is mostly not written, but only in the m / w paragraph).
+for st in LAB:
+    add("5.4", (st,), (), ext=True, name=f"{st}/0")
+# T-017 round 2: a diphthong is one segment, so labial / u cannot match; vowel + labial against diphthong.
+for v, dip in (("a", "au"), ("e", "eu"), ("o", "ou")):
+    for lab in ("p", "b", "ph", "m"):
+        add("5.4", (v, lab), (dip,), ext=True)
 
 # ---------------------------------------------------------------- 5.5 table
 T55 = [("1a", "p", "p t"), ("1b", "k", "k t"), ("2a", "p", "ps"), ("3b", "k", "s k"),
@@ -183,14 +191,20 @@ for label, x, y in V61:
 # ---------------------------------------------------------------- 6.2
 add("6.2", ("i",), ("ī",))
 add("6.2", ("u",), ("ū",))
+# T-017 item 4: a/ā is not stated (the text names i/u and refers to e/ē, o/ō, already in 6.1): extended.
+add("6.2", ("a",), ("ā",), ext=True)
+CONS62 = ("b", "d", "g", "p", "t", "k", "ph", "th", "kh", "s", "m", "n", "l", "r")
 for v, lv in (("a", "ā"), ("i", "ī"), ("u", "ū")):
     for c in ("s", "l", "m", "n", "r"):
         add("6.2", (v, c, c), (lv, c), ext=True)
+# T-017 round 2: the general schema short + CC / long + C is NOT spelled out (see notes).
 
 # ---------------------------------------------------------------- 6.5
 STOPSET, RESSET = frozenset(STOPS), frozenset({"l", "m", "n", "r"})
 for v in SHORT:
     add("6.5", (), (v,), name=f"+{v} between stop and resonant", after=STOPSET, before=RESSET)
+    # T-017 item 5: "between a stop and a resonant" does not fix the order: both orders are literal.
+    add("6.5", (), (v,), name=f"+{v} between resonant and stop", after=RESSET, before=STOPSET)
     add("6.5", (), (v,), ext=True, name=f"+{v} any position")
 
 
@@ -222,21 +236,21 @@ if __name__ == "__main__":
         "5.1": "none",
         "5.2": "none; stop-plus-voiced/aspirate readings are extended (author says nasal is often followed by voiced stop, aspirate also found)",
         "5.3": "labials not repeated here (author defers them to 5.4); velar rules extended since the author says velar nasal spelling is ambiguous",
-        "5.4": "development of w to b (author's speculation) and reconstruction remarks not encoded; m/0 is an extended reading",
+        "5.4": "development of w to b (author's speculation) and reconstruction remarks not encoded; m/0 is an extended reading; labial/0 and vowel+labial against diphthong are extended readings (T-017); m/0 is extended",
         "5.5": "metathesis explanation (t k to k t) not a stated alternation; no rule where the table is blank (2b, 5a, 7a, 8a, 9-11 labials/velars); 6a, 6b, 3a and tt/st (parenthesised) extended",
         "5.6": "voice-mismatched pairs not stated; labio-velar remark not encoded",
         "5.7": "t/r, th/r extended (heading says dentals, formulas name d and n only); bracketed remark on dental fricative not encoded",
         "5.8": "s/ss and t/tt are only cross-referenced to 5.5 (not duplicated as literal); encoded as extended",
-        "5.9": "s before consonant is B4 (not repeated); extended s/h initial added by coordinator: a form that lost initial s before u is written with h, so the format needs it to relate such a pair (essay states s against zero, not s against h); remarks on a particular p-word and a name not encoded",
+        "5.9": "s before consonant is B4 (not repeated); extended s/h initial added by coordinator: a form that lost initial s before u is written with h, so the format needs it to relate such a pair (essay states s against zero, not s against h); remarks on a particular p-word and a name not encoded; no aspiration alternation is stated or exemplified on pages 13-23, so initial-position vowel rules do not apply to a vowel that follows an initial h (known limit, T-017)",
         "5.10": "uvular explanation not encoded; kh and th initial extended",
         "5.11": "one alternation of a different type (g n against k) is only an example, left out; palatal n, l remark not encoded",
         "5.12": "aspiration shift left out as per card; metathesis not between adjacent segments left out; diphthong and consonant-swap versions are extended; s p / ps and s k / ks are in 5.5, not repeated",
         "5.13": "ps to s p marked with a question mark, left out; sound-change statements encoded as bidirectional alternations",
         "6.1": "1j: the mark under the first vowel is small in the print and was read as an iota subscript (ai-bar against a-bar) by the coordinator after two transcribers disagreed; see-under headings (2a, 2e, 2g, 2h, 3a) not repeated; 6.1.4 (i/u) and 6.1.5 (u/e) duplicate pairs stated at 2c, left out; diphthong summary list duplicates 1f, 1g, 1h, 3f, 3g, 3h, 3i, left out",
-        "6.2": "o/ō and e/ē already stated in 6.1 (3e, 2i), not repeated; a/ā is not encoded as a rule (6.1.1j is āi/ā); short plus double consonant against long plus single is extended and only for equal-consonant pairs because the format cannot state a free consonant cluster",
+        "6.2": "o/ō and e/ē already stated in 6.1 (3e, 2i), not repeated; a/ā is extended (T-017: not stated); short plus double consonant against long plus single is extended for equal consonants only (s l m n r); the general schema, which the source gives tentatively and without limit on the consonants, is deliberately NOT spelled out (T-017 decision: it would swamp the rule list, and the two printed examples are reachable in two steps by a length rule plus the s-plus-stop row of 5.5 or the single/double rule of 5.8)",
         "6.3": "all pairs repeat 6.1 headings; no new rule",
         "6.4": "heading has a question mark and states sequences, not an alternation; left out",
-        "6.5": "vowel not specified by the author: short vowels taken as literal, unrestricted position extended",
+        "6.5": "vowel not specified by the author: short vowels taken as literal, both orders of stop and resonant literal (T-017), unrestricted position extended",
     }
     DESC = {}
     rows = []
@@ -256,4 +270,19 @@ if __name__ == "__main__":
         cell = lit + (" EXT: " + ext if ext else "")
         lines.append(f"| {k} | {PAGE[k]} | {cell} | {len(d['L'])} | {len(d['X'])} | {LEFT[k]} |")
     lines += ["", "Not covered: section 5.14 (excluded by the card)."]
+    AMEND = [
+        "", "## Amendments after R-002 (T-017)", "",
+        "| Item | Section, page | What the source states | What was changed | Rule names |",
+        "|---|---|---|---|---|",
+        "| 1 | 5.4, p. 15 | Three interchanges are stated: labial stop / m, labial stop / w, m / w. The remark that Greek mostly does not write w, so that zero is found, stands in the m / w paragraph only; no labial stop against zero or against u is stated. | Kept the literal rules; added labial/zero as extended. Labial/u cannot match because a diphthong is one segment, so vowel + labial against diphthong (a, e, o with au, eu, ou; labials p, b, ph, m) is extended instead. m/0 already exists as extended (x:5.4 m/0), not literal. | unchanged: 5.4 p/w, b/w, ph/w, m/w, x:5.4 m/0. added: x:5.4 p/0, b/0, ph/0; x:5.4 a p/au, a b/au, a ph/au, a m/au, e p/eu, e b/eu, e ph/eu, e m/eu, o p/ou, o b/ou, o ph/ou, o m/ou |",
+        "| 2 | 5.9 p. 19; also 5.4 p. 15, B3 p. 13 | Only s / zero is stated. No alternation of aspiration is stated or exemplified on pages 13-23: the examples show a rough breathing where the other form has s (5.9) or m (5.4), never two forms differing in breathing alone. | No h/0 rule added. Known limit: initial-position vowel rules do not apply to a vowel after an initial h. | unchanged: x:5.9 s/h |",
+        "| 3 | 6.1 item 1i, p. 21 | The formula is printed with long a against ai (macron on the first letter); checked at 400 dpi. The three examples under it show the Attic-Ionic long e, which is the author's own presentation of long a (6.3 also states ai against long a). 1j is printed as a with a mark below against long a, read as before. | No change: the encoding matches the printed formula and the red team's reading of the formula is not borne out. The examples are not a stated alternation, so no e-bar/ai rule was added. | unchanged: 6.1.1i ā/ai |",
+        "| 4 | 6.2, p. 23 | Stated: long against short i and u is frequent; e/ē and o/ō only mentioned as rare (already 6.1 2i, 3e). a/ā is not stated in the text. Short + CC against long + C is given tentatively, with no restriction to equal consonants and no statement of which consonant remains. | Added x:6.2 a/ā. The general schema is NOT spelled out (decision: for any consonants it would swamp the rule list, and its two printed examples are reachable in two steps by a length rule plus the s-plus-stop row of 5.5 or the single/double rule). The 15 equal-consonant extended rules and literal i/ī, u/ū stay. | added: x:6.2 a/ā. unchanged: 6.2 i/ī, u/ū, x:6.2 V C C/LV C (15) |",
+        "| 5 | 6.5, p. 23 | The place is given as a vowel between a stop and a resonant, in that wording, with no order stated (the examples show both orders, but they are not the basis). | Added the reverse order as literal, since the wording does not fix the order. | added: 6.5 +a, +e, +i, +o, +u between resonant and stop. unchanged: 6.5 +V between stop and resonant, x:6.5 +V any position |",
+        "| 6 | 5.13 item 2, p. 20 | States a to o before a following u. 6.1 1b states a/o with no condition, so 5.13.2 is covered by 6.1.1b (the red team's dead-code remark is right). Both are stated, so the rule is kept. The word 'following' does not say the u is adjacent; the encoded rule needs the u immediately after (the encoder's reading, narrower than the source). | No change; duplication noted. | unchanged: 5.13.2 a/o, 6.1.1b a/o |",
+        "| 7 | B3, p. 13 | B3 defines the prothetic vowel as an initial vowel present or absent, and then says that a varies with o, e, ai (and that o, e, ē, ai interchange with a). The interchange sentences themselves do not say 'word-initial'. The restriction to initial position follows from the definition of the prothetic vowel but is the encoder's reading for the vowel/vowel rules. | No change; noted. | unchanged: B3 a/o, a/e, a/ē, a/ai, o/ai (position initial) |",
+        "",
+        "Noticed, not changed: the 6.1 summary list and 6.3 are consistent with 6.1; 5.13.1 contains one entry (ps to s p) left out as in T-013. No plain error found beyond the above.",
+    ]
+    lines += AMEND
     (ROOT / "rules" / "beekes2007-notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

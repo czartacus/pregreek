@@ -670,6 +670,207 @@
    "left": [
     "p"
    ],
+   "name": "x:5.4 p/0",
+   "position": "any",
+   "right": [],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b"
+   ],
+   "name": "x:5.4 b/0",
+   "position": "any",
+   "right": [],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph"
+   ],
+   "name": "x:5.4 ph/0",
+   "position": "any",
+   "right": [],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "p"
+   ],
+   "name": "x:5.4 a p/au",
+   "position": "any",
+   "right": [
+    "au"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "b"
+   ],
+   "name": "x:5.4 a b/au",
+   "position": "any",
+   "right": [
+    "au"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "ph"
+   ],
+   "name": "x:5.4 a ph/au",
+   "position": "any",
+   "right": [
+    "au"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "m"
+   ],
+   "name": "x:5.4 a m/au",
+   "position": "any",
+   "right": [
+    "au"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e",
+    "p"
+   ],
+   "name": "x:5.4 e p/eu",
+   "position": "any",
+   "right": [
+    "eu"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e",
+    "b"
+   ],
+   "name": "x:5.4 e b/eu",
+   "position": "any",
+   "right": [
+    "eu"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e",
+    "ph"
+   ],
+   "name": "x:5.4 e ph/eu",
+   "position": "any",
+   "right": [
+    "eu"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e",
+    "m"
+   ],
+   "name": "x:5.4 e m/eu",
+   "position": "any",
+   "right": [
+    "eu"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o",
+    "p"
+   ],
+   "name": "x:5.4 o p/ou",
+   "position": "any",
+   "right": [
+    "ou"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o",
+    "b"
+   ],
+   "name": "x:5.4 o b/ou",
+   "position": "any",
+   "right": [
+    "ou"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o",
+    "ph"
+   ],
+   "name": "x:5.4 o ph/ou",
+   "position": "any",
+   "right": [
+    "ou"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o",
+    "m"
+   ],
+   "name": "x:5.4 o m/ou",
+   "position": "any",
+   "right": [
+    "ou"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
    "name": "5.5.1a p/p t",
    "position": "any",
    "right": [
@@ -3645,6 +3846,19 @@
    "after": null,
    "before": null,
    "left": [
+    "a"
+   ],
+   "name": "x:6.2 a/ā",
+   "position": "any",
+   "right": [
+    "ā"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
     "a",
     "s",
     "s"
@@ -3908,6 +4122,32 @@
    "section": "6.5"
   },
   {
+   "after": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "before": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "left": [],
+   "name": "6.5 +a between resonant and stop",
+   "position": "any",
+   "right": [
+    "a"
+   ],
+   "section": "6.5"
+  },
+  {
    "after": null,
    "before": null,
    "left": [],
@@ -3938,6 +4178,32 @@
    ],
    "left": [],
    "name": "6.5 +e between stop and resonant",
+   "position": "any",
+   "right": [
+    "e"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "before": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "left": [],
+   "name": "6.5 +e between resonant and stop",
    "position": "any",
    "right": [
     "e"
@@ -3982,6 +4248,32 @@
    "section": "6.5"
   },
   {
+   "after": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "before": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "left": [],
+   "name": "6.5 +i between resonant and stop",
+   "position": "any",
+   "right": [
+    "i"
+   ],
+   "section": "6.5"
+  },
+  {
    "after": null,
    "before": null,
    "left": [],
@@ -4019,6 +4311,32 @@
    "section": "6.5"
   },
   {
+   "after": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "before": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "left": [],
+   "name": "6.5 +o between resonant and stop",
+   "position": "any",
+   "right": [
+    "o"
+   ],
+   "section": "6.5"
+  },
+  {
    "after": null,
    "before": null,
    "left": [],
@@ -4049,6 +4367,32 @@
    ],
    "left": [],
    "name": "6.5 +u between stop and resonant",
+   "position": "any",
+   "right": [
+    "u"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "before": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "left": [],
+   "name": "6.5 +u between resonant and stop",
    "position": "any",
    "right": [
     "u"

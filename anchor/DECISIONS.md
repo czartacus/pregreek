@@ -97,3 +97,42 @@ Options considered: permute the group labels among words (breaks the difference 
 Chosen because: the third keeps the per-group chance level from the meaning shuffle, so differences in how densely each group's forms sit together are still handled, and it adds exactly the missing variation in counts. It is simple enough to state in two lines of a pre-registration.
 Revisit if: the red team shows the Poisson assumption fails in a way that matters, for example when one word has many variants so that pairs come in clusters.
 Decided by: Claude. Methods change made before any real data was touched. To be confirmed by calibration and a second red-team round.
+
+## D-015 · 2026-11-28 · A third unit of comparison: stem by citation ending
+Context: the rule list fits its author's own examples only when endings are ignored (rule-fidelity-001). The first way of ignoring endings (drop up to three final segments from each word, take the best match, and call a pair "same stem" if any trimming makes them identical) has a hole I found while writing the task card: for a short word it trims away most of the word, so a pair that differs only near the end of the stem counts as "same stem" and is lost, even when the whole words differ by exactly one rule.
+Options considered: (a) keep trimming and add "whole words first" as an exception; (b) give each headword ONE stem by removing its citation ending from a fixed list (nominative singular endings of nouns and adjectives, first person singular present endings of verbs), and compare stems; (c) hand-segment words.
+Chosen because: (b) is a single transparent rule, needs no judgement per word, treats words of the same stem with different endings as distance 0 (ordinary word families are then not counted as variants), and keeps alternations at the end of the stem visible. The list is `pregreek/stem.py`, 31 endings; 96.4% of LSJ headwords end in one of them. Word-building suffixes are deliberately not removed. All three units (whole word, trimming, stem by ending) go into the permissiveness study (T-015) so the choice for the pre-registration rests on measurements, not on this argument.
+Revisit if: fidelity against the source's own examples is clearly worse for (b) than for trimming, or the red team shows a class of headwords where the list misleads.
+Decided by: Claude under Level 2. The list is my reading of standard grammar, not checked by a specialist; the write-up must say so.
+
+## D-016 · 2026-11-28 · Second red-team round accepted (R-002)
+Context: a separate agent attacked the redesigned contrast test, the rule encoding and my sign-off of it, and the rule format with its example parser (T-016).
+What it found, and what was done:
+- F1 (false alarm risk): the contrast test counted pairs, so one word with several variants counted many times; with equal rates and four variants per word it rejected 19% of the time. Repaired by D-017. The old behaviour is kept as a marked known defect in the tests.
+- F2 (false alarm risk, conditional): pairs are counted inside a group only. If the label is spread at random over words and covers most of them, the labelled group looks richer in variants (92% rejections when the label covers 80% of words; 1% when it covers 2%). Not repaired; recorded as a condition of use: the labelled group must be the small one, and both groups' labels must come from the same source with comparable coverage. Goes into the pre-registration (item 9).
+- F3 and F7 (wrong result): my fidelity report counted pairs with identical stems as reproduced, and my parser dropped forms printed in parentheses. Both corrected; the report carries a dated correction; fidelity is measured again in permissiveness-001.
+- F4 to F6 (wrong result / limitation): gaps in the rule encoding. See D-018.
+- F8: trimming endings hides alternations near the end of a word. Agrees with D-015.
+- F9: rewrites cannot chain on one segment. By design (D-013); stated as a property in the pre-registration.
+- F10: power falls with low rates per word, not with small groups as such.
+Could not break: equal rates with a 2% labelled group; a lower rate in the labelled group; graded similarity; few shuffles; denser forms in the labelled group; tables 5.5 and 5.6 of the encoding; agreement of `explain` and `distance`.
+Decided by: Claude under Level 2.
+
+## D-017 · 2026-11-28 · Contrast test, third design: count sets of variants, not pairs
+Context: R-002 F1, foreseen in D-014's "revisit if".
+Options considered: count words that have at least one partner (a set of five still counts five times); model the extra spread with a second parameter (one more thing to estimate from little data); count each connected set of variants once.
+Chosen because: a set of variants of one word is one event, which is what the null's Poisson counts assume. `pregreek/contrast3.py` differs from the second design in that one respect only. Measured (T-018, calibration-003, 200 lexicons per scenario): equal rates with four variants per word, 2 of 100 rejected (was 38 of 200); quiet 4.5%; equal rates with random counts 0.5%; six planted variants in 300 words detected 200 times of 200.
+Revisit if: the similar-and-related graph is dense enough for chance sets to merge with each other (roughly: more than one chance partner per word). That limits the test to groups of a few thousand words under a loose relation; the pre-registration must check this number before the test is run.
+Decided by: Claude. Methods change made before any real data was touched. Supersedes the pair count of D-014.
+
+## D-018 · 2026-11-28 · Rule list amended after R-002; sign-off amended
+Context: the red team checked my Gate 2 sign-off against the pages and found that the labial against F statement of section 5.4 was encoded only as a labial against `w`, although the lost sound shows in Greek as nothing or as the second half of a diphthong. My sign-off missed it.
+What changed (T-017, a second encoder; I re-read pages 15 and 23): 15 extended rules for 5.4; 5 literal rules for the reverse order in 6.5; one extended rule for short against long `a`. I overruled the encoder twice: about 1,100 rules spelling out the tentative "short vowel plus two consonants" schema of 6.2 were removed (unconstrained in the source, and its examples are reachable in two steps already), and an aspiration rule that neither the text nor the examples support was removed. The list now has 292 rules, 145 literal and 147 extended.
+Decided by: Claude, as holder of the sign-off (D-012), with its three conditions kept. `reports/gate2-signoff-001.md` has the addendum.
+
+## D-019 · 2026-11-28 · PROPOSAL for pre-registration item 1: stem by ending, literal rules, one step as primary
+Context: the cost-versus-fidelity study (T-015, `reports/permissiveness-001.md`), 30 synthetic Greek-like lexicons per scenario, ten ways of applying the rule list.
+Options considered: whole words (fooled by ordinary word families in 53% to 93% of lexicons; blind to variants with a changed ending); trimming up to three final sounds (ten times the chance pairs, power 60% to 70%); one stem per word by citation ending (families excluded, false alarms nominal, power 90% to 97%). Within the last: literal or all rules, one or two steps.
+Proposed because: literal rules with one step is the setting closest to what the essay states, has the fewest chance pairs (367 per 1,000 words in these lexicons) and the joint-highest power. The looser three settings are reported beside it as sensitivity checks. Its known cost: it reproduces only 37% of the author's own example pairs, so a null result would not speak to the looser practice.
+Revisit if: a third red-team round breaks the stem-by-ending unit, or the owner prefers a looser primary.
+Decided by: proposed by Claude; the pre-registration assigns this choice to the owner. Not final until the owner agrees or the pre-registration is frozen with it.
