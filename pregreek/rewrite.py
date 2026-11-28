@@ -232,3 +232,100 @@ def dump(rules: RewriteSet, path: str | Path) -> None:
 
 def load(path: str | Path) -> RewriteSet:
     return from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+# ------------------------------------------------------------------ relations
+
+MIN_STEM = 2
+
+
+@dataclass(frozen=True)
+class Relation:
+    """One way of applying a rule set: how many steps, and how much of the ending to ignore.
+
+    rules  the rewrite rules
+    k      two forms are related when their distance is between 1 and k
+    drop   up to this many final segments may be ignored on EACH form before
+           comparing (0 compares whole forms). What is left of a form must
+           keep at least MIN_STEM segments.
+
+    endings  alternative to drop: a list of word endings. Each form is compared
+           by ONE stem: the form without its longest listed ending (see
+           strip_ending). A form with no listed ending is its own stem.
+
+    With drop > 0 the distance of a pair is the LOWEST distance over all the
+    allowed ways of trimming the two forms. If any trimming makes the two
+    stems identical the distance is 0 and the pair is NOT related: the words
+    share a stem, which is ordinary derivation, not an alternation.
+    """
+
+    rules: RewriteSet
+    k: int = 1
+    drop: int = 0
+    endings: tuple[Segments, ...] = ()
+
+    def __post_init__(self) -> None:
+        if self.k < 1:
+            raise ValueError("k must be at least 1")
+        if not 0 <= self.drop <= 4:
+            raise ValueError("drop must be between 0 and 4")
+        if self.endings and self.drop:
+            raise ValueError("give either drop or endings, not both")
+        object.__setattr__(self, "endings", tuple(tuple(e) for e in self.endings))
+        if any(len(e) == 0 for e in self.endings):
+            raise ValueError("an ending cannot be empty")
+
+
+def stems(form: Segments, drop: int) -> list[Segments]:
+    """The form itself and its allowed shortenings, longest first."""
+    form = tuple(form)
+    out = [form]
+    for d in range(1, drop + 1):
+        if len(form) - d >= MIN_STEM:
+            out.append(form[: len(form) - d])
+    return out
+
+
+def strip_ending(form: Segments, endings) -> Segments:
+    """The form without its longest listed ending, keeping at least MIN_STEM segments."""
+    form = tuple(form)
+    best = 0
+    for e in endings:
+        n = len(e)
+        if n > best and len(form) - n >= MIN_STEM and form[len(form) - n:] == tuple(e):
+            best = n
+    return form[: len(form) - best]
+
+
+def relation_stems(form: Segments, relation: Relation) -> list[Segments]:
+    """The stems by which a form is compared under this relation."""
+    if relation.endings:
+        return [strip_ending(form, relation.endings)]
+    return stems(form, relation.drop)
+
+
+def relation_distance(a: Segments, b: Segments, relation: Relation, _index=None) -> int | None:
+    """Lowest distance between any allowed stem of a and any allowed stem of b."""
+    index = _index if _index is not None else _oriented(relation.rules)
+    best: int | None = None
+    for sa in relation_stems(a, relation):
+        for sb in relation_stems(b, relation):
+            d = distance(sa, sb, relation.rules, index)
+            if d is not None and (best is None or d < best):
+                best = d
+                if best == 0:
+                    return 0
+    return best
+
+
+def ref_related_pairs(forms, relation: Relation) -> list[tuple[int, int, int]]:
+    """Reference: all (i, j, distance) with i < j and 1 <= distance <= k. Slow."""
+    index = _oriented(relation.rules)
+    forms = [tuple(f) for f in forms]
+    out = []
+    for i in range(len(forms)):
+        for j in range(i + 1, len(forms)):
+            d = relation_distance(forms[i], forms[j], relation, index)
+            if d is not None and 1 <= d <= relation.k:
+                out.append((i, j, d))
+    return out

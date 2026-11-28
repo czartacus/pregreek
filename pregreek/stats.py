@@ -17,6 +17,7 @@ from collections.abc import Callable, Hashable, Sequence
 from dataclasses import dataclass
 
 from pregreek.model import Entry, OptionalRule, RuleSet
+from pregreek.rewrite import Relation
 from pregreek.rules import form_pairs
 
 Sim = Callable[[int, int], bool]
@@ -56,8 +57,16 @@ def _count_similar(pairs_a: list[int], pairs_b: list[int], meanings: list[int], 
     return sum(1 for i, j in zip(pairs_a, pairs_b) if sim(meanings[i], meanings[j]))
 
 
+def _form_pairs(forms, rules, k: int):
+    """Related form pairs; `rules` may be a format 1 RuleSet or a format 2 Relation (k is then ignored)."""
+    if isinstance(rules, Relation):
+        from pregreek.pairs2 import related_pairs
+        return related_pairs(forms, rules)
+    return form_pairs(forms, rules, k)
+
+
 def _pairs(entries: Sequence[Entry], rules: RuleSet, k: int) -> tuple[list[int], list[int]]:
-    fp = form_pairs([e.segments for e in entries], rules, k)
+    fp = _form_pairs([e.segments for e in entries], rules, k)
     return [p[0] for p in fp], [p[1] for p in fp]
 
 
@@ -262,7 +271,7 @@ def flag_contrast_test(entries: Sequence[Entry], rules: RuleSet, k: int, sim: Si
     n_fl, n_un = len(fl_idx), len(un_idx)
 
     def group_pairs(idx: list[int]) -> tuple[list[int], list[int]]:
-        fp = form_pairs([entries[n].segments for n in idx], rules, k)
+        fp = _form_pairs([entries[n].segments for n in idx], rules, k)
         return [idx[p[0]] for p in fp], [idx[p[1]] for p in fp]
 
     fa, fb = group_pairs(fl_idx)

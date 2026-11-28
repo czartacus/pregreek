@@ -23,3 +23,6 @@ Downloaded files are treated as untrusted input: keep them outside this reposito
 ## Attribution
 
 The lexicon is A Greek-English Lexicon by Henry George Liddell and Robert Scott, revised by Sir Henry Stuart Jones with Roderick McKenzie (Oxford, Clarendon Press, 1940), in the machine-readable text of the Perseus Digital Library, http://www.perseus.tufts.edu/, from https://github.com/PerseusDL/lexica, under CC BY-SA 4.0. Any table derived from it carries the same licence.
+
+## greek_profile.json
+Counts of adjacent sound segments and of citation endings over 109,022 LSJ headwords (main entries, first spelling, lower case). It holds no words, only counts. It is derived from the Perseus LSJ (CC BY-SA 4.0, attribution above) and is used to invent Greek-sounding words for the synthetic lexicons (`pregreek/synth2.py`).
