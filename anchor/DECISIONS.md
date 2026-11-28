@@ -48,3 +48,10 @@ Options considered: wait; build the harness on stand-in material.
 Chosen because: calibration only needs a known truth. The stand-in rule set (stops by place, two vowel pairs, three optional segments) is generic and encodes nothing from any publication.
 Revisit if: never for the harness. The real rule list enters only at Phase 2.
 Decided by: Claude, reversible.
+
+## D-008 · 2026-11-28 · Red-team findings accepted; two tests withdrawn pending redesign
+Context: red-team report R-001 found no wrong results in the engine but six false-alarm risks in the statistical design. The coordinator re-ran the two most serious (F1, F2) and confirmed them: the flag contrast rejects about a third of the time when both groups vary at the same rate, and the specificity test rejects about a fifth of the time for a single-class rule set.
+Options considered: patch the two tests now; record the findings as failing-by-design tests and redesign with care.
+Chosen because: these are methods changes. They need a design, a calibration and a second red-team round, not a quick patch. Until then `flag_contrast_test` and `specificity_test` are not valid instruments, and `shuffle_test` is descriptive only. No real data has been touched, so nothing is contaminated.
+Revisit if: never; this is a record. The fixes get their own entries.
+Decided by: Claude. Tracked by `tests/acceptance/test_known_defects.py`, which must start passing when the fixes land.
