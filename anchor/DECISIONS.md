@@ -27,3 +27,24 @@ Options considered: push a feature branch first (it would become the default bra
 Chosen because: simplest correct start. All later work goes on branches with pull requests.
 Revisit if: never; one-off.
 Decided by: Claude, reversible.
+
+## D-005 · 2026-11-28 · "Do what we can without books or permission" read conservatively
+Context: the owner replied to five open questions with one line. "Permission" could mean third parties' or the owner's own.
+Options considered: treat it as a yes to downloading open data and merging; treat it as "proceed only where nothing needs anyone's say".
+Chosen because: the second reading is safe under both meanings. So: no downloads, no merging, no contact with the dataset project, nothing taken from the copyrighted books. Work proceeds on the harness with invented data.
+Revisit if: the owner answers the open questions.
+Decided by: Claude under Level 1, stated to the owner at the time.
+
+## D-006 · 2026-11-28 · The relation between forms is defined by pregreek/reference.py
+Context: every statistic depends on what counts as "two forms related by the rules". It needs one definition that cheap agents cannot quietly change.
+Options considered: transitive closure of alternations (any number of steps; very permissive); a step-limited alignment with class substitutions and gaps for optional segments.
+Chosen because: the step-limited alignment makes permissiveness an explicit number (k), is symmetric, and is simple enough to serve as a slow reference that production code is tested against.
+Revisit if: the real rule list needs rule types this format cannot express (for example metathesis, alternating suffixes, or left-hand contexts). That is expected and must be settled before the pre-registration freeze.
+Decided by: Claude; to be confirmed by the owner at Gate 2.
+
+## D-007 · 2026-11-28 · Harness rules and lexicons are invented
+Context: the rule list is in copyright and not yet available.
+Options considered: wait; build the harness on stand-in material.
+Chosen because: calibration only needs a known truth. The stand-in rule set (stops by place, two vowel pairs, three optional segments) is generic and encodes nothing from any publication.
+Revisit if: never for the harness. The real rule list enters only at Phase 2.
+Decided by: Claude, reversible.
