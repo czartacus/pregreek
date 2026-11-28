@@ -1,0 +1,64 @@
+# Merges the parts of an EARLIER study run again and pushes the result to a
+# branch, results/run-<run id>. Useful when a run's artifacts cannot be
+# downloaded where they are needed, or when the merge job failed for a reason
+# unrelated to the parts.
+#
+# Start it from the Actions tab with the run id, or push a branch named
+# collect/<run id>.
+name: collect
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Id of the study run whose parts to merge"
+        required: true
+  push:
+    branches: ["collect/**"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Work out the run id
+        env:
+          FROM_INPUT: ${{ inputs.run_id }}
+          FROM_BRANCH: ${{ github.ref_name }}
+        run: |
+          id="${FROM_INPUT:-${FROM_BRANCH#collect/}}"
+          case "$id" in ''|*[!0-9]*) echo "not a run id: $id"; exit 1;; esac
+          echo "SOURCE_RUN=$id" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-*
+          path: raw
+          merge-multiple: true
+          run-id: ${{ env.SOURCE_RUN }}
+          github-token: ${{ github.token }}
+      - name: Merge the parts
+        run: |
+          python -m tools.permissiveness --merge raw/raw-*.json --out permissiveness.json --md permissiveness.md
+          cat permissiveness.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the result to a branch
+        # The coordinator's workspace can reach GitHub but not the artifact store,
+        # so the result is also pushed to its own branch, results/run-<run id>.
+        env:
+          DEST: results/run-${{ env.SOURCE_RUN }}
+        run: |
+          mkdir -p "/tmp/out/study-$SOURCE_RUN"
+          cp -r permissiveness.json permissiveness.md raw "/tmp/out/study-$SOURCE_RUN/"
+          git switch --orphan "$DEST"
+          git clean -fdxq
+          cp -r /tmp/out/. .
+          git add "study-$SOURCE_RUN"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Study result of workflow run $SOURCE_RUN"
+          git push origin "$DEST"
