@@ -36,8 +36,10 @@ Assumptions made (correct me if wrong):
 Cannot reach from the workspace (only GitHub is reachable):
 - kaikki.org, archive.org, zenodo.org, wiktionary.org, dumps.wikimedia.org.
 
+Received from the owner (2026-11-28): the Wiktionary Ancient Greek extract, as an attachment. First profile in `reports/wiktionary-001.md`: about 2,200 LSJ words with an Indo-European etymology, about 1,500 labelled Pre-Greek, about 350 borrowed from a named language. Not yet properly ingested.
+
 Waiting for the owner:
-1. Wiktionary's Ancient Greek extract from kaikki.org (390 MB JSONL, link in `data/sources.csv`). It carries etymology labels per word, which is the best open candidate for the group label the contrast test needs. Options: owner downloads it, gzips it and puts it in this repository on a branch or as a release file / skip it and look for another label source. Recommended: the first.
+1. An in-app approval for one web fetch: Wiktionary's copyright page (en.wiktionary.org/wiki/Wiktionary:Copyrights). The request has timed out three times, so the prompt may not be reaching the owner. Only needed to record the licence with evidence.
 2. Rule list access. Options: (a) owner supplies Beekes 2014 or confirms lawful access; (b) coordinator drafts the list from general scholarly knowledge and open literature, owner checks it against the book at Gate 2; (c) both. Recommended: (b), then (a) for the check.
 3. Repository licence. Options: CC BY-SA 4.0 for data plus MIT for code / owner chooses. Recommended: the first. Not urgent while derived tables stay out.
 4. Who signs off the rule encoding at Gate 2. Options: owner / a specialist the owner nominates.
@@ -50,4 +52,6 @@ Queue:
 3. Harness builder: add the red team's scenarios to the generator and the calibration report (criterion 4).
 4. Coordinator: design the meaning-similarity measure for LSJ glosses, fixed without looking at rule-related pairs (criterion 3, item 6).
 5. Coordinator: propose scope rules for spellings: variants, sub-entries, lexicographers' glosses, names (criterion 3, item 8).
-6. Red team: second round on the redesigned tests, and a first round on the ingest (criteria 4, 5).
+6. Ingest pair: Wiktionary extract built twice (etymology class, source language, part of speech per lemma), then joined to LSJ (criterion 1, and the group labels for RQ3).
+7. Coordinator: decide the word groups for the contrast. Candidate: three groups (Indo-European etymology, borrowed from a named language, labelled Pre-Greek), with the Pre-Greek label treated as circular (pre-registration item 9).
+8. Red team: second round on the redesigned tests, and a first round on the ingests (criteria 4, 5).
