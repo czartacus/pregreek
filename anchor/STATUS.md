@@ -32,7 +32,7 @@ D-015 (stem by ending), D-016 (red-team findings accepted), D-017 (contrast test
 - The study planted variants in 3% of labelled words, a quarter of them two rules apart, a fifth with extended rules, half with a changed ending. These shares are guesses anchored on the fidelity counts.
 - I dropped the general "short vowel plus two consonants" schema from the rule list as too unconstrained to encode (D-018).
 
-## Waiting for the owner (nothing here blocks the queue)
+## Waiting for the owner: nothing here blocks the queue
 1. **Pre-registration item 1 (D-019).** Proposed primary: stem by ending, literal rules, one rule at a time; the three looser stem-by-ending settings reported beside it. Options: (a) accept; (b) make "all rules, one step" primary (reproduces 44% of the author's examples instead of 37%, a fifth more chance pairs); (c) make a two-step setting primary (50% to 62%, four to six times the chance pairs). Recommended: (a).
 2. **Repository licence.** Recommended: CC BY-SA 4.0 for data and reports, MIT for code.
 3. **Wiktionary copyright page**: the fetch still needs an in-app approval; the licence of the extract stays "not evidenced" until then.
