@@ -1728,6 +1728,19 @@
   {
    "after": null,
    "before": null,
+   "left": [
+    "s"
+   ],
+   "name": "x:5.9 s/h",
+   "position": "initial",
+   "right": [
+    "h"
+   ],
+   "section": "5.9"
+  },
+  {
+   "after": null,
+   "before": null,
    "left": [],
    "name": "5.10 +k initial",
    "position": "initial",
@@ -3359,9 +3372,9 @@
    "after": null,
    "before": null,
    "left": [
-    "a"
+    "āi"
    ],
-   "name": "6.1.1j a/ā",
+   "name": "6.1.1j āi/ā",
    "position": "any",
    "right": [
     "ā"

@@ -135,6 +135,7 @@ add("5.8", ("t",), ("t", "t"), ext=True)
 # ---------------------------------------------------------------- 5.9
 add("5.9", (), ("s",), name="+s initial", position="initial")
 add("5.9", (), ("s",), ext=True, name="+s any position")
+add("5.9", ("s",), ("h",), ext=True, position="initial")
 
 # ---------------------------------------------------------------- 5.10
 for x in ("k", "g", "t", "d"):
@@ -170,7 +171,7 @@ add("5.13.2", ("a",), ("o",), before=frozenset({"u"}))
 # ---------------------------------------------------------------- 6.1 single vowels
 V61 = [("1a", "a", "e"), ("1b", "a", "o"), ("1c", "a", "ai"), ("1d", "a", "au"), ("1e", "a", "ō"),
        ("1f", "ai", "ei"), ("1g", "au", "eu"), ("1h", "au", "ō"), ("1h", "au", "o"),
-       ("1i", "ā", "ai"), ("1j", "a", "ā"),
+       ("1i", "ā", "ai"), ("1j", "āi", "ā"),
        ("2b", "e", "i"), ("2c", "e", "u"), ("2c", "i", "u"), ("2d", "e", "eu"), ("2f", "ei", "ē"),
        ("2i", "e", "ē"), ("2j", "ē", "i"),
        ("3b", "o", "i"), ("3c", "o", "u"), ("3d", "o", "ou"), ("3e", "o", "ō"), ("3f", "oi", "u"),
@@ -226,13 +227,13 @@ if __name__ == "__main__":
         "5.6": "voice-mismatched pairs not stated; labio-velar remark not encoded",
         "5.7": "t/r, th/r extended (heading says dentals, formulas name d and n only); bracketed remark on dental fricative not encoded",
         "5.8": "s/ss and t/tt are only cross-referenced to 5.5 (not duplicated as literal); encoded as extended",
-        "5.9": "s before consonant is B4 (not repeated); s to h not stated, not encoded; remarks on a particular p-word and a name not encoded",
+        "5.9": "s before consonant is B4 (not repeated); extended s/h initial added by coordinator: a form that lost initial s before u is written with h, so the format needs it to relate such a pair (essay states s against zero, not s against h); remarks on a particular p-word and a name not encoded",
         "5.10": "uvular explanation not encoded; kh and th initial extended",
         "5.11": "one alternation of a different type (g n against k) is only an example, left out; palatal n, l remark not encoded",
         "5.12": "aspiration shift left out as per card; metathesis not between adjacent segments left out; diphthong and consonant-swap versions are extended; s p / ps and s k / ks are in 5.5, not repeated",
         "5.13": "ps to s p marked with a question mark, left out; sound-change statements encoded as bidirectional alternations",
-        "6.1": "see-under headings (2a, 2e, 2g, 2h, 3a) not repeated; 6.1.4 (i/u) and 6.1.5 (u/e) duplicate pairs stated at 2c, left out; diphthong summary list duplicates 1f, 1g, 1h, 3f, 3g, 3h, 3i, left out",
-        "6.2": "o/ō, e/ē, a/ā already stated in 6.1 (2i, 3e, 1j), not repeated; short plus double consonant against long plus single is extended and only for equal-consonant pairs because the format cannot state a free consonant cluster",
+        "6.1": "1j: the mark under the first vowel is small in the print and was read as an iota subscript (ai-bar against a-bar) by the coordinator after two transcribers disagreed; see-under headings (2a, 2e, 2g, 2h, 3a) not repeated; 6.1.4 (i/u) and 6.1.5 (u/e) duplicate pairs stated at 2c, left out; diphthong summary list duplicates 1f, 1g, 1h, 3f, 3g, 3h, 3i, left out",
+        "6.2": "o/ō and e/ē already stated in 6.1 (3e, 2i), not repeated; a/ā is not encoded as a rule (6.1.1j is āi/ā); short plus double consonant against long plus single is extended and only for equal-consonant pairs because the format cannot state a free consonant cluster",
         "6.3": "all pairs repeat 6.1 headings; no new rule",
         "6.4": "heading has a question mark and states sequences, not an alternation; left out",
         "6.5": "vowel not specified by the author: short vowels taken as literal, unrestricted position extended",
