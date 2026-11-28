@@ -6,8 +6,9 @@ The question: do the phonological markers used to identify "Pre-Greek" loanwords
 occur in Ancient Greek vocabulary beyond chance and beyond their rate in inherited
 words, and do the marked words behave as one source or several?
 
-Current state: see `anchor/STATUS.md`. So far everything runs on invented data.
-No real lexicon has been loaded and no statistic has been computed on real data.
+Current state: see `anchor/STATUS.md`. The statistical harness runs on invented data.
+The real lexicon (LSJ) has been ingested and described, but no test statistic has
+been computed on it, and none will be before the pre-registration is frozen.
 
 ## Where things are
 
@@ -25,8 +26,11 @@ No real lexicon has been loaded and no statistic has been computed on real data.
 | `pregreek/synth.py` | Synthetic lexicons with a planted truth |
 | `pregreek/stats.py` | Permutation tests (two are under redesign, see `redteam/R-001.md`) |
 | `pregreek/greek.py` | Beta code, polytonic Unicode and sound segments |
+| `ingest/lsj_a.py`, `ingest/lsj_b.py` | Two independent ingests of the LSJ lexicon; their outputs must be identical |
 | `tools/calibrate.py` | Measures false-alarm and detection rates on synthetic lexicons |
-| `reports/` | Calibration reports |
+| `tools/run_isolated.py`, `tools/compare_tables.py`, `tools/lexicon_report.py` | Run an ingest on downloaded files, compare two ingests, describe the result |
+| `reports/` | Calibration, lexicon and audit reports |
+| `data/README.md` | How to rebuild the lexicon tables, and attribution |
 | `redteam/` | Red-team reports and their reproduction scripts |
 | `scout/` | Raw scouting outputs, unverified |
 | `data/sources.csv` | Verified sources and licences |

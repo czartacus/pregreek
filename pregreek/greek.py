@@ -184,6 +184,12 @@ def _mono_segment(base, marks):
         return _SUB[base]
     if "macron" in marks:
         return _LONG[base]
+    # A circumflex can only stand on a long vowel, so on α ι υ it tells us the
+    # length even where no macron is written (red-team report R-001, F8).
+    if "circ" in marks and base in _LONG:
+        if "breve" in marks:
+            raise ValueError("circumflex on a vowel marked short: %s" % base)
+        return _LONG[base]
     return _MONO[base]
 
 

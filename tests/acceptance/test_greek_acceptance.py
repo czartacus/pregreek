@@ -92,6 +92,22 @@ def test_accent_or_breathing_on_first_vowel_blocks_a_diphthong():
     assert to_segments("ἀι") == ("a", "i")
 
 
+def test_circumflex_marks_a_long_vowel():
+    # Added after red-team report R-001 (F8): a circumflex stands only on long vowels.
+    assert to_segments("πᾶς") == ("p", "ā", "s")
+    assert to_segments("σῖτος") == ("s", "ī", "t", "o", "s")
+    assert to_segments("μῦθος") == ("m", "ū", "th", "o", "s")
+    assert to_segments("πρᾶγμα") == ("p", "r", "ā", "g", "m", "a")
+    assert nfc(normalise("πᾶς")) == nfc("πᾱς")
+    assert to_segments(normalise("μῦθος")) == to_segments("μῦθος")
+    # on a diphthong nothing changes
+    assert to_segments("οἶκος") == ("oi", "k", "o", "s")
+    assert to_segments("ζεῦγος") == ("zd", "eu", "g", "o", "s")
+    # a circumflex on a vowel explicitly marked short is a contradiction
+    with pytest.raises(ValueError):
+        to_segments(beta_to_unicode("pa^=s"))
+
+
 def test_ks_and_k_s_are_kept_apart():
     assert to_segments("ξ") == ("ks",)
     assert to_segments("κσ") == ("k", "s")
