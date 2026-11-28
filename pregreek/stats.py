@@ -11,6 +11,7 @@ consumed in a fixed order.
 """
 from __future__ import annotations
 
+import math
 import random
 from collections.abc import Callable, Hashable, Sequence
 from dataclasses import dataclass
@@ -198,19 +199,61 @@ def specificity_test(entries: Sequence[Entry], rules: RuleSet, k: int, sim: Sim,
 
 # ------------------------------------------------------------------ flag contrast test
 
+def poisson(rng: random.Random, mean: float) -> int:
+    """Exact Poisson draw using only rng.random() (Knuth, split into chunks of mean 25)."""
+    if mean < 0:
+        raise ValueError("mean must be non-negative")
+    if mean == 0:
+        return 0
+    if mean <= 25:
+        return _knuth(rng, mean)
+    whole = int(mean // 25)
+    total = sum(_knuth(rng, 25.0) for _ in range(whole))
+    rest = mean - 25.0 * whole
+    if rest > 0:
+        total += _knuth(rng, rest)
+    return total
+
+
+def _knuth(rng: random.Random, mean: float) -> int:
+    limit = math.exp(-mean)
+    prod = 1.0
+    n = 0
+    while True:
+        prod *= rng.random()
+        n += 1
+        if prod <= limit:
+            return n - 1
+
+
 @dataclass(frozen=True)
 class ContrastResult:
     n_flagged: int
     n_unflagged: int
+    form_pairs_flagged: int
+    form_pairs_unflagged: int
     observed_flagged: int
     observed_unflagged: int
+    chance_flagged: float
+    chance_unflagged: float
+    rate_flagged: float
+    rate_unflagged: float
     observed: float
+    pooled_rate: float
     null: tuple[float, ...]
     p_value: float
 
 
 def flag_contrast_test(entries: Sequence[Entry], rules: RuleSet, k: int, sim: Sim, flag: str,
-                       n_shuffles: int, rng: random.Random) -> ContrastResult:
+                       n_shuffles: int, rng: random.Random, n_boot: int = 999) -> ContrastResult:
+    """Do flagged words have more true variant pairs per word than unflagged words?
+
+    Per group the excess of similar form pairs over the meaning-shuffle chance
+    level, per word, estimates the rate of true variant pairs. The null draws
+    each group's similar-pair count as chance level plus a Poisson number of
+    true pairs at the pooled rate, so it has the sampling variation of how many
+    variants each group happens to contain.
+    """
     is_flagged = [flag in e.flags for e in entries]
     fl_idx = [n for n, f in enumerate(is_flagged) if f]
     un_idx = [n for n, f in enumerate(is_flagged) if not f]
@@ -229,10 +272,24 @@ def flag_contrast_test(entries: Sequence[Entry], rules: RuleSet, k: int, sim: Si
 
     obs_fl = _count_similar(fa, fb, meanings, sim)
     obs_un = _count_similar(ua, ub, meanings, sim)
-    observed = obs_fl / n_fl - obs_un / n_un
-    null = []
+    tot_fl = tot_un = 0
     for _ in range(n_shuffles):
         m = _shuffled(meanings, groups, rng)
-        null.append(_count_similar(fa, fb, m, sim) / n_fl - _count_similar(ua, ub, m, sim) / n_un)
+        tot_fl += _count_similar(fa, fb, m, sim)
+        tot_un += _count_similar(ua, ub, m, sim)
+    chance_fl = tot_fl / n_shuffles if n_shuffles > 0 else 0.0
+    chance_un = tot_un / n_shuffles if n_shuffles > 0 else 0.0
+
+    rate_fl = (obs_fl - chance_fl) / n_fl
+    rate_un = (obs_un - chance_un) / n_un
+    observed = rate_fl - rate_un
+    pooled = max(0.0, (obs_fl - chance_fl + obs_un - chance_un) / (n_fl + n_un))
+
+    null = []
+    for _ in range(n_boot):
+        xf = poisson(rng, chance_fl + pooled * n_fl)
+        xu = poisson(rng, chance_un + pooled * n_un)
+        null.append((xf - chance_fl) / n_fl - (xu - chance_un) / n_un)
     ge = sum(1 for x in null if x >= observed - _TOL)
-    return ContrastResult(n_fl, n_un, obs_fl, obs_un, observed, tuple(null), (1 + ge) / (1 + n_shuffles))
+    return ContrastResult(n_fl, n_un, len(fa), len(ua), obs_fl, obs_un, chance_fl, chance_un,
+                          rate_fl, rate_un, observed, pooled, tuple(null), (1 + ge) / (1 + n_boot))

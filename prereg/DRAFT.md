@@ -10,14 +10,15 @@ The red-team report `redteam/R-001.md` changed this draft. Two of the three test
 |---|---|---|
 | RQ1 Excess: do rule-related word pairs share meaning more often than chance? | `shuffle_test` | Calibrated, but demoted to a descriptive check. It fires on any link between form and meaning that the rules can express: word families, compounds, inflected or dialect doublets (R-001 F4, F5). On a real lexicon it will reject for any plausible rule set. |
 | RQ2 Specificity: does the published rule set do better than random rule sets of the same shape? | `specificity_test` | NOT VALID as built for narrow rule sets: comparison sets repeat (F2). Even when fixed, beating random rule sets does not show a substrate, because the published alternations are real Greek alternations (F4). |
-| RQ3 Contrast: is the excess per word larger among alleged-substrate words than among other words? | `flag_contrast_test` | NOT VALID as built: rejects about a third of the time when both groups vary at the same rate (F1). Needs a null with sampling variation in which words have variants. |
+| RQ3 Contrast: is the excess per word larger among alleged-substrate words than among other words? | `flag_contrast_test` | Redesigned (D-014): each group's rate of true variant pairs per word is observed minus chance, and the difference is judged against Poisson counts simulated under a pooled rate. Passes the red team's equal-rate scenario and the generator's scenarios. Not yet attacked by a second red-team round. |
 | RQ4 Coherence: do the markers behave as one cluster or several? | not designed | Not built. |
 
 What can support the hypothesis: only a contrast between word groups, with (a) a null that resamples words, not just meanings, and (b) group labels that were assigned without reference to the variants (F6).
 
 ## 2. Fixed by code
 
-- The relation between two forms: `pregreek/reference.py` (alignment with within-class substitutions and gaps for covered optional segments; related within `k` when the cost is between 1 and `k`). The red team found no disagreement between the fast engine and this reference.
+- The relation between two forms. For real rule lists: `pregreek/rewrite.py` (rule format 2: two-way rewrites between runs of up to three segments, never overlapping in one alignment; related within `k` when the cost is between 1 and `k`). For the synthetic harness: `pregreek/reference.py` (format 1), which converts into format 2 exactly. The red team found no disagreement between the fast format 1 engine and its reference. A fast pair search for format 2 on a full lexicon is not built yet.
+- The rule list: `rules/beekes2007.json`, built by `rules/build_beekes2007.py`.
 - Spelling to segments: `pregreek/greek.py`, with the limitations listed in R-001 F8.
 
 The tests in `pregreek/stats.py` are NOT fixed yet. The commit hash of all of these is recorded at freeze.
@@ -28,8 +29,8 @@ Each item needs a decision, logged in `anchor/DECISIONS.md`. "Owner" means the o
 
 | # | Item | Who | Notes |
 |---|---|---|---|
-| 1 | The rule list R | owner (Gate 2) | Blocked: source is in copyright. May need rule types the current format lacks. |
-| 2 | Redesign of the contrast test (RQ3) | coordinator, then red team | Candidate: per-word excess (similar rule-related pairs minus the meaning-shuffle expectation for that word), compared between groups by resampling words. Must pass the red team's equal-rate scenario. |
+| 1 | How the rule list is applied: unit of comparison and number of steps | owner, on the coordinator's proposal | The list is encoded from Beekes 2007 and signed off as an encoding of what the essay states (`reports/gate2-signoff-001.md`). Open: whole words or stems; literal rules only or extended too; one, two or three steps. The source's own examples set the trade-off: whole words, literal, one step reproduces 32% of his pairs; stems, literal, three steps 75%; stems with extended rules 89%. Each step up in fidelity makes chance matches in the lexicon more common. Proposal to be made after measuring that cost on synthetic lexicons, never on the real one. |
+| 2 | Second red-team round on the redesigned contrast test (RQ3) | red team | Particular worries: variants that come in clusters (one word, several variants), groups of very unequal size, and a chance level estimated from few shuffles. |
 | 3 | Distinct comparison rule sets (RQ2) | coordinator | Sample without repeats; if too few distinct sets of that shape exist, enumerate them all or report that the test cannot be run. |
 | 4 | What RQ2 is allowed to show | owner | Proposal: at most "these alternations are real in Greek", never "they are substrate". |
 | 5 | Step limit `k` | coordinator | Probably 1 and 2, both reported, one named primary. |

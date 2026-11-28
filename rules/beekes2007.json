@@ -1,0 +1,4070 @@
+{
+ "name": "beekes2007",
+ "rules": [
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "B3 +a initial",
+   "position": "initial",
+   "right": [
+    "a"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "B3 +e initial",
+   "position": "initial",
+   "right": [
+    "e"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "B3 +o initial",
+   "position": "initial",
+   "right": [
+    "o"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "B3 +i initial",
+   "position": "initial",
+   "right": [
+    "i"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "B3 +ē initial",
+   "position": "initial",
+   "right": [
+    "ē"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "B3 +ai initial",
+   "position": "initial",
+   "right": [
+    "ai"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a"
+   ],
+   "name": "B3 a/o",
+   "position": "initial",
+   "right": [
+    "o"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a"
+   ],
+   "name": "B3 a/e",
+   "position": "initial",
+   "right": [
+    "e"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a"
+   ],
+   "name": "B3 a/ē",
+   "position": "initial",
+   "right": [
+    "ē"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a"
+   ],
+   "name": "B3 a/ai",
+   "position": "initial",
+   "right": [
+    "ai"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o"
+   ],
+   "name": "B3 o/ai",
+   "position": "initial",
+   "right": [
+    "ai"
+   ],
+   "section": "B3"
+  },
+  {
+   "after": null,
+   "before": [
+    "k",
+    "kh",
+    "m",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "left": [],
+   "name": "B4 +s initial before voiceless stop, aspirate or m",
+   "position": "initial",
+   "right": [
+    "s"
+   ],
+   "section": "B4"
+  },
+  {
+   "after": null,
+   "before": [
+    "b",
+    "d",
+    "g"
+   ],
+   "left": [],
+   "name": "x:B4 +s initial before voiced stop",
+   "position": "initial",
+   "right": [
+    "s"
+   ],
+   "section": "B4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "s"
+   ],
+   "name": "x:B4 a s/0 initial (prothetic vowel before s mobile)",
+   "position": "initial",
+   "right": [],
+   "section": "B4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e",
+    "s"
+   ],
+   "name": "x:B4 e s/0 initial (prothetic vowel before s mobile)",
+   "position": "initial",
+   "right": [],
+   "section": "B4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o",
+    "s"
+   ],
+   "name": "x:B4 o s/0 initial (prothetic vowel before s mobile)",
+   "position": "initial",
+   "right": [],
+   "section": "B4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i",
+    "s"
+   ],
+   "name": "x:B4 i s/0 initial (prothetic vowel before s mobile)",
+   "position": "initial",
+   "right": [],
+   "section": "B4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ē",
+    "s"
+   ],
+   "name": "x:B4 ē s/0 initial (prothetic vowel before s mobile)",
+   "position": "initial",
+   "right": [],
+   "section": "B4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ai",
+    "s"
+   ],
+   "name": "x:B4 ai s/0 initial (prothetic vowel before s mobile)",
+   "position": "initial",
+   "right": [],
+   "section": "B4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "5.1 p/b",
+   "position": "any",
+   "right": [
+    "b"
+   ],
+   "section": "5.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "5.1 p/ph",
+   "position": "any",
+   "right": [
+    "ph"
+   ],
+   "section": "5.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b"
+   ],
+   "name": "5.1 b/ph",
+   "position": "any",
+   "right": [
+    "ph"
+   ],
+   "section": "5.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "5.1 t/d",
+   "position": "any",
+   "right": [
+    "d"
+   ],
+   "section": "5.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "5.1 t/th",
+   "position": "any",
+   "right": [
+    "th"
+   ],
+   "section": "5.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d"
+   ],
+   "name": "5.1 d/th",
+   "position": "any",
+   "right": [
+    "th"
+   ],
+   "section": "5.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "5.1 k/g",
+   "position": "any",
+   "right": [
+    "g"
+   ],
+   "section": "5.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "5.1 k/kh",
+   "position": "any",
+   "right": [
+    "kh"
+   ],
+   "section": "5.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g"
+   ],
+   "name": "5.1 g/kh",
+   "position": "any",
+   "right": [
+    "kh"
+   ],
+   "section": "5.1"
+  },
+  {
+   "after": null,
+   "before": [
+    "b",
+    "p",
+    "ph"
+   ],
+   "left": [],
+   "name": "5.2 +m before labial",
+   "position": "any",
+   "right": [
+    "m"
+   ],
+   "section": "5.2"
+  },
+  {
+   "after": null,
+   "before": [
+    "d",
+    "t",
+    "th"
+   ],
+   "left": [],
+   "name": "5.2 +n before dental",
+   "position": "any",
+   "right": [
+    "n"
+   ],
+   "section": "5.2"
+  },
+  {
+   "after": null,
+   "before": [
+    "g",
+    "k",
+    "kh"
+   ],
+   "left": [],
+   "name": "5.2 +ŋ before velar",
+   "position": "any",
+   "right": [
+    "ŋ"
+   ],
+   "section": "5.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "x:5.2 p/m b",
+   "position": "any",
+   "right": [
+    "m",
+    "b"
+   ],
+   "section": "5.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "x:5.2 p/m ph",
+   "position": "any",
+   "right": [
+    "m",
+    "ph"
+   ],
+   "section": "5.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "x:5.2 t/n d",
+   "position": "any",
+   "right": [
+    "n",
+    "d"
+   ],
+   "section": "5.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "x:5.2 t/n th",
+   "position": "any",
+   "right": [
+    "n",
+    "th"
+   ],
+   "section": "5.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "x:5.2 k/ŋ g",
+   "position": "any",
+   "right": [
+    "ŋ",
+    "g"
+   ],
+   "section": "5.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "x:5.2 k/ŋ kh",
+   "position": "any",
+   "right": [
+    "ŋ",
+    "kh"
+   ],
+   "section": "5.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "5.3 t/n",
+   "position": "any",
+   "right": [
+    "n"
+   ],
+   "section": "5.3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d"
+   ],
+   "name": "5.3 d/n",
+   "position": "any",
+   "right": [
+    "n"
+   ],
+   "section": "5.3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "th"
+   ],
+   "name": "5.3 th/n",
+   "position": "any",
+   "right": [
+    "n"
+   ],
+   "section": "5.3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "x:5.3 k/ŋ",
+   "position": "any",
+   "right": [
+    "ŋ"
+   ],
+   "section": "5.3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g"
+   ],
+   "name": "x:5.3 g/ŋ",
+   "position": "any",
+   "right": [
+    "ŋ"
+   ],
+   "section": "5.3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh"
+   ],
+   "name": "x:5.3 kh/ŋ",
+   "position": "any",
+   "right": [
+    "ŋ"
+   ],
+   "section": "5.3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "5.4 p/m",
+   "position": "any",
+   "right": [
+    "m"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b"
+   ],
+   "name": "5.4 b/m",
+   "position": "any",
+   "right": [
+    "m"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph"
+   ],
+   "name": "5.4 ph/m",
+   "position": "any",
+   "right": [
+    "m"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "5.4 p/w",
+   "position": "any",
+   "right": [
+    "w"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b"
+   ],
+   "name": "5.4 b/w",
+   "position": "any",
+   "right": [
+    "w"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph"
+   ],
+   "name": "5.4 ph/w",
+   "position": "any",
+   "right": [
+    "w"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "m"
+   ],
+   "name": "5.4 m/w",
+   "position": "any",
+   "right": [
+    "w"
+   ],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "m"
+   ],
+   "name": "x:5.4 m/0",
+   "position": "any",
+   "right": [],
+   "section": "5.4"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "5.5.1a p/p t",
+   "position": "any",
+   "right": [
+    "p",
+    "t"
+   ],
+   "section": "5.5.1a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "5.5.1b k/k t",
+   "position": "any",
+   "right": [
+    "k",
+    "t"
+   ],
+   "section": "5.5.1b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "5.5.2a p/ps",
+   "position": "any",
+   "right": [
+    "ps"
+   ],
+   "section": "5.5.2a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "5.5.3b k/s k",
+   "position": "any",
+   "right": [
+    "s",
+    "k"
+   ],
+   "section": "5.5.3b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p",
+    "t"
+   ],
+   "name": "5.5.4a p t/ps",
+   "position": "any",
+   "right": [
+    "ps"
+   ],
+   "section": "5.5.4a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k",
+    "t"
+   ],
+   "name": "5.5.4b k t/ks",
+   "position": "any",
+   "right": [
+    "ks"
+   ],
+   "section": "5.5.4b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k",
+    "t"
+   ],
+   "name": "5.5.5b k t/s k",
+   "position": "any",
+   "right": [
+    "s",
+    "k"
+   ],
+   "section": "5.5.5b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ks"
+   ],
+   "name": "5.5.7b ks/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.7b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s",
+    "k"
+   ],
+   "name": "5.5.8b s k/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.8b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "5.5.8c k/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.8c"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "5.5.9 t/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.9"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "5.5.10 t/s t",
+   "position": "any",
+   "right": [
+    "s",
+    "t"
+   ],
+   "section": "5.5.10"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s",
+    "s"
+   ],
+   "name": "5.5.11 s s/s t",
+   "position": "any",
+   "right": [
+    "s",
+    "t"
+   ],
+   "section": "5.5.11"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "x:5.5.3a p/s p",
+   "position": "any",
+   "right": [
+    "s",
+    "p"
+   ],
+   "section": "5.5.3a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ps"
+   ],
+   "name": "x:5.5.6a ps/s p",
+   "position": "any",
+   "right": [
+    "s",
+    "p"
+   ],
+   "section": "5.5.6a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ks"
+   ],
+   "name": "x:5.5.6b ks/s k",
+   "position": "any",
+   "right": [
+    "s",
+    "k"
+   ],
+   "section": "5.5.6b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t",
+    "t"
+   ],
+   "name": "x:5.5.11 t t/s t",
+   "position": "any",
+   "right": [
+    "s",
+    "t"
+   ],
+   "section": "5.5.11"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b"
+   ],
+   "name": "x:5.5.1a b/b d",
+   "position": "any",
+   "right": [
+    "b",
+    "d"
+   ],
+   "section": "5.5.1a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph"
+   ],
+   "name": "x:5.5.1a ph/ph th",
+   "position": "any",
+   "right": [
+    "ph",
+    "th"
+   ],
+   "section": "5.5.1a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g"
+   ],
+   "name": "x:5.5.1b g/g d",
+   "position": "any",
+   "right": [
+    "g",
+    "d"
+   ],
+   "section": "5.5.1b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh"
+   ],
+   "name": "x:5.5.1b kh/kh th",
+   "position": "any",
+   "right": [
+    "kh",
+    "th"
+   ],
+   "section": "5.5.1b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b"
+   ],
+   "name": "x:5.5.2a b/ps",
+   "position": "any",
+   "right": [
+    "ps"
+   ],
+   "section": "5.5.2a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph"
+   ],
+   "name": "x:5.5.2a ph/ps",
+   "position": "any",
+   "right": [
+    "ps"
+   ],
+   "section": "5.5.2a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g"
+   ],
+   "name": "x:5.5.3b g/s g",
+   "position": "any",
+   "right": [
+    "s",
+    "g"
+   ],
+   "section": "5.5.3b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh"
+   ],
+   "name": "x:5.5.3b kh/s kh",
+   "position": "any",
+   "right": [
+    "s",
+    "kh"
+   ],
+   "section": "5.5.3b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b",
+    "d"
+   ],
+   "name": "x:5.5.4a b d/ps",
+   "position": "any",
+   "right": [
+    "ps"
+   ],
+   "section": "5.5.4a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph",
+    "th"
+   ],
+   "name": "x:5.5.4a ph th/ps",
+   "position": "any",
+   "right": [
+    "ps"
+   ],
+   "section": "5.5.4a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g",
+    "d"
+   ],
+   "name": "x:5.5.4b g d/ks",
+   "position": "any",
+   "right": [
+    "ks"
+   ],
+   "section": "5.5.4b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh",
+    "th"
+   ],
+   "name": "x:5.5.4b kh th/ks",
+   "position": "any",
+   "right": [
+    "ks"
+   ],
+   "section": "5.5.4b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g",
+    "d"
+   ],
+   "name": "x:5.5.5b g d/s g",
+   "position": "any",
+   "right": [
+    "s",
+    "g"
+   ],
+   "section": "5.5.5b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh",
+    "th"
+   ],
+   "name": "x:5.5.5b kh th/s kh",
+   "position": "any",
+   "right": [
+    "s",
+    "kh"
+   ],
+   "section": "5.5.5b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s",
+    "g"
+   ],
+   "name": "x:5.5.8b s g/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.8b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s",
+    "kh"
+   ],
+   "name": "x:5.5.8b s kh/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.8b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g"
+   ],
+   "name": "x:5.5.8c g/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.8c"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh"
+   ],
+   "name": "x:5.5.8c kh/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.8c"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d"
+   ],
+   "name": "x:5.5.9 d/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.9"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "th"
+   ],
+   "name": "x:5.5.9 th/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.9"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d"
+   ],
+   "name": "x:5.5.10 d/s d",
+   "position": "any",
+   "right": [
+    "s",
+    "d"
+   ],
+   "section": "5.5.10"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "th"
+   ],
+   "name": "x:5.5.10 th/s th",
+   "position": "any",
+   "right": [
+    "s",
+    "th"
+   ],
+   "section": "5.5.10"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s",
+    "s"
+   ],
+   "name": "x:5.5.11 s s/s d",
+   "position": "any",
+   "right": [
+    "s",
+    "d"
+   ],
+   "section": "5.5.11"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s",
+    "s"
+   ],
+   "name": "x:5.5.11 s s/s th",
+   "position": "any",
+   "right": [
+    "s",
+    "th"
+   ],
+   "section": "5.5.11"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b"
+   ],
+   "name": "x:5.5.3a b/s b",
+   "position": "any",
+   "right": [
+    "s",
+    "b"
+   ],
+   "section": "5.5.3a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph"
+   ],
+   "name": "x:5.5.3a ph/s ph",
+   "position": "any",
+   "right": [
+    "s",
+    "ph"
+   ],
+   "section": "5.5.3a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ps"
+   ],
+   "name": "x:5.5.6a ps/s b",
+   "position": "any",
+   "right": [
+    "s",
+    "b"
+   ],
+   "section": "5.5.6a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ps"
+   ],
+   "name": "x:5.5.6a ps/s ph",
+   "position": "any",
+   "right": [
+    "s",
+    "ph"
+   ],
+   "section": "5.5.6a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ks"
+   ],
+   "name": "x:5.5.6b ks/s g",
+   "position": "any",
+   "right": [
+    "s",
+    "g"
+   ],
+   "section": "5.5.6b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ks"
+   ],
+   "name": "x:5.5.6b ks/s kh",
+   "position": "any",
+   "right": [
+    "s",
+    "kh"
+   ],
+   "section": "5.5.6b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d",
+    "d"
+   ],
+   "name": "x:5.5.11 d d/s d",
+   "position": "any",
+   "right": [
+    "s",
+    "d"
+   ],
+   "section": "5.5.11"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "th",
+    "th"
+   ],
+   "name": "x:5.5.11 th th/s th",
+   "position": "any",
+   "right": [
+    "s",
+    "th"
+   ],
+   "section": "5.5.11"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t",
+    "t"
+   ],
+   "name": "x:5.5.9 t t/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.5.9"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "x:5.5.9 t/s",
+   "position": "any",
+   "right": [
+    "s"
+   ],
+   "section": "5.5.9"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "5.6 k/p",
+   "position": "any",
+   "right": [
+    "p"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "5.6 k/b",
+   "position": "any",
+   "right": [
+    "b"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "5.6 k/t",
+   "position": "any",
+   "right": [
+    "t"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k"
+   ],
+   "name": "5.6 k/d",
+   "position": "any",
+   "right": [
+    "d"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p"
+   ],
+   "name": "5.6 p/t",
+   "position": "any",
+   "right": [
+    "t"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g"
+   ],
+   "name": "5.6 g/b",
+   "position": "any",
+   "right": [
+    "b"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g"
+   ],
+   "name": "5.6 g/d",
+   "position": "any",
+   "right": [
+    "d"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b"
+   ],
+   "name": "5.6 b/d",
+   "position": "any",
+   "right": [
+    "d"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh"
+   ],
+   "name": "5.6 kh/ph",
+   "position": "any",
+   "right": [
+    "ph"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph"
+   ],
+   "name": "5.6 ph/th",
+   "position": "any",
+   "right": [
+    "th"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh"
+   ],
+   "name": "5.6 kh/th",
+   "position": "any",
+   "right": [
+    "th"
+   ],
+   "section": "5.6"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d"
+   ],
+   "name": "5.7.1 d/l",
+   "position": "any",
+   "right": [
+    "l"
+   ],
+   "section": "5.7.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "5.7.1 t/l",
+   "position": "any",
+   "right": [
+    "l"
+   ],
+   "section": "5.7.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "th"
+   ],
+   "name": "5.7.1 th/l",
+   "position": "any",
+   "right": [
+    "l"
+   ],
+   "section": "5.7.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "n"
+   ],
+   "name": "5.7.1 n/l",
+   "position": "any",
+   "right": [
+    "l"
+   ],
+   "section": "5.7.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d"
+   ],
+   "name": "5.7.2 d/r",
+   "position": "any",
+   "right": [
+    "r"
+   ],
+   "section": "5.7.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "n"
+   ],
+   "name": "5.7.2 n/r",
+   "position": "any",
+   "right": [
+    "r"
+   ],
+   "section": "5.7.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "l"
+   ],
+   "name": "5.7.3 l/r",
+   "position": "any",
+   "right": [
+    "r"
+   ],
+   "section": "5.7.3"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "x:5.7.2 t/r",
+   "position": "any",
+   "right": [
+    "r"
+   ],
+   "section": "5.7.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "th"
+   ],
+   "name": "x:5.7.2 th/r",
+   "position": "any",
+   "right": [
+    "r"
+   ],
+   "section": "5.7.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "n"
+   ],
+   "name": "5.8 n/n n",
+   "position": "any",
+   "right": [
+    "n",
+    "n"
+   ],
+   "section": "5.8"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "l"
+   ],
+   "name": "5.8 l/l l",
+   "position": "any",
+   "right": [
+    "l",
+    "l"
+   ],
+   "section": "5.8"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s"
+   ],
+   "name": "x:5.8 s/s s",
+   "position": "any",
+   "right": [
+    "s",
+    "s"
+   ],
+   "section": "5.8"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t"
+   ],
+   "name": "x:5.8 t/t t",
+   "position": "any",
+   "right": [
+    "t",
+    "t"
+   ],
+   "section": "5.8"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "5.9 +s initial",
+   "position": "initial",
+   "right": [
+    "s"
+   ],
+   "section": "5.9"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "x:5.9 +s any position",
+   "position": "any",
+   "right": [
+    "s"
+   ],
+   "section": "5.9"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s"
+   ],
+   "name": "x:5.9 s/h",
+   "position": "initial",
+   "right": [
+    "h"
+   ],
+   "section": "5.9"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "5.10 +k initial",
+   "position": "initial",
+   "right": [
+    "k"
+   ],
+   "section": "5.10"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "5.10 +g initial",
+   "position": "initial",
+   "right": [
+    "g"
+   ],
+   "section": "5.10"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "5.10 +t initial",
+   "position": "initial",
+   "right": [
+    "t"
+   ],
+   "section": "5.10"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "5.10 +d initial",
+   "position": "initial",
+   "right": [
+    "d"
+   ],
+   "section": "5.10"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "x:5.10 +kh initial",
+   "position": "initial",
+   "right": [
+    "kh"
+   ],
+   "section": "5.10"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "x:5.10 +th initial",
+   "position": "initial",
+   "right": [
+    "th"
+   ],
+   "section": "5.10"
+  },
+  {
+   "after": [
+    "a",
+    "ai",
+    "au",
+    "b",
+    "d",
+    "e",
+    "ei",
+    "eu",
+    "g",
+    "h",
+    "i",
+    "k",
+    "kh",
+    "ks",
+    "l",
+    "m",
+    "n",
+    "o",
+    "oi",
+    "ou",
+    "p",
+    "ph",
+    "ps",
+    "r",
+    "s",
+    "t",
+    "th",
+    "u",
+    "ui",
+    "w",
+    "zd",
+    "ā",
+    "āi",
+    "ē",
+    "ēi",
+    "ēu",
+    "ī",
+    "ŋ",
+    "ō",
+    "ōi",
+    "ōu",
+    "ū"
+   ],
+   "before": [
+    "a",
+    "ai",
+    "au",
+    "b",
+    "d",
+    "e",
+    "ei",
+    "eu",
+    "g",
+    "h",
+    "i",
+    "k",
+    "kh",
+    "ks",
+    "l",
+    "m",
+    "n",
+    "o",
+    "oi",
+    "ou",
+    "p",
+    "ph",
+    "ps",
+    "r",
+    "s",
+    "t",
+    "th",
+    "u",
+    "ui",
+    "w",
+    "zd",
+    "ā",
+    "āi",
+    "ē",
+    "ēi",
+    "ēu",
+    "ī",
+    "ŋ",
+    "ō",
+    "ōi",
+    "ōu",
+    "ū"
+   ],
+   "left": [],
+   "name": "5.10 +t inlaut",
+   "position": "any",
+   "right": [
+    "t"
+   ],
+   "section": "5.10"
+  },
+  {
+   "after": [
+    "a",
+    "ai",
+    "au",
+    "b",
+    "d",
+    "e",
+    "ei",
+    "eu",
+    "g",
+    "h",
+    "i",
+    "k",
+    "kh",
+    "ks",
+    "l",
+    "m",
+    "n",
+    "o",
+    "oi",
+    "ou",
+    "p",
+    "ph",
+    "ps",
+    "r",
+    "s",
+    "t",
+    "th",
+    "u",
+    "ui",
+    "w",
+    "zd",
+    "ā",
+    "āi",
+    "ē",
+    "ēi",
+    "ēu",
+    "ī",
+    "ŋ",
+    "ō",
+    "ōi",
+    "ōu",
+    "ū"
+   ],
+   "before": [
+    "a",
+    "ai",
+    "au",
+    "b",
+    "d",
+    "e",
+    "ei",
+    "eu",
+    "g",
+    "h",
+    "i",
+    "k",
+    "kh",
+    "ks",
+    "l",
+    "m",
+    "n",
+    "o",
+    "oi",
+    "ou",
+    "p",
+    "ph",
+    "ps",
+    "r",
+    "s",
+    "t",
+    "th",
+    "u",
+    "ui",
+    "w",
+    "zd",
+    "ā",
+    "āi",
+    "ē",
+    "ēi",
+    "ēu",
+    "ī",
+    "ŋ",
+    "ō",
+    "ōi",
+    "ōu",
+    "ū"
+   ],
+   "left": [],
+   "name": "5.10 +d inlaut",
+   "position": "any",
+   "right": [
+    "d"
+   ],
+   "section": "5.10"
+  },
+  {
+   "after": [
+    "a",
+    "ai",
+    "au",
+    "b",
+    "d",
+    "e",
+    "ei",
+    "eu",
+    "g",
+    "h",
+    "i",
+    "k",
+    "kh",
+    "ks",
+    "l",
+    "m",
+    "n",
+    "o",
+    "oi",
+    "ou",
+    "p",
+    "ph",
+    "ps",
+    "r",
+    "s",
+    "t",
+    "th",
+    "u",
+    "ui",
+    "w",
+    "zd",
+    "ā",
+    "āi",
+    "ē",
+    "ēi",
+    "ēu",
+    "ī",
+    "ŋ",
+    "ō",
+    "ōi",
+    "ōu",
+    "ū"
+   ],
+   "before": [
+    "a",
+    "ai",
+    "au",
+    "b",
+    "d",
+    "e",
+    "ei",
+    "eu",
+    "g",
+    "h",
+    "i",
+    "k",
+    "kh",
+    "ks",
+    "l",
+    "m",
+    "n",
+    "o",
+    "oi",
+    "ou",
+    "p",
+    "ph",
+    "ps",
+    "r",
+    "s",
+    "t",
+    "th",
+    "u",
+    "ui",
+    "w",
+    "zd",
+    "ā",
+    "āi",
+    "ē",
+    "ēi",
+    "ēu",
+    "ī",
+    "ŋ",
+    "ō",
+    "ōi",
+    "ōu",
+    "ū"
+   ],
+   "left": [],
+   "name": "5.10 +th inlaut",
+   "position": "any",
+   "right": [
+    "th"
+   ],
+   "section": "5.10"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "5.11 +n initial",
+   "position": "initial",
+   "right": [
+    "n"
+   ],
+   "section": "5.11"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "5.11 +l initial",
+   "position": "initial",
+   "right": [
+    "l"
+   ],
+   "section": "5.11"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "r"
+   ],
+   "name": "5.12 a r/r a",
+   "position": "any",
+   "right": [
+    "r",
+    "a"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ā",
+    "r"
+   ],
+   "name": "5.12 ā r/r ā",
+   "position": "any",
+   "right": [
+    "r",
+    "ā"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e",
+    "r"
+   ],
+   "name": "5.12 e r/r e",
+   "position": "any",
+   "right": [
+    "r",
+    "e"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ē",
+    "r"
+   ],
+   "name": "5.12 ē r/r ē",
+   "position": "any",
+   "right": [
+    "r",
+    "ē"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i",
+    "r"
+   ],
+   "name": "5.12 i r/r i",
+   "position": "any",
+   "right": [
+    "r",
+    "i"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ī",
+    "r"
+   ],
+   "name": "5.12 ī r/r ī",
+   "position": "any",
+   "right": [
+    "r",
+    "ī"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o",
+    "r"
+   ],
+   "name": "5.12 o r/r o",
+   "position": "any",
+   "right": [
+    "r",
+    "o"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ō",
+    "r"
+   ],
+   "name": "5.12 ō r/r ō",
+   "position": "any",
+   "right": [
+    "r",
+    "ō"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "u",
+    "r"
+   ],
+   "name": "5.12 u r/r u",
+   "position": "any",
+   "right": [
+    "r",
+    "u"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ū",
+    "r"
+   ],
+   "name": "5.12 ū r/r ū",
+   "position": "any",
+   "right": [
+    "r",
+    "ū"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ai",
+    "r"
+   ],
+   "name": "x:5.12 ai r/r ai",
+   "position": "any",
+   "right": [
+    "r",
+    "ai"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ei",
+    "r"
+   ],
+   "name": "x:5.12 ei r/r ei",
+   "position": "any",
+   "right": [
+    "r",
+    "ei"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "oi",
+    "r"
+   ],
+   "name": "x:5.12 oi r/r oi",
+   "position": "any",
+   "right": [
+    "r",
+    "oi"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ui",
+    "r"
+   ],
+   "name": "x:5.12 ui r/r ui",
+   "position": "any",
+   "right": [
+    "r",
+    "ui"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "au",
+    "r"
+   ],
+   "name": "x:5.12 au r/r au",
+   "position": "any",
+   "right": [
+    "r",
+    "au"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "eu",
+    "r"
+   ],
+   "name": "x:5.12 eu r/r eu",
+   "position": "any",
+   "right": [
+    "r",
+    "eu"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ou",
+    "r"
+   ],
+   "name": "x:5.12 ou r/r ou",
+   "position": "any",
+   "right": [
+    "r",
+    "ou"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ēu",
+    "r"
+   ],
+   "name": "x:5.12 ēu r/r ēu",
+   "position": "any",
+   "right": [
+    "r",
+    "ēu"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ōu",
+    "r"
+   ],
+   "name": "x:5.12 ōu r/r ōu",
+   "position": "any",
+   "right": [
+    "r",
+    "ōu"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "āi",
+    "r"
+   ],
+   "name": "x:5.12 āi r/r āi",
+   "position": "any",
+   "right": [
+    "r",
+    "āi"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ēi",
+    "r"
+   ],
+   "name": "x:5.12 ēi r/r ēi",
+   "position": "any",
+   "right": [
+    "r",
+    "ēi"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ōi",
+    "r"
+   ],
+   "name": "x:5.12 ōi r/r ōi",
+   "position": "any",
+   "right": [
+    "r",
+    "ōi"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p",
+    "r"
+   ],
+   "name": "x:5.12 p r/r p",
+   "position": "any",
+   "right": [
+    "r",
+    "p"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b",
+    "r"
+   ],
+   "name": "x:5.12 b r/r b",
+   "position": "any",
+   "right": [
+    "r",
+    "b"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph",
+    "r"
+   ],
+   "name": "x:5.12 ph r/r ph",
+   "position": "any",
+   "right": [
+    "r",
+    "ph"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t",
+    "r"
+   ],
+   "name": "x:5.12 t r/r t",
+   "position": "any",
+   "right": [
+    "r",
+    "t"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d",
+    "r"
+   ],
+   "name": "x:5.12 d r/r d",
+   "position": "any",
+   "right": [
+    "r",
+    "d"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "th",
+    "r"
+   ],
+   "name": "x:5.12 th r/r th",
+   "position": "any",
+   "right": [
+    "r",
+    "th"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k",
+    "r"
+   ],
+   "name": "x:5.12 k r/r k",
+   "position": "any",
+   "right": [
+    "r",
+    "k"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g",
+    "r"
+   ],
+   "name": "x:5.12 g r/r g",
+   "position": "any",
+   "right": [
+    "r",
+    "g"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh",
+    "r"
+   ],
+   "name": "x:5.12 kh r/r kh",
+   "position": "any",
+   "right": [
+    "r",
+    "kh"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "m",
+    "r"
+   ],
+   "name": "x:5.12 m r/r m",
+   "position": "any",
+   "right": [
+    "r",
+    "m"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "n",
+    "r"
+   ],
+   "name": "x:5.12 n r/r n",
+   "position": "any",
+   "right": [
+    "r",
+    "n"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s",
+    "r"
+   ],
+   "name": "x:5.12 s r/r s",
+   "position": "any",
+   "right": [
+    "r",
+    "s"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "l"
+   ],
+   "name": "5.12 a l/l a",
+   "position": "any",
+   "right": [
+    "l",
+    "a"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ā",
+    "l"
+   ],
+   "name": "5.12 ā l/l ā",
+   "position": "any",
+   "right": [
+    "l",
+    "ā"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e",
+    "l"
+   ],
+   "name": "5.12 e l/l e",
+   "position": "any",
+   "right": [
+    "l",
+    "e"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ē",
+    "l"
+   ],
+   "name": "5.12 ē l/l ē",
+   "position": "any",
+   "right": [
+    "l",
+    "ē"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i",
+    "l"
+   ],
+   "name": "5.12 i l/l i",
+   "position": "any",
+   "right": [
+    "l",
+    "i"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ī",
+    "l"
+   ],
+   "name": "5.12 ī l/l ī",
+   "position": "any",
+   "right": [
+    "l",
+    "ī"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o",
+    "l"
+   ],
+   "name": "5.12 o l/l o",
+   "position": "any",
+   "right": [
+    "l",
+    "o"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ō",
+    "l"
+   ],
+   "name": "5.12 ō l/l ō",
+   "position": "any",
+   "right": [
+    "l",
+    "ō"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "u",
+    "l"
+   ],
+   "name": "5.12 u l/l u",
+   "position": "any",
+   "right": [
+    "l",
+    "u"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ū",
+    "l"
+   ],
+   "name": "5.12 ū l/l ū",
+   "position": "any",
+   "right": [
+    "l",
+    "ū"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ai",
+    "l"
+   ],
+   "name": "x:5.12 ai l/l ai",
+   "position": "any",
+   "right": [
+    "l",
+    "ai"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ei",
+    "l"
+   ],
+   "name": "x:5.12 ei l/l ei",
+   "position": "any",
+   "right": [
+    "l",
+    "ei"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "oi",
+    "l"
+   ],
+   "name": "x:5.12 oi l/l oi",
+   "position": "any",
+   "right": [
+    "l",
+    "oi"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ui",
+    "l"
+   ],
+   "name": "x:5.12 ui l/l ui",
+   "position": "any",
+   "right": [
+    "l",
+    "ui"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "au",
+    "l"
+   ],
+   "name": "x:5.12 au l/l au",
+   "position": "any",
+   "right": [
+    "l",
+    "au"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "eu",
+    "l"
+   ],
+   "name": "x:5.12 eu l/l eu",
+   "position": "any",
+   "right": [
+    "l",
+    "eu"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ou",
+    "l"
+   ],
+   "name": "x:5.12 ou l/l ou",
+   "position": "any",
+   "right": [
+    "l",
+    "ou"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ēu",
+    "l"
+   ],
+   "name": "x:5.12 ēu l/l ēu",
+   "position": "any",
+   "right": [
+    "l",
+    "ēu"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ōu",
+    "l"
+   ],
+   "name": "x:5.12 ōu l/l ōu",
+   "position": "any",
+   "right": [
+    "l",
+    "ōu"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "āi",
+    "l"
+   ],
+   "name": "x:5.12 āi l/l āi",
+   "position": "any",
+   "right": [
+    "l",
+    "āi"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ēi",
+    "l"
+   ],
+   "name": "x:5.12 ēi l/l ēi",
+   "position": "any",
+   "right": [
+    "l",
+    "ēi"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ōi",
+    "l"
+   ],
+   "name": "x:5.12 ōi l/l ōi",
+   "position": "any",
+   "right": [
+    "l",
+    "ōi"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "p",
+    "l"
+   ],
+   "name": "x:5.12 p l/l p",
+   "position": "any",
+   "right": [
+    "l",
+    "p"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b",
+    "l"
+   ],
+   "name": "x:5.12 b l/l b",
+   "position": "any",
+   "right": [
+    "l",
+    "b"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ph",
+    "l"
+   ],
+   "name": "x:5.12 ph l/l ph",
+   "position": "any",
+   "right": [
+    "l",
+    "ph"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "t",
+    "l"
+   ],
+   "name": "x:5.12 t l/l t",
+   "position": "any",
+   "right": [
+    "l",
+    "t"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d",
+    "l"
+   ],
+   "name": "x:5.12 d l/l d",
+   "position": "any",
+   "right": [
+    "l",
+    "d"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "th",
+    "l"
+   ],
+   "name": "x:5.12 th l/l th",
+   "position": "any",
+   "right": [
+    "l",
+    "th"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k",
+    "l"
+   ],
+   "name": "x:5.12 k l/l k",
+   "position": "any",
+   "right": [
+    "l",
+    "k"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g",
+    "l"
+   ],
+   "name": "x:5.12 g l/l g",
+   "position": "any",
+   "right": [
+    "l",
+    "g"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "kh",
+    "l"
+   ],
+   "name": "x:5.12 kh l/l kh",
+   "position": "any",
+   "right": [
+    "l",
+    "kh"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "m",
+    "l"
+   ],
+   "name": "x:5.12 m l/l m",
+   "position": "any",
+   "right": [
+    "l",
+    "m"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "n",
+    "l"
+   ],
+   "name": "x:5.12 n l/l n",
+   "position": "any",
+   "right": [
+    "l",
+    "n"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "s",
+    "l"
+   ],
+   "name": "x:5.12 s l/l s",
+   "position": "any",
+   "right": [
+    "l",
+    "s"
+   ],
+   "section": "5.12"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b",
+    "d"
+   ],
+   "name": "5.13.1 b d/b r",
+   "position": "any",
+   "right": [
+    "b",
+    "r"
+   ],
+   "section": "5.13.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "b",
+    "d"
+   ],
+   "name": "5.13.1 b d/b l",
+   "position": "any",
+   "right": [
+    "b",
+    "l"
+   ],
+   "section": "5.13.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "g",
+    "d"
+   ],
+   "name": "5.13.1 g d/d",
+   "position": "initial",
+   "right": [
+    "d"
+   ],
+   "section": "5.13.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "d",
+    "n"
+   ],
+   "name": "5.13.1 d n/g n",
+   "position": "any",
+   "right": [
+    "g",
+    "n"
+   ],
+   "section": "5.13.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "k",
+    "m"
+   ],
+   "name": "5.13.1 k m/m",
+   "position": "initial",
+   "right": [
+    "m"
+   ],
+   "section": "5.13.1"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ps"
+   ],
+   "name": "5.13.1 ps/s",
+   "position": "initial",
+   "right": [
+    "s"
+   ],
+   "section": "5.13.1"
+  },
+  {
+   "after": null,
+   "before": [
+    "u"
+   ],
+   "left": [
+    "a"
+   ],
+   "name": "5.13.2 a/o",
+   "position": "any",
+   "right": [
+    "o"
+   ],
+   "section": "5.13.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a"
+   ],
+   "name": "6.1.1a a/e",
+   "position": "any",
+   "right": [
+    "e"
+   ],
+   "section": "6.1.1a"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a"
+   ],
+   "name": "6.1.1b a/o",
+   "position": "any",
+   "right": [
+    "o"
+   ],
+   "section": "6.1.1b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a"
+   ],
+   "name": "6.1.1c a/ai",
+   "position": "any",
+   "right": [
+    "ai"
+   ],
+   "section": "6.1.1c"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a"
+   ],
+   "name": "6.1.1d a/au",
+   "position": "any",
+   "right": [
+    "au"
+   ],
+   "section": "6.1.1d"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a"
+   ],
+   "name": "6.1.1e a/ō",
+   "position": "any",
+   "right": [
+    "ō"
+   ],
+   "section": "6.1.1e"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ai"
+   ],
+   "name": "6.1.1f ai/ei",
+   "position": "any",
+   "right": [
+    "ei"
+   ],
+   "section": "6.1.1f"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "au"
+   ],
+   "name": "6.1.1g au/eu",
+   "position": "any",
+   "right": [
+    "eu"
+   ],
+   "section": "6.1.1g"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "au"
+   ],
+   "name": "6.1.1h au/ō",
+   "position": "any",
+   "right": [
+    "ō"
+   ],
+   "section": "6.1.1h"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "au"
+   ],
+   "name": "6.1.1h au/o",
+   "position": "any",
+   "right": [
+    "o"
+   ],
+   "section": "6.1.1h"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ā"
+   ],
+   "name": "6.1.1i ā/ai",
+   "position": "any",
+   "right": [
+    "ai"
+   ],
+   "section": "6.1.1i"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "āi"
+   ],
+   "name": "6.1.1j āi/ā",
+   "position": "any",
+   "right": [
+    "ā"
+   ],
+   "section": "6.1.1j"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e"
+   ],
+   "name": "6.1.2b e/i",
+   "position": "any",
+   "right": [
+    "i"
+   ],
+   "section": "6.1.2b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e"
+   ],
+   "name": "6.1.2c e/u",
+   "position": "any",
+   "right": [
+    "u"
+   ],
+   "section": "6.1.2c"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i"
+   ],
+   "name": "6.1.2c i/u",
+   "position": "any",
+   "right": [
+    "u"
+   ],
+   "section": "6.1.2c"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e"
+   ],
+   "name": "6.1.2d e/eu",
+   "position": "any",
+   "right": [
+    "eu"
+   ],
+   "section": "6.1.2d"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ei"
+   ],
+   "name": "6.1.2f ei/ē",
+   "position": "any",
+   "right": [
+    "ē"
+   ],
+   "section": "6.1.2f"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "e"
+   ],
+   "name": "6.1.2i e/ē",
+   "position": "any",
+   "right": [
+    "ē"
+   ],
+   "section": "6.1.2i"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ē"
+   ],
+   "name": "6.1.2j ē/i",
+   "position": "any",
+   "right": [
+    "i"
+   ],
+   "section": "6.1.2j"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o"
+   ],
+   "name": "6.1.3b o/i",
+   "position": "any",
+   "right": [
+    "i"
+   ],
+   "section": "6.1.3b"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o"
+   ],
+   "name": "6.1.3c o/u",
+   "position": "any",
+   "right": [
+    "u"
+   ],
+   "section": "6.1.3c"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o"
+   ],
+   "name": "6.1.3d o/ou",
+   "position": "any",
+   "right": [
+    "ou"
+   ],
+   "section": "6.1.3d"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o"
+   ],
+   "name": "6.1.3e o/ō",
+   "position": "any",
+   "right": [
+    "ō"
+   ],
+   "section": "6.1.3e"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "oi"
+   ],
+   "name": "6.1.3f oi/u",
+   "position": "any",
+   "right": [
+    "u"
+   ],
+   "section": "6.1.3f"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "oi"
+   ],
+   "name": "6.1.3g oi/ou",
+   "position": "any",
+   "right": [
+    "ou"
+   ],
+   "section": "6.1.3g"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ou"
+   ],
+   "name": "6.1.3h ou/u",
+   "position": "any",
+   "right": [
+    "u"
+   ],
+   "section": "6.1.3h"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ou"
+   ],
+   "name": "6.1.3i ou/ō",
+   "position": "any",
+   "right": [
+    "ō"
+   ],
+   "section": "6.1.3i"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ō"
+   ],
+   "name": "6.1.3j ō/ē",
+   "position": "any",
+   "right": [
+    "ē"
+   ],
+   "section": "6.1.3j"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "ō"
+   ],
+   "name": "6.1.3k ō/u",
+   "position": "any",
+   "right": [
+    "u"
+   ],
+   "section": "6.1.3k"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "o"
+   ],
+   "name": "6.1.3l o/e",
+   "position": "any",
+   "right": [
+    "e"
+   ],
+   "section": "6.1.3l"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i"
+   ],
+   "name": "6.2 i/ī",
+   "position": "any",
+   "right": [
+    "ī"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "u"
+   ],
+   "name": "6.2 u/ū",
+   "position": "any",
+   "right": [
+    "ū"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "s",
+    "s"
+   ],
+   "name": "x:6.2 a s s/ā s",
+   "position": "any",
+   "right": [
+    "ā",
+    "s"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "l",
+    "l"
+   ],
+   "name": "x:6.2 a l l/ā l",
+   "position": "any",
+   "right": [
+    "ā",
+    "l"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "m",
+    "m"
+   ],
+   "name": "x:6.2 a m m/ā m",
+   "position": "any",
+   "right": [
+    "ā",
+    "m"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "n",
+    "n"
+   ],
+   "name": "x:6.2 a n n/ā n",
+   "position": "any",
+   "right": [
+    "ā",
+    "n"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "a",
+    "r",
+    "r"
+   ],
+   "name": "x:6.2 a r r/ā r",
+   "position": "any",
+   "right": [
+    "ā",
+    "r"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i",
+    "s",
+    "s"
+   ],
+   "name": "x:6.2 i s s/ī s",
+   "position": "any",
+   "right": [
+    "ī",
+    "s"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i",
+    "l",
+    "l"
+   ],
+   "name": "x:6.2 i l l/ī l",
+   "position": "any",
+   "right": [
+    "ī",
+    "l"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i",
+    "m",
+    "m"
+   ],
+   "name": "x:6.2 i m m/ī m",
+   "position": "any",
+   "right": [
+    "ī",
+    "m"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i",
+    "n",
+    "n"
+   ],
+   "name": "x:6.2 i n n/ī n",
+   "position": "any",
+   "right": [
+    "ī",
+    "n"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "i",
+    "r",
+    "r"
+   ],
+   "name": "x:6.2 i r r/ī r",
+   "position": "any",
+   "right": [
+    "ī",
+    "r"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "u",
+    "s",
+    "s"
+   ],
+   "name": "x:6.2 u s s/ū s",
+   "position": "any",
+   "right": [
+    "ū",
+    "s"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "u",
+    "l",
+    "l"
+   ],
+   "name": "x:6.2 u l l/ū l",
+   "position": "any",
+   "right": [
+    "ū",
+    "l"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "u",
+    "m",
+    "m"
+   ],
+   "name": "x:6.2 u m m/ū m",
+   "position": "any",
+   "right": [
+    "ū",
+    "m"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "u",
+    "n",
+    "n"
+   ],
+   "name": "x:6.2 u n n/ū n",
+   "position": "any",
+   "right": [
+    "ū",
+    "n"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [
+    "u",
+    "r",
+    "r"
+   ],
+   "name": "x:6.2 u r r/ū r",
+   "position": "any",
+   "right": [
+    "ū",
+    "r"
+   ],
+   "section": "6.2"
+  },
+  {
+   "after": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "before": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "left": [],
+   "name": "6.5 +a between stop and resonant",
+   "position": "any",
+   "right": [
+    "a"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "x:6.5 +a any position",
+   "position": "any",
+   "right": [
+    "a"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "before": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "left": [],
+   "name": "6.5 +e between stop and resonant",
+   "position": "any",
+   "right": [
+    "e"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "x:6.5 +e any position",
+   "position": "any",
+   "right": [
+    "e"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "before": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "left": [],
+   "name": "6.5 +i between stop and resonant",
+   "position": "any",
+   "right": [
+    "i"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "x:6.5 +i any position",
+   "position": "any",
+   "right": [
+    "i"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "before": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "left": [],
+   "name": "6.5 +o between stop and resonant",
+   "position": "any",
+   "right": [
+    "o"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "x:6.5 +o any position",
+   "position": "any",
+   "right": [
+    "o"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": [
+    "b",
+    "d",
+    "g",
+    "k",
+    "kh",
+    "p",
+    "ph",
+    "t",
+    "th"
+   ],
+   "before": [
+    "l",
+    "m",
+    "n",
+    "r"
+   ],
+   "left": [],
+   "name": "6.5 +u between stop and resonant",
+   "position": "any",
+   "right": [
+    "u"
+   ],
+   "section": "6.5"
+  },
+  {
+   "after": null,
+   "before": null,
+   "left": [],
+   "name": "x:6.5 +u any position",
+   "position": "any",
+   "right": [
+    "u"
+   ],
+   "section": "6.5"
+  }
+ ]
+}
