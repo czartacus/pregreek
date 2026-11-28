@@ -42,7 +42,8 @@ Waiting for the owner:
 1. An in-app approval for one web fetch: Wiktionary's copyright page (en.wiktionary.org/wiki/Wiktionary:Copyrights). The request has timed out three times, so the prompt may not be reaching the owner. Only needed to record the licence with evidence.
 2. Rule list access. Options: (a) owner supplies Beekes 2014 or confirms lawful access; (b) coordinator drafts the list from general scholarly knowledge and open literature, owner checks it against the book at Gate 2; (c) both. Recommended: (b), then (a) for the check.
 3. Repository licence. Options: CC BY-SA 4.0 for data plus MIT for code / owner chooses. Recommended: the first. Not urgent while derived tables stay out.
-4. Who signs off the rule encoding at Gate 2. Options: owner / a specialist the owner nominates.
+
+Settled by the owner (2026-11-28): the coordinator signs off the rule encoding at Gate 2, under the conditions in D-012. The owner is looking for the source. Wanted: the Phonology chapter and the suffix section of the Morphology chapter of Beekes, Pre-Greek (Brill, 2014), or the Pre-Greek section of the introduction to his Etymological Dictionary of Greek (2010). Open stand-in found for a first, unverified draft: a 2019 Leiden BA thesis (van der Poel) with summary tables of nine alternation types and eight suffixes, and the phonology section of Wikipedia's "Pre-Greek substrate" article.
 
 Next most valuable step: redesign the contrast test (queue item 1). It is the only instrument that can support the hypothesis.
 
