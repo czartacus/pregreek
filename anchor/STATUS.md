@@ -15,14 +15,16 @@
 - **Rule list amended** (T-017, D-018): the red team was right that my sign-off missed how the lost sound F shows up in Greek; 21 rules added. I removed about 1,100 rules the second encoder added for a tentative schema.
 - **A third unit of comparison** (D-015): one stem per headword, by removing its citation ending (31 endings; 96.4% of LSJ headwords end in one).
 - **Cost-versus-fidelity study** (T-015, `reports/permissiveness-001.md`, reading in `reports/permissiveness-001-reading.md`). Main results on synthetic Greek-like lexicons:
-  - whole-word comparison reports a group that merely has more ordinary word families as richer in variants in 53% to 93% of lexicons: unsafe;
+  - whole-word comparison reports a group that merely has more ordinary word families as richer in variants in 43% to 96% of lexicons: unsafe;
   - blind trimming of endings gives ten times the chance pairs and the lowest power;
-  - stem by ending: word families are not mistaken for variants, false alarms nominal, power 90% to 97%;
+  - stem by ending: word families are not mistaken for variants, false alarms nominal, power 85% to 98%;
   - even the loosest safe setting reproduces 62% of the author's own example pairs; the proposed primary setting 37%.
+
+- **Heavy runs moved to GitHub Actions** (D-020): the study now runs in 20 parallel parts and is merged and pushed to a results branch. The 120-lexicon run of all twelve settings took 30 minutes there (about 20 hours of computing); its first 30 lexicons match the local run value for value. `reports/permissiveness-002.md`.
 
 ## Activity that did NOT move a criterion
 - The first version of the study card (written before I found the hole in the trimming definition) was discarded.
-- Trimming with two rules at a time was measured only in a two-lexicon pilot; it is too slow and too noisy to matter.
+- The first run of the study was done on the coordinator's two-core workspace and had to leave out the two slowest settings.
 
 ## Decisions made without the owner
 D-015 (stem by ending), D-016 (red-team findings accepted), D-017 (contrast test, third design), D-018 (rule list and sign-off amended). D-019 is a proposal, not a decision.
