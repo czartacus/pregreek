@@ -1,0 +1,115 @@
+# Runs a compute-heavy study in parallel parts and merges them.
+#
+# Start it from the Actions tab ("Run workflow"), with `gh workflow run study.yml`,
+# or by pushing a branch whose name starts with `run/` (defaults are used).
+# Each part computes its own range of seeds on its own machine; the last job
+# refuses to merge if any part is missing, so a failed part cannot be dropped
+# silently. The merged numbers are identical to a single run over the same
+# seeds (tests/acceptance/test_synth2_acceptance.py checks this).
+#
+# The fidelity column needs the transcription of the source's examples, which
+# is not in this repository; it is added afterwards by merging the downloaded
+# parts on a machine that has the file.
+name: study
+
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: "Parallel parts (1 to 20)"
+        default: "20"
+      seeds_per_part:
+        description: "Synthetic lexicons per scenario in each part"
+        default: "6"
+      n_flagged:
+        description: "Labelled base words per lexicon"
+        default: "300"
+      n_unflagged:
+        description: "Other base words per lexicon"
+        default: "1200"
+      skip:
+        description: "Settings to leave out, separated by spaces"
+        default: ""
+  push:
+    branches: ["run/**"]
+
+permissions:
+  contents: read
+
+env:
+  PARTS: ${{ inputs.parts || '20' }}
+  SEEDS_PER_PART: ${{ inputs.seeds_per_part || '6' }}
+  N_FLAGGED: ${{ inputs.n_flagged || '300' }}
+  N_UNFLAGGED: ${{ inputs.n_unflagged || '1200' }}
+  SKIP: ${{ inputs.skip || '' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.list.outputs.parts }}
+    steps:
+      - id: list
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          n = int(os.environ["PARTS"])
+          assert 1 <= n <= 20, "parts must be between 1 and 20"
+          for key in ("SEEDS_PER_PART", "N_FLAGGED", "N_UNFLAGGED"):
+              assert int(os.environ[key]) > 0, key
+          print("parts=" + json.dumps(list(range(n))))
+          PY
+
+  part:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run one part
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          first=$(( PART * SEEDS_PER_PART ))
+          skip_args=()
+          if [ -n "$SKIP" ]; then read -r -a names <<< "$SKIP"; skip_args=(--skip "${names[@]}"); fi
+          python -m tools.permissiveness --first-seed "$first" --seeds "$SEEDS_PER_PART" \
+            --n-flagged "$N_FLAGGED" --n-unflagged "$N_UNFLAGGED" --jobs "$(nproc)" \
+            "${skip_args[@]}" --raw-out "raw-$PART.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-${{ matrix.part }}
+          path: raw-${{ matrix.part }}.json
+          if-no-files-found: error
+
+  merge:
+    needs: part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-*
+          path: raw
+          merge-multiple: true
+      - name: Merge the parts
+        run: |
+          python -m tools.permissiveness --merge raw/raw-*.json --out permissiveness.json --md permissiveness.md
+          cat permissiveness.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-result
+          path: |
+            permissiveness.json
+            permissiveness.md
+            raw/

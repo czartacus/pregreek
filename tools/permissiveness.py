@@ -156,7 +156,8 @@ def mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
-def summarise(results: list[dict], names: list[str], seeds: int, fid: dict | None) -> dict:
+def summarise(results: list[dict], names: list[str], seed_list: list[int], fid: dict | None) -> dict:
+    seeds = len(seed_list)
     by = {(r["seed"], r["scenario"]): r for r in results}
     settings: dict[str, dict] = {}
     for name in names:
@@ -167,7 +168,7 @@ def summarise(results: list[dict], names: list[str], seeds: int, fid: dict | Non
         rec = {key: [0, 0] for key in ("all", "same", "changed", "one", "two")}
         fam = [0, 0]
         pw = {s: 0 for s in SCENARIOS}
-        for seed in range(seeds):
+        for seed in seed_list:
             ps: dict = {"seed": seed}
             for sc in SCENARIOS:
                 r = by[(seed, sc)]["settings"][name]
@@ -243,7 +244,9 @@ def markdown(data: dict) -> str:
     if has_fid:
         cols.append(("fidelity", "fidelity", "pct"))
     lines = ["# Permissiveness of the ways of applying the rules", "",
-             f"Seeds: {cfg['seeds']} (0..{cfg['seeds'] - 1}). Lexicon size per lexicon: {cfg['n_flagged']} flagged + "
+             f"Seeds: {cfg['seeds']} ({cfg['first_seed']}..{cfg['first_seed'] + cfg['seeds'] - 1}). "
+             f"Computed in {cfg.get('shards', 1)} part(s). "
+             f"Lexicon size per lexicon: {cfg['n_flagged']} flagged + "
              f"{cfg['n_unflagged']} unflagged base words (variants and relatives are added to these).",
              f"Contrast test: sets of variants are counted, not pairs (pregreek.contrast3). "
              f"Settings skipped (--skip): {', '.join(cfg['skip']) if cfg['skip'] else 'none'}. "
@@ -283,10 +286,24 @@ def markdown(data: dict) -> str:
 
 
 def main(argv=None) -> None:
+    """Three ways to run.
+
+    One go:      --seeds N --out J --md M [--transcription T]
+    One part:    --first-seed K --seeds N --raw-out RAW      (for parallel runs, e.g. GitHub Actions)
+    Put together: --merge RAW [RAW ...] --out J --md M [--transcription T]
+
+    A merged run gives exactly the numbers of a one-go run over the same seeds
+    (apart from timings), because every random number depends only on
+    (setting, scenario, seed). Merging refuses parts that disagree in their
+    settings, overlap, or leave a gap in the seeds.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=20)
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--md", required=True)
+    ap.add_argument("--first-seed", type=int, default=0)
+    ap.add_argument("--out")
+    ap.add_argument("--md")
+    ap.add_argument("--raw-out")
+    ap.add_argument("--merge", nargs="+")
     ap.add_argument("--transcription", default=None)
     ap.add_argument("--n-flagged", type=int, default=500)
     ap.add_argument("--n-unflagged", type=int, default=2000)
@@ -296,19 +313,54 @@ def main(argv=None) -> None:
     for s in a.skip:
         if s not in SETTING_NAMES:
             ap.error(f"unknown setting {s!r}")
-    skip = tuple(a.skip)
+    if a.merge and a.raw_out:
+        ap.error("--merge and --raw-out do not go together")
+    if not a.raw_out and not (a.out and a.md):
+        ap.error("give --out and --md, or --raw-out")
+
+    if a.merge:
+        parts = [json.loads(Path(f).read_text(encoding="utf-8")) for f in a.merge]
+        base = parts[0]["config"]
+        for part in parts[1:]:
+            if part["config"] != base:
+                ap.error("the parts were run with different settings")
+        results = [r for part in parts for r in part["results"]]
+        keys = [(r["seed"], r["scenario"]) for r in results]
+        if len(set(keys)) != len(keys):
+            ap.error("the parts overlap: a seed and scenario appears twice")
+        seed_list = sorted({r["seed"] for r in results})
+        if seed_list != list(range(seed_list[0], seed_list[0] + len(seed_list))):
+            ap.error(f"the parts leave a gap in the seeds: {seed_list}")
+        if set(keys) != {(seed, sc) for seed in seed_list for sc in SCENARIOS}:
+            ap.error("a scenario is missing for some seed")
+        cfg = dict(base)
+        skip = tuple(cfg["skip"])
+        shards = len(parts)
+    else:
+        skip = tuple(a.skip)
+        seed_list = list(range(a.first_seed, a.first_seed + a.seeds))
+        cfg = {"contrast": "clusters", "n_flagged": a.n_flagged, "n_unflagged": a.n_unflagged,
+               "skip": list(skip), "scenarios": SCENARIOS, "alpha": ALPHA, "n_shuffles": 99, "n_boot": 499}
+        tasks = [(seed, sc, a.n_flagged, a.n_unflagged, skip) for seed in seed_list for sc in SCENARIOS]
+        with ProcessPoolExecutor(max_workers=max(1, a.jobs)) as pool:
+            results = list(pool.map(run_task, tasks))
+        shards = 1
+        if a.raw_out:
+            Path(a.raw_out).write_text(json.dumps({"config": cfg, "results": results}, sort_keys=True) + "\n",
+                                       encoding="utf-8")
+        if not (a.out and a.md):
+            return
+
     names = [n for n in SETTING_NAMES if n not in skip]
-    tasks = [(seed, sc, a.n_flagged, a.n_unflagged, skip) for seed in range(a.seeds) for sc in SCENARIOS]
-    fid_tasks = [(r, u, a.transcription) for r in RULE_SETS for u in UNITS] if a.transcription else []
-    with ProcessPoolExecutor(max_workers=max(1, a.jobs)) as pool:
-        fid_futs = [pool.submit(run_fidelity, t) for t in fid_tasks]
-        results = list(pool.map(run_task, tasks))
-        fid = {(f["rules"], f["unit"]): f for f in (fu.result() for fu in fid_futs)} if fid_tasks else None
+    fid = None
+    if a.transcription:
+        fid_tasks = [(r, u, a.transcription) for r in RULE_SETS for u in UNITS]
+        with ProcessPoolExecutor(max_workers=max(1, a.jobs)) as pool:
+            fid = {(f["rules"], f["unit"]): f for f in pool.map(run_fidelity, fid_tasks)}
     data = {
-        "config": {"contrast": "clusters", "seeds": a.seeds, "n_flagged": a.n_flagged, "n_unflagged": a.n_unflagged, "skip": list(skip),
-                   "fidelity": bool(a.transcription), "scenarios": SCENARIOS, "alpha": ALPHA,
-                   "n_shuffles": 99, "n_boot": 499},
-        "settings": summarise(results, names, a.seeds, fid),
+        "config": {**cfg, "seeds": len(seed_list), "first_seed": seed_list[0], "shards": shards,
+                   "fidelity": bool(a.transcription)},
+        "settings": summarise(results, names, seed_list, fid),
     }
     Path(a.out).write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     Path(a.md).write_text(markdown(data), encoding="utf-8")
