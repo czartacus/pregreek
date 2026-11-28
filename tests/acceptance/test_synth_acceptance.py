@@ -124,6 +124,47 @@ def test_family_pairs_are_suffixed_and_not_rule_related():
         assert out.sim(base.meaning, derived.meaning)
 
 
+def test_random_counts_vary_around_the_rate():
+    counts_p, counts_c = [], []
+    for seed in range(40):
+        out = generate(SynthConfig(seed=seed, **BASE, planted_rate=0.1, confound_rate=0.1, random_counts=True))
+        counts_p.append(len(out.planted_pairs))
+        counts_c.append(len(out.confound_pairs))
+        for i, j in out.planted_pairs[:5]:
+            d = ref_distance(out.entries[i].segments, out.entries[j].segments, DEFAULT_TRUE_RULES)
+            assert d == 1 and out.sim(out.entries[i].meaning, out.entries[j].meaning)
+    assert len(set(counts_p)) > 5 and len(set(counts_c)) > 5        # they vary
+    assert 16 <= sum(counts_p) / 40 <= 24                            # about 0.1 * 200
+    assert 70 <= sum(counts_c) / 40 <= 90                            # about 0.1 * 800
+
+
+def _fingerprint(lex):
+    import hashlib
+
+    h = hashlib.sha256()
+    for e in lex.entries:
+        h.update("|".join([e.id, " ".join(e.segments), str(e.meaning), e.stratum,
+                           ",".join(sorted(e.flags))]).encode() + b"\n")
+    h.update(repr((lex.planted_pairs, lex.confound_pairs, lex.family_pairs)).encode())
+    return h.hexdigest()
+
+
+def test_existing_seeds_give_the_same_lexicons_as_before():
+    """Pinned before the random-counts option was added (T-012). Calibration
+    reports stay comparable only if old seeds keep producing the same lexicons."""
+    a = generate(SynthConfig(seed=11, **BASE, planted_rate=0.2, confound_rate=0.05))
+    assert _fingerprint(a) == "4546bc136191a968289e255b24574cb7b3054b0d925950dfaf4a6f625e962846"
+    b = generate(SynthConfig(seed=5, n_inherited=1200, n_substrate=300, n_clusters=40, cluster_size=4))
+    assert _fingerprint(b) == "2adfc84b635e4e2277001375e279451b6b42e7134f4aaedb1ebedad38e5327fb"
+
+
+def test_fixed_counts_are_unchanged_by_the_new_option():
+    a = generate(SynthConfig(seed=11, **BASE, planted_rate=0.2, confound_rate=0.05))
+    b = generate(SynthConfig(seed=11, **BASE, planted_rate=0.2, confound_rate=0.05, random_counts=False))
+    assert a.entries == b.entries
+    assert len(a.planted_pairs) == round(0.2 * 200) and len(a.confound_pairs) == round(0.05 * 800)
+
+
 def test_strata_are_usable_for_shuffling():
     out = lex(family_rate=0.1)
     sizes = Counter(e.stratum for e in out.entries)

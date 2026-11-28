@@ -59,6 +59,7 @@ class SynthConfig:
     max_steps: int = 1
     true_rules: RuleSet = DEFAULT_TRUE_RULES
     confound_rules: RuleSet | None = None   # None means: use true_rules
+    random_counts: bool = False             # True: each base word gets a variant with probability rate
 
 
 @dataclass(frozen=True)
@@ -243,6 +244,20 @@ def generate(config: SynthConfig) -> SynthLexicon:
         family_pairs.append((b, j))
 
     # 3 and 4. Planted and confound variants.
+    def random_variants(pool: list[int], rate: float, rules: RuleSet, tag: str, group: str):
+        pairs: list[tuple[int, int]] = []
+        order = list(pool)
+        rng.shuffle(order)
+        for b in order:
+            if rng.random() >= rate:
+                continue
+            form = _make_variant(rng, forms[b], rules, config.max_steps, taken)
+            if form is None:
+                continue
+            j = add(form, same_cluster(meanings[b]), pos_letters[b], frozenset({group, tag}))
+            pairs.append((b, j))
+        return pairs
+
     def variants(pool: list[int], n: int, rules: RuleSet, tag: str, group: str):
         pairs: list[tuple[int, int]] = []
         if n > len(pool):
@@ -261,10 +276,16 @@ def generate(config: SynthConfig) -> SynthLexicon:
             raise RuntimeError(f"could only make {len(pairs)} of {n} {tag} variants")
         return pairs
 
-    planted_pairs = variants(substrate_idx, round(config.planted_rate * config.n_substrate),
-                             config.true_rules, "planted", "substrate")
-    confound_pairs = variants(inherited_idx, round(config.confound_rate * config.n_inherited),
-                              confound_rules, "confound", "inherited")
+    if config.random_counts:
+        planted_pairs = random_variants(substrate_idx, config.planted_rate,
+                                        config.true_rules, "planted", "substrate")
+        confound_pairs = random_variants(inherited_idx, config.confound_rate,
+                                         confound_rules, "confound", "inherited")
+    else:
+        planted_pairs = variants(substrate_idx, round(config.planted_rate * config.n_substrate),
+                                 config.true_rules, "planted", "substrate")
+        confound_pairs = variants(inherited_idx, round(config.confound_rate * config.n_inherited),
+                                  confound_rules, "confound", "inherited")
 
     entries = tuple(
         Entry(id=f"w{i:06d}", segments=forms[i], meaning=meanings[i],

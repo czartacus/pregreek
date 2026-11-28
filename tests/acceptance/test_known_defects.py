@@ -22,9 +22,10 @@ LIMIT = 0.12  # generous upper bound for a nominal 0.05 test over 60 runs
 
 
 @pytest.mark.slow
-@pytest.mark.xfail(strict=True, raises=AssertionError,
-                   reason="R-001 F1: the flag contrast has no sampling variance in its null")
 def test_contrast_stays_quiet_when_both_groups_vary_at_the_same_rate():
+    # R-001 F1. Closed by the second contrast design (T-012, D-014) on 2026-11-28:
+    # the expected-failure marker was removed when this started passing. It stays
+    # here as a regression test, using the red team's own reproduction.
     out = r001_repro.F1_contrast_fires_on_equal_rates(n=60)
     assert len(out) == 3
     for label, result in out.items():

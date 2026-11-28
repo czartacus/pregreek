@@ -15,6 +15,7 @@ from pregreek.model import Entry, OptionalRule, RuleSet
 from pregreek.rules import form_pairs
 from pregreek.stats import (
     flag_contrast_test,
+    poisson,
     random_ruleset,
     shuffle_meanings,
     shuffle_test,
@@ -114,6 +115,57 @@ def test_flag_contrast_reads_only_the_named_flag():
     assert 0 < a.p_value <= 1
 
 
+@pytest.mark.parametrize("mean", [0.5, 4.0, 25.0, 37.5, 120.0])
+def test_poisson_sampler(mean):
+    rng = random.Random(int(mean * 10))
+    n = 20_000
+    draws = [poisson(rng, mean) for _ in range(n)]
+    assert all(isinstance(d, int) and d >= 0 for d in draws)
+    avg = sum(draws) / n
+    var = sum((d - avg) ** 2 for d in draws) / n
+    assert abs(avg - mean) < 4 * (mean / n) ** 0.5
+    assert abs(var - mean) < 0.1 * mean
+
+
+def test_poisson_edge_cases():
+    rng = random.Random(1)
+    assert poisson(rng, 0) == 0
+    assert poisson(rng, 0.0) == 0
+    with pytest.raises(ValueError):
+        poisson(rng, -0.1)
+
+
+def test_flag_contrast_result_is_consistent():
+    lex = make(7, planted_rate=0.2)
+    r = flag_contrast_test(lex.entries, DEFAULT_TRUE_RULES, 1, lex.sim, "substrate", 49, random.Random(3), n_boot=199)
+    flagged = [e for e in lex.entries if "substrate" in e.flags]
+    unflagged = [e for e in lex.entries if "substrate" not in e.flags]
+    assert (r.n_flagged, r.n_unflagged) == (len(flagged), len(unflagged))
+    pf = form_pairs([e.segments for e in flagged], DEFAULT_TRUE_RULES, 1)
+    pu = form_pairs([e.segments for e in unflagged], DEFAULT_TRUE_RULES, 1)
+    assert (r.form_pairs_flagged, r.form_pairs_unflagged) == (len(pf), len(pu))
+    assert r.observed_flagged == sum(1 for i, j, _ in pf if lex.sim(flagged[i].meaning, flagged[j].meaning))
+    assert r.observed_unflagged == sum(1 for i, j, _ in pu if lex.sim(unflagged[i].meaning, unflagged[j].meaning))
+    assert r.rate_flagged == pytest.approx((r.observed_flagged - r.chance_flagged) / r.n_flagged)
+    assert r.rate_unflagged == pytest.approx((r.observed_unflagged - r.chance_unflagged) / r.n_unflagged)
+    assert r.observed == pytest.approx(r.rate_flagged - r.rate_unflagged)
+    pooled = (r.observed_flagged - r.chance_flagged + r.observed_unflagged - r.chance_unflagged) / (
+        r.n_flagged + r.n_unflagged)
+    assert r.pooled_rate == pytest.approx(max(0.0, pooled))
+    assert len(r.null) == 199
+    assert r.p_value == pytest.approx((1 + sum(1 for x in r.null if x >= r.observed - 1e-12)) / 200)
+    assert 0 <= r.chance_flagged <= r.form_pairs_flagged
+    # the default number of simulations
+    d = flag_contrast_test(lex.entries, DEFAULT_TRUE_RULES, 1, lex.sim, "substrate", 9, random.Random(3))
+    assert len(d.null) == 999
+
+
+def test_flag_contrast_needs_both_groups():
+    lex = make(8)
+    with pytest.raises(ValueError):
+        flag_contrast_test(lex.entries, DEFAULT_TRUE_RULES, 1, lex.sim, "no-such-flag", 9, random.Random(1))
+
+
 # ------------------------------------------------------------------ calibration
 
 def rejection_rate(p_values, alpha=0.05):
@@ -177,6 +229,15 @@ def test_flag_contrast_calibration():
     # equal variation per word in both groups: no contrast to find
     equal = [run(s, planted_rate=0.08, confound_rate=0.08) for s in range(60)]
     assert rejection_rate(equal) <= 0.15, rejection_rate(equal)
+
+    # the same with random counts per group (red-team finding R-001 F1):
+    # the groups vary at the same RATE but draw different numbers of variants
+    equal_random = [run(s, planted_rate=0.08, confound_rate=0.08, random_counts=True) for s in range(150)]
+    assert rejection_rate(equal_random) <= 0.10, rejection_rate(equal_random)
+
+    # a real difference is still found when counts are random
+    planted_random = [run(s, planted_rate=0.05, random_counts=True) for s in range(30)]
+    assert rejection_rate(planted_random) >= 0.9, rejection_rate(planted_random)
 
 
 @pytest.mark.slow

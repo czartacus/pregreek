@@ -169,3 +169,11 @@ def test_does_not_touch_global_random():
     before = random.getstate()
     lex(planted_rate=0.2, confound_rate=0.1, family_rate=0.1)
     assert random.getstate() == before
+
+
+def test_random_counts_is_deterministic_and_default_is_off():
+    from pregreek.synth import SynthConfig, generate
+    assert SynthConfig(seed=1).random_counts is False
+    kw = dict(seed=3, n_inherited=200, n_substrate=60, n_clusters=20, planted_rate=0.2, confound_rate=0.1,
+              random_counts=True)
+    assert generate(SynthConfig(**kw)).entries == generate(SynthConfig(**kw)).entries

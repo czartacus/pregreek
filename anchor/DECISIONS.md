@@ -83,3 +83,17 @@ Options considered: owner signs; a specialist signs; coordinator signs.
 Chosen because: owner's instruction. To keep the check meaningful the coordinator sets three conditions on itself: (1) the encoding is checked against the pages of the source and its own example pairs, never against memory; (2) a different agent does the encoding, so the coordinator is not approving its own work; (3) the write-up states plainly that the check was made by an AI coordinator and not by a specialist in Greek etymology.
 Revisit if: a specialist becomes available, or the source pages cannot be obtained. Without the source there is nothing to sign off against, and a list drafted from open summaries stays marked "unverified".
 Decided by: owner.
+
+## D-013 · 2026-11-28 · Rule format 2: rewrite rules between short runs of segments
+Context: the owner supplied Beekes 2007. Its rule list has alternations the first format cannot state: one segment against two (a stop against stop plus t or s), two against one or two, single against double consonant, liquid metathesis, and substitutions that overlap instead of forming classes. D-006 foresaw this.
+Options considered: stretch the class format; a general format of two-way rewrites between runs of up to three segments, with position and neighbour conditions.
+Chosen because: the rewrite format states each published alternation directly, one rule per formula, with the source section attached. Format 1 converts into it exactly: 12,000 random comparisons agree with the format 1 reference. Rewrites in one alignment never overlap, so permissiveness is still an explicit number of steps.
+Revisit if: a rule needs more than three segments or a non-adjacent condition. Aspiration shift and distant metathesis are left out for that reason and listed as not encoded.
+Decided by: Claude. Supersedes the "expected revision" note in D-006. The fast pair search for format 2 on a full lexicon is not built yet.
+
+## D-014 · 2026-11-28 · Contrast test, second design: compare variant rates with a count-based null
+Context: red-team finding F1. The first contrast test shuffled meanings only, so its null had no sampling variation in how many true variant pairs each group has.
+Options considered: permute the group labels among words (breaks the difference in form-pair density between groups, and splits variant pairs across groups); resample connected clusters of variants (needs cluster labels that the data do not give cleanly); estimate each group's rate of true variant pairs per word as observed minus chance, and simulate both groups' counts as Poisson under a common pooled rate.
+Chosen because: the third keeps the per-group chance level from the meaning shuffle, so differences in how densely each group's forms sit together are still handled, and it adds exactly the missing variation in counts. It is simple enough to state in two lines of a pre-registration.
+Revisit if: the red team shows the Poisson assumption fails in a way that matters, for example when one word has many variants so that pairs come in clusters.
+Decided by: Claude. Methods change made before any real data was touched. To be confirmed by calibration and a second red-team round.

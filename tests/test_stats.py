@@ -88,7 +88,21 @@ def test_flag_contrast_basics_and_errors():
     res = flag_contrast_test(entries, RULES, 1, lambda a, b: a == b, "f", 19, random.Random(1))
     assert (res.n_flagged, res.n_unflagged) == (3, 3)
     assert (res.observed_flagged, res.observed_unflagged) == (1, 0)
-    assert res.observed == pytest.approx(1 / 3)
-    assert len(res.null) == 19 and 0 < res.p_value <= 1
+    assert (res.form_pairs_flagged, res.form_pairs_unflagged) == (1, 1)
+    assert 0 <= res.chance_flagged <= 1 and res.pooled_rate >= 0
+    assert res.observed == pytest.approx(res.rate_flagged - res.rate_unflagged)
+    assert len(res.null) == 999 and 0 < res.p_value <= 1
+    small = flag_contrast_test(entries, RULES, 1, lambda a, b: a == b, "f", 0, random.Random(1), n_boot=7)
+    assert small.chance_flagged == 0.0 and len(small.null) == 7
     with pytest.raises(ValueError):
         flag_contrast_test(entries, RULES, 1, lambda a, b: a == b, "nope", 5, random.Random(1))
+
+
+def test_poisson_basics():
+    from pregreek.stats import poisson
+    rng = random.Random(5)
+    assert poisson(rng, 0) == 0
+    with pytest.raises(ValueError):
+        poisson(rng, -1)
+    xs = [poisson(random.Random(i), 60.0) for i in range(400)]
+    assert abs(sum(xs) / 400 - 60) < 2.5

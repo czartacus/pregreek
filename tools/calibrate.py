@@ -26,7 +26,10 @@ SCENARIOS = (
     ("planted-30", 0.30, 0.0),
     ("confound-only", 0.0, 0.08),
     ("equal", 0.08, 0.08),
+    ("equal-random", 0.08, 0.08),
+    ("planted-random-5", 0.05, 0.0),
 )
+RANDOM_COUNT_SCENARIOS = frozenset({"equal-random", "planted-random-5"})
 ALPHA = 0.05
 GROUPS = (frozenset(CONSONANTS), frozenset(VOWELS))
 SPEC_RULESETS = 19
@@ -42,7 +45,8 @@ def run_one(task: tuple) -> dict:
     scenario, planted, confound, seed, n_shuffles, do_spec = task
     lex = generate(SynthConfig(seed=seed, n_inherited=1200, n_substrate=300, n_clusters=40,
                                cluster_size=4, family_rate=0.1,
-                               planted_rate=planted, confound_rate=confound))
+                               planted_rate=planted, confound_rate=confound,
+                               random_counts=scenario in RANDOM_COUNT_SCENARIOS))
     sh = shuffle_test(lex.entries, DEFAULT_TRUE_RULES, 1, lex.sim, n_shuffles,
                       random.Random(derive_seed(scenario, seed, "shuffle")))
     ct = flag_contrast_test(lex.entries, DEFAULT_TRUE_RULES, 1, lex.sim, "substrate", n_shuffles,
