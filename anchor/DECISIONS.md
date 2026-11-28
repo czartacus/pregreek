@@ -76,3 +76,10 @@ Options considered: leave length unknown unless a macron is written; use the cir
 Chosen because: a circumflex stands only on long vowels, so the information is in the spelling. A circumflex on a vowel explicitly marked short is rejected as contradictory.
 Revisit if: the real rule list distinguishes vowel length in a way this interacts with.
 Decided by: Claude; acceptance test added.
+
+## D-012 · 2026-11-28 · The coordinator signs off the rule encoding at Gate 2
+Context: the plan gave Gate 2 (is the encoded rule list a fair reading of the source?) to the owner or a nominated specialist. The owner has delegated it to the coordinator.
+Options considered: owner signs; a specialist signs; coordinator signs.
+Chosen because: owner's instruction. To keep the check meaningful the coordinator sets three conditions on itself: (1) the encoding is checked against the pages of the source and its own example pairs, never against memory; (2) a different agent does the encoding, so the coordinator is not approving its own work; (3) the write-up states plainly that the check was made by an AI coordinator and not by a specialist in Greek etymology.
+Revisit if: a specialist becomes available, or the source pages cannot be obtained. Without the source there is nothing to sign off against, and a list drafted from open summaries stays marked "unverified".
+Decided by: owner.

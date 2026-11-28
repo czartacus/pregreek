@@ -38,11 +38,18 @@ Cannot reach from the workspace (only GitHub is reachable):
 
 Received from the owner (2026-11-28): the Wiktionary Ancient Greek extract, as an attachment. First profile in `reports/wiktionary-001.md`: about 2,200 LSJ words with an Indo-European etymology, about 1,500 labelled Pre-Greek, about 350 borrowed from a named language. Not yet properly ingested.
 
+Received from the owner (2026-11-28): a PDF found on Beekes's own website (sha256 `b8048259bd2d05759b579b0547e98f428d35754ede3e71fd9e4f0b321b471ee4`, 44 pages, created February 2007). It is R.S.P. Beekes, "Pre-Greek: The Pre-Greek loans in Greek", third version, January 2007: the author's own online essay that later became the 2014 book. It states the whole rule list with example word pairs and page references to Furnée: characteristic sound groups (pp. 9-13), prothetic vowel and s-mobile (pp. 13-14), consonant variations 5.1 to 5.14 (pp. 14-20), vowel variations 6.1 to 6.5 (pp. 21-23), reduplication and about 130 suffixes (pp. 24-42). This unblocks criterion 2. Kept outside the repository. Not yet in `data/sources.csv` because the web address it came from is not recorded.
+- The Greek has no text layer in the PDF, so rules and examples must be transcribed from the page images. Plan: two agents transcribe independently and the outputs are compared.
+- Several rule types do not fit the current rule format (cluster alternations such as π/πτ and κτ/ξ, simple against geminate, metathesis, aspiration shift). The format must be extended first (D-006 foresaw this).
+- The hypothesis under test becomes "the rule list as stated in Beekes 2007". Differences from the 2014 book are unknown.
+
 Waiting for the owner:
+0. The web address where the Beekes PDF was found, for the source record.
 1. An in-app approval for one web fetch: Wiktionary's copyright page (en.wiktionary.org/wiki/Wiktionary:Copyrights). The request has timed out three times, so the prompt may not be reaching the owner. Only needed to record the licence with evidence.
 2. Rule list access. Options: (a) owner supplies Beekes 2014 or confirms lawful access; (b) coordinator drafts the list from general scholarly knowledge and open literature, owner checks it against the book at Gate 2; (c) both. Recommended: (b), then (a) for the check.
 3. Repository licence. Options: CC BY-SA 4.0 for data plus MIT for code / owner chooses. Recommended: the first. Not urgent while derived tables stay out.
-4. Who signs off the rule encoding at Gate 2. Options: owner / a specialist the owner nominates.
+
+Settled by the owner (2026-11-28): the coordinator signs off the rule encoding at Gate 2, under the conditions in D-012. The owner is looking for the source. Wanted: the Phonology chapter and the suffix section of the Morphology chapter of Beekes, Pre-Greek (Brill, 2014), or the Pre-Greek section of the introduction to his Etymological Dictionary of Greek (2010). Open stand-in found for a first, unverified draft: a 2019 Leiden BA thesis (van der Poel) with summary tables of nine alternation types and eight suffixes, and the phonology section of Wikipedia's "Pre-Greek substrate" article.
 
 Next most valuable step: redesign the contrast test (queue item 1). It is the only instrument that can support the hypothesis.
 
