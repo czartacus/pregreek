@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written test fixture in the structure of the Perseus LSJ files.
+     The entries are invented for testing; glosses are the project's own words.
+     This file is numbered 10 so that a correct ingest reads it AFTER file 2. -->
+<TEI.2>
+  <teiHeader><fileDesc><titleStmt><title>Fixture</title></titleStmt></fileDesc></teiHeader>
+  <text>
+    <body>
+      <div0 n="*a" type="alphabetic letter">
+        <head lang="greek">*a</head>
+
+        <entryFree id="n8" key="a)gleu&lt;ki&gt;ta/s" type="gloss" opt="n">
+          <orth extent="full" lang="greek" opt="n">a)gleu&lt;ki&gt;ta/s:</orth> <foreign lang="greek">a)hdh/s</foreign>, <bibl><author>Hsch.</author></bibl>
+        </entryFree>
+
+        <entryFree id="n9" key="a)-" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">a)-</orth>,
+          <sense id="n9.0" n="A" level="1"> <tr>negative prefix</tr></sense>
+        </entryFree>
+
+        <entryFree id="n10" key="a)ll' h)/" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">a)ll' h)/,</orth>
+          <sense id="n10.0" n="A" level="1"> <tr>except</tr></sense>
+        </entryFree>
+
+        <entryFree id="n11" key="u(pe/rzwos" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n"></orth>, <itype lang="greek">on</itype>,
+          <sense id="n11.0" n="A" level="1"> <tr>very lively</tr></sense>
+        </entryFree>
+
+        <entryFree id="n12" key="ba/dhn" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">ba/dhn</orth> <pron lang="greek">[a^]</pron>, <pos>Adv.</pos>, (<etym lang="greek">bai/nw</etym>)
+          <sense id="n12.0" n="A" level="1"> <tr>step by step,</tr> <bibl><author>Il.</author> <biblScope>13.516</biblScope></bibl>.</sense>
+        </entryFree>
+
+        <entryFree id="n13" key="tetra/ϟonta" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">tetra/ϟonta</orth>,
+          <sense id="n13.0" n="A" level="1"> <tr>forty</tr></sense>
+        </entryFree>
+
+        <entryFree id="n14" key="ti/qhmi" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">ti/-qhmi</orth>,
+          <sense id="n14.0" n="A" level="1"> <tr>put, place</tr></sense>
+        </entryFree>
+
+        <entryFree id="n15" key="de/xomai" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">de/xomai</orth>,
+          <sense id="n15.0" n="A" level="1"> <tr>receive</tr></sense>
+        </entryFree>
+
+        <entryFree id="n16" key="a)boulei/" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">a)boulei/</orth>,
+          <sense id="n16.0" n="A" level="1"> <tr>inconsiderately</tr>
+            <sense id="n16.1" n="2" level="2"> with <pos>Adv.</pos> <orth extent="suff" lang="greek" opt="n">-w=s</orth>, <tr>rashly</tr></sense></sense>
+        </entryFree>
+
+        <entryFree id="n17" key="pa=s" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">pa=s</orth>, <orth extent="full" lang="greek" opt="n">pa=sa</orth>, <orth extent="full" lang="greek" opt="n">pa=n</orth>, <pos>Adj.</pos>
+          <sense id="n17.0" n="A" level="1"> <tr>all, the whole</tr></sense>
+        </entryFree>
+
+      </div0>
+    </body>
+  </text>
+</TEI.2>

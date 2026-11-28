@@ -55,3 +55,24 @@ Options considered: patch the two tests now; record the findings as failing-by-d
 Chosen because: these are methods changes. They need a design, a calibration and a second red-team round, not a quick patch. Until then `flag_contrast_test` and `specificity_test` are not valid instruments, and `shuffle_test` is descriptive only. No real data has been touched, so nothing is contaminated.
 Revisit if: never; this is a record. The fixes get their own entries.
 Decided by: Claude. Tracked by `tests/acceptance/test_known_defects.py`, which must start passing when the fixes land.
+
+## D-009 · 2026-11-28 · Owner's standing instructions: no contact, downloads allowed, coordinator handles pull requests
+Context: the owner answered the open questions on contact, downloads and merging.
+Options considered: n/a.
+Chosen because: owner's words. (1) It is far too early to contact anyone; do not approach academics after an hour of work. (2) Download what is available; tell the owner about anything the workspace cannot reach. (3) The coordinator can handle pull requests.
+Revisit if: the owner says so. Supersedes the download and merge parts of D-005.
+Decided by: owner.
+
+## D-010 · 2026-11-28 · The ingest keeps everything; scope is decided later; derived tables stay out of the repository
+Context: LSJ has 136,273 spellings in 116,497 entries, including variants, sub-entries, lexicographers' glosses, affixes and proper names. Which of these are in scope changes the answer to the research question.
+Options considered: filter during ingest; keep every spelling with a status and decide scope in the pre-registration.
+Chosen because: scoping is a methods decision that belongs in the pre-registration (item 8), not in a parser. Tables are rebuilt from a pinned source commit and checked by checksum, so they need not be committed, which also keeps the repository's own licence question open for the owner.
+Revisit if: rebuilding becomes a burden, or the owner settles the repository licence and wants the tables in.
+Decided by: Claude, reversible.
+
+## D-011 · 2026-11-28 · A circumflex on α, ι or υ is read as a long vowel
+Context: red-team finding F8. The converter read πᾶς as short a.
+Options considered: leave length unknown unless a macron is written; use the circumflex as evidence of length.
+Chosen because: a circumflex stands only on long vowels, so the information is in the spelling. A circumflex on a vowel explicitly marked short is rejected as contradictory.
+Revisit if: the real rule list distinguishes vowel length in a way this interacts with.
+Decided by: Claude; acceptance test added.

@@ -19,9 +19,10 @@ Constraints: open or owner-supplied data only; agents run in sessions, so all st
 Owner who can change this file: the user.
 
 ## Autonomy
-Level: 1 (ASSUMED; Level 2 proposed to owner)
-May do without asking (extra): none yet.
-Must always ask first (extra): any change to the pre-registration after freeze; any data source without a clear open licence; contacting dataset authors; publishing or sharing results.
+Level: 2 (the coordinator's reading of the owner's messages of 2026-11-28: "do what we can", "you can handle pull requests"; correct me if wrong)
+May do without asking (extra): open and merge the project's own pull requests when CI is green (owner, 2026-11-28); download openly licensed data that the workspace can reach (owner, 2026-11-28).
+Must always ask first (extra): any change to the pre-registration after freeze; any data source without a clear open licence; publishing or sharing results.
+Never, until the owner says otherwise: contacting dataset authors or any other third party (owner, 2026-11-28: far too early).
 Defaults for small choices: Python 3, CLDF-style CSV tables, pytest, one task card per agent task, IPA segments space-separated.
 
 ## Research

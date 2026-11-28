@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written test fixture in the structure of the Perseus LSJ files.
+     The entries are invented for testing; glosses are the project's own words. -->
+<TEI.2>
+  <teiHeader><fileDesc><titleStmt><title>Fixture</title></titleStmt></fileDesc></teiHeader>
+  <text>
+    <body>
+      <div0 n="*l" type="alphabetic letter">
+        <head lang="greek">*l</head>
+
+        <entryFree id="n1" key="lo/gos" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">lo/gos</orth>, <gen lang="greek">o(</gen>, (<etym lang="greek">le/gw</etym>)
+          <sense id="n1.0" n="A" level="1"> <tr>word, speech,</tr> <bibl><author>Hom.</author> <title>Il.</title> <biblScope>15.393</biblScope></bibl>;
+            <tr>account</tr>, <bibl><author>Hdt.</author> <biblScope>1.5</biblScope></bibl>, <bibl><author>Hom.</author> <biblScope>2.1</biblScope></bibl>.</sense>
+        </entryFree>
+
+        <entryFree id="n2" key="lampro/bios" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">lampro/-bi^os</orth>, <itype lang="greek">on</itype>,
+          <sense id="n2.0" n="A" level="1"> <tr>living   splendidly</tr>, <bibl><author>Paul.Al.</author> <biblScope>3</biblScope></bibl>.</sense>
+        </entryFree>
+
+        <entryFree id="n3" key="le/gw2" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">le/gw</orth>
+          <sense id="n3.0" n="A" level="1"> <tr>say, speak;</tr> <tr>mean</tr></sense>
+        </entryFree>
+
+        <entryFree id="n4" key="*zeu/s" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">*zeu/s</orth>, <gen lang="greek">o(</gen>,
+          <sense id="n4.0" n="A" level="1"> <tr>Zeus.</tr></sense>
+        </entryFree>
+
+        <entryFree id="n5" key="bagaro/n" type="gloss" opt="n">
+          <orth extent="full" lang="greek" opt="n">bagaro/n:</orth> <foreign lang="greek">xliaro/n</foreign> (<gramGrp><gram type="dialect">Lacon.</gram></gramGrp>), <bibl><author>Hsch.</author></bibl>
+          <orth extent="full" lang="greek" opt="n">bagei=:</orth> <foreign lang="greek">ei)selqou=sai,</foreign> Id.
+          <orth extent="full" lang="greek" opt="n">ba/gion:</orth> <foreign lang="greek">me/ga,</foreign> Id., <bibl><author>Suid.</author></bibl>
+        </entryFree>
+
+        <entryFree id="n6" key="li/bellos" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">li/bellos</orth>, <gen lang="greek">o(</gen>, <abbr>=</abbr> Lat.
+          <sense id="n6.0" n="A" level="1"> <tr>petition,</tr> <bibl><author>PGiss.</author> <biblScope>40.2</biblScope></bibl>, etc.
+            <orth extent="full" lang="greek" opt="n">libla/rios</orth>, <gen lang="greek">o(</gen>, <tr>scribe, secretary</tr>, <bibl><author>PLond.</author></bibl>.</sense>
+        </entryFree>
+
+        <entryFree id="n7" key="qa/lassa" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">qa/lassa</orth> <gramGrp><gram type="dialect">Att.</gram></gramGrp>
+          <orth extent="full" lang="greek" opt="n">qa/latta</orth>, <gen lang="greek">h(</gen>,
+          <sense id="n7.0" n="A" level="1"> <tr>sea</tr>, <bibl><author>Hom.</author></bibl>; in <gramGrp><gram type="dialect">Dor.</gram></gramGrp> and <gramGrp><gram type="dialect">Att.</gram></gramGrp> writers.</sense>
+        </entryFree>
+
+      </div0>
+    </body>
+  </text>
+</TEI.2>
