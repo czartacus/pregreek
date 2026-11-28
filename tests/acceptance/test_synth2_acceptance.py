@@ -162,3 +162,41 @@ def test_permissiveness_script_runs_on_a_small_grid(tmp_path):
     assert settings["all-ending-k2"]["family_related"] <= 0.2
     for name in ("literal-whole-k1", "all-trim3-k2", "all-ending-k1"):
         assert name in text
+
+
+@pytest.mark.slow
+def test_parts_merge_into_exactly_the_single_run(tmp_path):
+    """Parallel parts (as run on GitHub Actions) must give the numbers of one run, whatever the hash seed."""
+    import os
+
+    common = ["--n-flagged", "40", "--n-unflagged", "160", "--skip", "literal-trim3-k2", "all-trim3-k2"]
+
+    def run(args, hash_seed):
+        subprocess.run([sys.executable, "-m", "tools.permissiveness", *args], cwd=ROOT, check=True, timeout=900,
+                       env={**os.environ, "PYTHONHASHSEED": hash_seed})
+
+    run(["--seeds", "4", *common, "--out", str(tmp_path / "one.json"), "--md", str(tmp_path / "one.md")], "1")
+    run(["--first-seed", "0", "--seeds", "3", *common, "--raw-out", str(tmp_path / "a.json")], "2")
+    run(["--first-seed", "3", "--seeds", "1", *common, "--raw-out", str(tmp_path / "b.json")], "3")
+    run(["--merge", str(tmp_path / "b.json"), str(tmp_path / "a.json"),
+         "--out", str(tmp_path / "two.json"), "--md", str(tmp_path / "two.md")], "4")
+
+    def strip(x):
+        if isinstance(x, dict):
+            return {k: strip(v) for k, v in x.items() if not k.startswith("seconds") and k != "shards"}
+        return [strip(v) for v in x] if isinstance(x, list) else x
+
+    one = json.loads((tmp_path / "one.json").read_text(encoding="utf-8"))
+    two = json.loads((tmp_path / "two.json").read_text(encoding="utf-8"))
+    assert strip(one) == strip(two)
+    assert two["config"]["shards"] == 2 and two["config"]["seeds"] == 4
+
+    # a missing part must stop the merge
+    gap = subprocess.run([sys.executable, "-m", "tools.permissiveness", "--merge", str(tmp_path / "b.json"),
+                          "--out", str(tmp_path / "x.json"), "--md", str(tmp_path / "x.md")], cwd=ROOT)
+    assert gap.returncode == 0          # one part alone is contiguous
+    run(["--first-seed", "5", "--seeds", "1", *common, "--raw-out", str(tmp_path / "c.json")], "5")
+    gap = subprocess.run([sys.executable, "-m", "tools.permissiveness", "--merge", str(tmp_path / "a.json"),
+                          str(tmp_path / "c.json"), "--out", str(tmp_path / "x.json"), "--md", str(tmp_path / "x.md")],
+                         cwd=ROOT, capture_output=True, text=True)
+    assert gap.returncode != 0 and "gap" in gap.stderr

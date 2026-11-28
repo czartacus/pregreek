@@ -19,7 +19,7 @@ jobs:
       - name: Install test dependencies
         run: pip install -r requirements-dev.txt
       - name: Run fast tests
-        run: pytest -q -m "not slow"
+        run: pytest -q -m "not slow" -n auto
       - name: Gate report
         if: always()
         run: python -m tools.gates >> "$GITHUB_STEP_SUMMARY"
@@ -35,4 +35,4 @@ jobs:
       - name: Install test dependencies
         run: pip install -r requirements-dev.txt
       - name: Run calibration tests
-        run: pytest -q -m slow --durations=10
+        run: pytest -q -m slow -n auto --durations=10

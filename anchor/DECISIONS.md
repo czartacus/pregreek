@@ -136,3 +136,9 @@ Options considered: whole words (fooled by ordinary word families in 53% to 93% 
 Proposed because: literal rules with one step is the setting closest to what the essay states, has the fewest chance pairs (367 per 1,000 words in these lexicons) and the joint-highest power. The looser three settings are reported beside it as sensitivity checks. Its known cost: it reproduces only 37% of the author's own example pairs, so a null result would not speak to the looser practice.
 Revisit if: a third red-team round breaks the stem-by-ending unit, or the owner prefers a looser primary.
 Decided by: proposed by Claude; the pre-registration assigns this choice to the owner. Not final until the owner agrees or the pre-registration is frozen with it.
+
+## D-020 · 2026-11-28 · Compute-heavy runs go to GitHub Actions in parallel parts
+Context: the owner asked that intensive code be parallelised on GitHub Actions. Until now Actions only ran the tests; the cost-versus-fidelity study ran on the coordinator's two-core workspace for 35 minutes, and its two slowest settings were left out for that reason.
+Chosen: a `study` workflow runs up to 20 parts at once, each on its own four-core machine, each with its own range of seeds, and a last job merges them and refuses if a part is missing. Every random number depends only on (setting, scenario, seed), so the merged numbers are identical to a single run; a test checks this, including under different hash seeds. The test suite itself now runs on all cores of its machine.
+Limits: anything that needs material kept out of the repository (the transcription of the source's examples) cannot run there; the fidelity column is added afterwards from the downloaded parts. The runners have open internet, which the coordinator's workspace does not; downloading sources there is possible but each case needs its licence checked first.
+Decided by: owner (instruction); design by Claude.
