@@ -7,6 +7,9 @@
 # silently. The merged numbers are identical to a single run over the same
 # seeds (tests/acceptance/test_synth2_acceptance.py checks this).
 #
+# The merged result is uploaded as an artifact and also pushed to a branch
+# named results/run-<run id>, so it can be fetched with git.
+#
 # The fidelity column needs the transcription of the source's examples, which
 # is not in this repository; it is added afterwards by merging the downloaded
 # parts on a machine that has the file.
@@ -92,6 +95,10 @@ jobs:
   merge:
     needs: part
     runs-on: ubuntu-latest
+    permissions:
+      contents: write        # only to push the result branch
+    env:
+      SOURCE_RUN: ${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -113,3 +120,18 @@ jobs:
             permissiveness.json
             permissiveness.md
             raw/
+      - name: Publish the result to a branch
+        # The coordinator's workspace can reach GitHub but not the artifact store,
+        # so the result is also pushed to its own branch, results/run-<run id>.
+        env:
+          DEST: results/run-${{ env.SOURCE_RUN }}
+        run: |
+          mkdir -p "/tmp/out/study-$SOURCE_RUN"
+          cp -r permissiveness.json permissiveness.md raw "/tmp/out/study-$SOURCE_RUN/"
+          git switch --orphan "$DEST"
+          git clean -fdxq
+          cp -r /tmp/out/. .
+          git add "study-$SOURCE_RUN"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Study result of workflow run $SOURCE_RUN"
+          git push origin "$DEST"
