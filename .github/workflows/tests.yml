@@ -18,8 +18,21 @@ jobs:
           python-version: "3.12"
       - name: Install test dependencies
         run: pip install -r requirements-dev.txt
-      - name: Run tests
-        run: pytest -q
+      - name: Run fast tests
+        run: pytest -q -m "not slow"
       - name: Gate report
         if: always()
         run: python -m tools.gates >> "$GITHUB_STEP_SUMMARY"
+
+  calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run calibration tests
+        run: pytest -q -m slow --durations=10
