@@ -1,0 +1,10 @@
+{"word": "κάβος", "pos": "noun", "lang_code": "grc", "senses": [{"glosses": ["a measure"]}], "etymology_templates": [{"name": "inh", "args": {"1": "grc", "2": "ine-pro", "3": "*kab-"}}]}
+{"word": "γάνος", "pos": "noun", "lang_code": "grc", "senses": [{"glosses": ["garden"]}], "etymology_templates": [{"name": "ety", "args": {"1": "grc", "2": ":der", "3": "qsb-grc:-"}}]}
+{"word": "σάκος", "pos": "noun", "lang_code": "grc", "senses": [{"glosses": ["shield"]}], "etymology_templates": [{"name": "bor", "args": {"1": "grc", "2": "sem"}}, {"name": "cog", "args": {"1": "he", "2": "x"}}]}
+{"word": "λόγος", "pos": "noun", "lang_code": "grc", "senses": [{"glosses": ["word"]}], "etymology_templates": [{"name": "der", "args": {"1": "grc", "2": "ine-pro", "3": "*leg-"}}, {"name": "af", "args": {"1": "grc", "2": "λέγω", "3": "-ος"}}]}
+{"word": "κάβου", "pos": "noun", "lang_code": "grc", "senses": [{"glosses": ["genitive singular of κάβος"], "form_of": [{"word": "κάβος"}]}]}
+{"word": "βᾶρις", "pos": "noun", "lang_code": "grc", "senses": [{"glosses": ["a boat"]}], "etymology_templates": [{"name": "unk", "args": {"1": "grc"}}]}
+{"word": "Κάβος", "pos": "name", "lang_code": "grc", "senses": [{"glosses": ["a man's name"]}], "etymology_templates": [{"name": "bor+", "args": {"1": "grc", "2": "la", "3": "Cabus"}}]}
+{"word": "δᾶμος", "pos": "noun", "lang_code": "grc", "etymology_number": 2, "senses": [{"glosses": ["people"]}, {"glosses": ["alternative form"], "alt_of": [{"word": "δῆμος"}]}], "etymology_templates": [{"name": "der", "args": {"1": "grc", "2": "qfa-sub"}}, {"name": "unc", "args": {"1": "grc"}}]}
+{"word": "γάνος", "pos": "verb", "lang_code": "grc", "senses": [{"glosses": ["to shine"]}], "etymology_templates": [{"name": "etymon", "args": {"1": "grc", "2": ":inh", "3": "grk-pro:*gános", "id": "shine"}}]}
+{"word": "σάκκος", "pos": "noun", "lang_code": "grc", "senses": [{"glosses": ["sack"]}], "etymology_templates": [{"name": "der", "args": {"1": "grc", "2": "akk", "3": "saqqu"}}, {"name": "ety", "args": {"1": "grc", "2": ":af<ref:x>", "3": "Μακεδών<t:Macedonian>", "4": "-ος"}}]}

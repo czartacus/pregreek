@@ -200,3 +200,17 @@ def test_parts_merge_into_exactly_the_single_run(tmp_path):
                           str(tmp_path / "c.json"), "--out", str(tmp_path / "x.json"), "--md", str(tmp_path / "x.md")],
                          cwd=ROOT, capture_output=True, text=True)
     assert gap.returncode != 0 and "gap" in gap.stderr
+
+    # R-003 F9: parts that do not start where they should, or were made from another rule file, are refused
+    late = subprocess.run([sys.executable, "-m", "tools.permissiveness", "--merge", str(tmp_path / "b.json"),
+                           "--expect-first-seed", "0", "--out", str(tmp_path / "x.json"), "--md", str(tmp_path / "x.md")],
+                          cwd=ROOT, capture_output=True, text=True)
+    assert late.returncode != 0 and "start at seed 3" in late.stderr
+    part = json.loads((tmp_path / "a.json").read_text(encoding="utf-8"))
+    assert set(part["config"]["inputs"]) == {"rules_sha256", "profile_sha256", "code_sha256", "python"}
+    part["config"]["inputs"]["rules_sha256"] = "0" * 64
+    (tmp_path / "a2.json").write_text(json.dumps(part), encoding="utf-8")
+    mixed = subprocess.run([sys.executable, "-m", "tools.permissiveness", "--merge", str(tmp_path / "a2.json"),
+                            str(tmp_path / "b.json"), "--out", str(tmp_path / "x.json"), "--md", str(tmp_path / "x.md")],
+                           cwd=ROOT, capture_output=True, text=True)
+    assert mixed.returncode != 0 and "different settings" in mixed.stderr

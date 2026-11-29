@@ -30,6 +30,23 @@ from pregreek.synth2 import Synth2Config, generate2
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT / "rules" / "beekes2007.json"
+PROFILE_PATH = ROOT / "data" / "greek_profile.json"
+N_SHUFFLES = 99
+N_BOOT = 499
+
+
+def fingerprint() -> dict:
+    """What a run depended on, so that parts made from different inputs cannot be merged (R-003 F9)."""
+    import platform
+
+    def sha(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    code = hashlib.sha256()
+    for f in sorted((ROOT / "pregreek").glob("*.py")) + [Path(__file__).resolve()]:
+        code.update(f.name.encode() + b"\0" + f.read_bytes() + b"\0")
+    return {"rules_sha256": sha(RULES_PATH), "profile_sha256": sha(PROFILE_PATH), "code_sha256": code.hexdigest(),
+            "python": ".".join(platform.python_version_tuple()[:2])}
 ALPHA = 0.05
 SCENARIOS = {
     "quiet": {},
@@ -114,7 +131,7 @@ def run_task(args: tuple) -> dict:
                 rec["fam"] = [sum(hits), len(hits)]
         rng = random.Random(derive_seed(name, scenario, seed))
         res = cluster_contrast_test([e for e in lex.entries], relation, relation.k, lex.sim, "flagged",
-                                 99, rng, n_boot=499)
+                                 N_SHUFFLES, rng, n_boot=N_BOOT)
         rec["p"] = res.p_value
         out[name] = rec
     return {"seed": seed, "scenario": scenario, "n_words": n, "settings": out}
@@ -292,6 +309,10 @@ def main(argv=None) -> None:
     One part:    --first-seed K --seeds N --raw-out RAW      (for parallel runs, e.g. GitHub Actions)
     Put together: --merge RAW [RAW ...] --out J --md M [--transcription T]
 
+    Every part records what it depended on: hashes of the rule file, the sound
+    profile and the code, and the Python version. Parts that differ in any of
+    these are refused.
+
     A merged run gives exactly the numbers of a one-go run over the same seeds
     (apart from timings), because every random number depends only on
     (setting, scenario, seed). Merging refuses parts that disagree in their
@@ -309,6 +330,8 @@ def main(argv=None) -> None:
     ap.add_argument("--n-unflagged", type=int, default=2000)
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--skip", nargs="*", default=[])
+    ap.add_argument("--expect-first-seed", type=int, default=None, help="with --merge: the first seed the parts must cover")
+    ap.add_argument("--expect-seeds", type=int, default=None, help="with --merge: how many seeds the parts must cover")
     a = ap.parse_args(argv)
     for s in a.skip:
         if s not in SETTING_NAMES:
@@ -333,6 +356,12 @@ def main(argv=None) -> None:
             ap.error(f"the parts leave a gap in the seeds: {seed_list}")
         if set(keys) != {(seed, sc) for seed in seed_list for sc in SCENARIOS}:
             ap.error("a scenario is missing for some seed")
+        if a.expect_first_seed is not None and seed_list[0] != a.expect_first_seed:
+            ap.error(f"the parts start at seed {seed_list[0]}, expected {a.expect_first_seed}")
+        if a.expect_seeds is not None and len(seed_list) != a.expect_seeds:
+            ap.error(f"the parts cover {len(seed_list)} seeds, expected {a.expect_seeds}")
+        if a.transcription and base.get("inputs", {}).get("rules_sha256") != fingerprint()["rules_sha256"]:
+            ap.error("the rule file here is not the one the parts were computed with; fidelity would not match")
         cfg = dict(base)
         skip = tuple(cfg["skip"])
         shards = len(parts)
@@ -340,7 +369,8 @@ def main(argv=None) -> None:
         skip = tuple(a.skip)
         seed_list = list(range(a.first_seed, a.first_seed + a.seeds))
         cfg = {"contrast": "clusters", "n_flagged": a.n_flagged, "n_unflagged": a.n_unflagged,
-               "skip": list(skip), "scenarios": SCENARIOS, "alpha": ALPHA, "n_shuffles": 99, "n_boot": 499}
+               "skip": list(skip), "scenarios": SCENARIOS, "alpha": ALPHA, "n_shuffles": N_SHUFFLES,
+               "n_boot": N_BOOT, "inputs": fingerprint()}
         tasks = [(seed, sc, a.n_flagged, a.n_unflagged, skip) for seed in seed_list for sc in SCENARIOS]
         with ProcessPoolExecutor(max_workers=max(1, a.jobs)) as pool:
             results = list(pool.map(run_task, tasks))

@@ -196,7 +196,7 @@ add("6.2", ("a",), ("ā",), ext=True)
 CONS62 = ("b", "d", "g", "p", "t", "k", "ph", "th", "kh", "s", "m", "n", "l", "r")
 for v, lv in (("a", "ā"), ("i", "ī"), ("u", "ū")):
     for c in ("s", "l", "m", "n", "r"):
-        add("6.2", (v, c, c), (lv, c), ext=True)
+        add("6.2", (v, c, c), (lv, c))
 # T-017 round 2: the general schema short + CC / long + C is NOT spelled out (see notes).
 
 # ---------------------------------------------------------------- 6.5
@@ -247,7 +247,7 @@ if __name__ == "__main__":
         "5.12": "aspiration shift left out as per card; metathesis not between adjacent segments left out; diphthong and consonant-swap versions are extended; s p / ps and s k / ks are in 5.5, not repeated",
         "5.13": "ps to s p marked with a question mark, left out; sound-change statements encoded as bidirectional alternations",
         "6.1": "1j: the mark under the first vowel is small in the print and was read as an iota subscript (ai-bar against a-bar) by the coordinator after two transcribers disagreed; see-under headings (2a, 2e, 2g, 2h, 3a) not repeated; 6.1.4 (i/u) and 6.1.5 (u/e) duplicate pairs stated at 2c, left out; diphthong summary list duplicates 1f, 1g, 1h, 3f, 3g, 3h, 3i, left out",
-        "6.2": "o/ō and e/ē already stated in 6.1 (3e, 2i), not repeated; a/ā is extended (T-017: not stated); short plus double consonant against long plus single is extended for equal consonants only (s l m n r); the general schema, which the source gives tentatively and without limit on the consonants, is deliberately NOT spelled out (T-017 decision: it would swamp the rule list, and the two printed examples are reachable in two steps by a length rule plus the s-plus-stop row of 5.5 or the single/double rule of 5.8)",
+        "6.2": "o/ō and e/ē already stated in 6.1 (3e, 2i), not repeated; a/ā is extended (T-017: not stated); short plus double consonant against long plus single is literal for equal consonants only (s l m n r; promoted after R-003); the general schema, which the source gives tentatively and without limit on the consonants, is deliberately NOT spelled out (T-017 decision: it would swamp the rule list, and the two printed examples are reachable in two steps by a length rule plus the s-plus-stop row of 5.5 or the single/double rule of 5.8)",
         "6.3": "all pairs repeat 6.1 headings; no new rule",
         "6.4": "heading has a question mark and states sequences, not an alternation; left out",
         "6.5": "vowel not specified by the author: short vowels taken as literal, both orders of stop and resonant literal (T-017), unrestricted position extended",
@@ -281,6 +281,11 @@ if __name__ == "__main__":
         "| 5 | 6.5, p. 23 | The place is given as a vowel between a stop and a resonant, in that wording, with no order stated (the examples show both orders, but they are not the basis). | Added the reverse order as literal, since the wording does not fix the order. | added: 6.5 +a, +e, +i, +o, +u between resonant and stop. unchanged: 6.5 +V between stop and resonant, x:6.5 +V any position |",
         "| 6 | 5.13 item 2, p. 20 | States a to o before a following u. 6.1 1b states a/o with no condition, so 5.13.2 is covered by 6.1.1b (the red team's dead-code remark is right). Both are stated, so the rule is kept. The word 'following' does not say the u is adjacent; the encoded rule needs the u immediately after (the encoder's reading, narrower than the source). | No change; duplication noted. | unchanged: 5.13.2 a/o, 6.1.1b a/o |",
         "| 7 | B3, p. 13 | B3 defines the prothetic vowel as an initial vowel present or absent, and then says that a varies with o, e, ai (and that o, e, ē, ai interchange with a). The interchange sentences themselves do not say 'word-initial'. The restriction to initial position follows from the definition of the prothetic vowel but is the encoder's reading for the vowel/vowel rules. | No change; noted. | unchanged: B3 a/o, a/e, a/ē, a/ai, o/ai (position initial) |",
+        "",
+        "## Amendments after R-003", "",
+        "| Section | Change |", "|---|---|",
+        "| 6.2 | The 15 equal-consonant rules (short vowel a, i, u plus double s, l, m, n, r against long vowel plus single) were promoted from extended to literal: the stated schema is exemplified by an equal-consonant pair. Sides and conditions unchanged. The general unequal-consonant schema remains not spelled out. |",
+        "| 5.4 | The aspiration pair (one form with a rough breathing) remains unreproduced, by decision. |",
         "",
         "Noticed, not changed: the 6.1 summary list and 6.3 are consistent with 6.1; 5.13.1 contains one entry (ps to s p) left out as in T-013. No plain error found beyond the above.",
     ]

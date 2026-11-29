@@ -61,3 +61,7 @@ The red team checked this sign-off against the source pages (`redteam/R-002.md`,
 | 5.9 / B3 | The rough breathing blocks initial-position rules | No alternation of aspiration is stated or exemplified | No rule added. Recorded as a limit |
 
 The rule list now has 292 rules: 145 literal, 147 extended. The sign-off keeps its limited sense: this is an encoding of what the essay states, checked twice against the pages by agents and by an AI coordinator, not by a specialist.
+
+## Second addendum, 2026-11-29: after the third red-team round
+
+The red team reviewed the two places where I overruled the second encoder (`redteam/R-003.md`, finding F8). Result: the 15 rules for a short vowel with a double consonant against a long vowel with a single one are promoted from extended to literal, because the source prints an example of exactly that case. The list has 292 rules, 160 literal and 132 extended. One printed pair in section 5.4 (one form with a rough breathing) remains unreproduced by decision. The cost-versus-fidelity reports 001 and 002 were computed before this promotion, with 145 literal rules.

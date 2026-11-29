@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written test fixture in the structure of the Perseus LSJ files.
+     The entries are invented for testing; glosses are the project's own words. -->
+<TEI.2>
+  <teiHeader><fileDesc><titleStmt><title>Fixture</title></titleStmt></fileDesc></teiHeader>
+  <text>
+    <body>
+      <div0 n="*k" type="alphabetic letter">
+        <head lang="greek">*k</head>
+
+        <entryFree id="n1" key="ka/bos" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">ka/bos</orth>, <gen lang="greek">o(</gen>,
+          <sense id="n1.0" n="A" level="1"> <tr>a measure of corn</tr>, <bibl><author>Hom.</author></bibl>.</sense>
+        </entryFree>
+
+        <entryFree id="n2" key="ka/bbos" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">ka/bbos</orth>,
+          <sense id="n2.0" n="A" level="1"> <xr opt="n"> <lbl opt="n">=</lbl> <ref targOrder="U" lang="greek">ka/bos</ref> </xr>, <bibl><author>Hsch.</author></bibl></sense>
+        </entryFree>
+
+        <entryFree id="n3" key="ga/nos1" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">ga/nos</orth>, <gen lang="greek">to/</gen>,
+          <sense id="n3.0" n="A" level="1"> <tr>brightness</tr>.</sense>
+        </entryFree>
+
+        <entryFree id="n4" key="ga/nos2" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">ga/nos</orth>, <gen lang="greek">o(</gen>,
+          <sense id="n4.0" n="A" level="1"> <tr>garden</tr>, (a foreign word, <foreign lang="greek">ka/bos</foreign> being the native one).</sense>
+        </entryFree>
+
+        <entryFree id="n5" key="ga/nnos" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">ga/nnos</orth>,
+          <sense id="n5.0" n="A" level="1"> <xr opt="n"> <lbl opt="n">v.</lbl> <ref targOrder="U" lang="greek">ga/nos</ref> </xr>.</sense>
+        </entryFree>
+
+        <entryFree id="n6" key="la/da" type="gloss" opt="n">
+          <orth extent="full" lang="greek" opt="n">la/da:</orth> <foreign lang="greek">ka/bos</foreign>, <bibl><author>Hsch.</author></bibl>
+        </entryFree>
+
+        <entryFree id="n7" key="da/mos" type="gloss" opt="n">
+          <orth extent="full" lang="greek" opt="n">da/mos:</orth> <foreign lang="greek">o( ka/bos, ga/nos</foreign>
+          (<gramGrp><gram type="dialect">Lacon.</gram></gramGrp>), <bibl><author>Hsch.</author></bibl>
+          (cf. <foreign lang="greek">ga/nnos</foreign>).
+        </entryFree>
+
+        <entryFree id="n8" key="ba=ris" type="gloss" opt="n">
+          <orth extent="full" lang="greek" opt="n">ba=ris:</orth> <foreign lang="greek">ploi=on mikro/n</foreign>, <bibl><author>Hsch.</author></bibl>
+        </entryFree>
+
+        <entryFree id="n9" key="sa/kos" type="main" opt="n">
+          <orth extent="full" lang="greek" opt="n">sa/kos</orth>, <gen lang="greek">to/</gen>,
+          <sense id="n9.0" n="A" level="1"> <tr>shield</tr>; <xr opt="n"> <lbl opt="n">cf.</lbl> <ref targOrder="U" lang="greek">sa/kkos.</ref> </xr>
+            Later like <ref targOrder="U" lang="greek">ka/bos II</ref>.</sense>
+        </entryFree>
+      </div0>
+    </body>
+  </text>
+</TEI.2>

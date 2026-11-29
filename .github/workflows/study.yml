@@ -111,7 +111,8 @@ jobs:
           merge-multiple: true
       - name: Merge the parts
         run: |
-          python -m tools.permissiveness --merge raw/raw-*.json --out permissiveness.json --md permissiveness.md
+          python -m tools.permissiveness --merge raw/raw-*.json --expect-first-seed 0 \
+            --expect-seeds "$(( PARTS * SEEDS_PER_PART ))" --out permissiveness.json --md permissiveness.md
           cat permissiveness.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
