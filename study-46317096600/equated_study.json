@@ -1,0 +1,2689 @@
+{
+ "config": {
+  "alpha": 0.05,
+  "first_seed": 0,
+  "inputs": {
+   "code_sha256": "5eab1e096906aa63f181065a83d2810e7ca7786bb401806623e385a4d6a46d45",
+   "profile_sha256": "19325ed5411576fed96c6186e7307b3b9fd7bee8c1d4fbb80f769fd62d1fadc1",
+   "python": "3.12",
+   "rules_sha256": "d0400d3baebda00a3c5887303d00471aa1274c106dd2cc30858cd38a4a2901ae"
+  },
+  "lexicon": {
+   "n_control": 1900,
+   "n_flagged": 1500,
+   "n_unlabelled": 500
+  },
+  "scenarios": {
+   "null-clustered": {
+    "more": [
+     0.6,
+     0.0
+    ],
+    "other": [
+     0.1,
+     0.1
+    ],
+    "relative": [
+     0.1,
+     0.1
+    ],
+    "rule": [
+     0.05,
+     0.05
+    ],
+    "synonym": [
+     0.2,
+     0.2
+    ]
+   },
+   "null-coverage-uneven": {
+    "other": [
+     0.1,
+     0.1
+    ],
+    "partner_labelled": [
+     0.6,
+     0.05
+    ],
+    "relative": [
+     0.1,
+     0.1
+    ],
+    "rule": [
+     0.05,
+     0.05
+    ],
+    "synonym": [
+     0.2,
+     0.2
+    ]
+   },
+   "null-equal": {
+    "other": [
+     0.1,
+     0.1
+    ],
+    "relative": [
+     0.1,
+     0.1
+    ],
+    "rule": [
+     0.05,
+     0.05
+    ],
+    "synonym": [
+     0.2,
+     0.2
+    ]
+   },
+   "null-nothing": {
+    "other": [
+     0.1,
+     0.1
+    ],
+    "relative": [
+     0.1,
+     0.1
+    ],
+    "rule": [
+     0.0,
+     0.0
+    ],
+    "synonym": [
+     0.2,
+     0.2
+    ]
+   },
+   "null-other-uneven": {
+    "other": [
+     0.25,
+     0.05
+    ],
+    "relative": [
+     0.1,
+     0.1
+    ],
+    "rule": [
+     0.05,
+     0.05
+    ],
+    "synonym": [
+     0.2,
+     0.2
+    ]
+   },
+   "null-relatives-uneven": {
+    "other": [
+     0.1,
+     0.1
+    ],
+    "relative": [
+     0.3,
+     0.05
+    ],
+    "rule": [
+     0.05,
+     0.05
+    ],
+    "synonym": [
+     0.2,
+     0.2
+    ]
+   },
+   "null-synonyms-uneven": {
+    "other": [
+     0.1,
+     0.1
+    ],
+    "relative": [
+     0.1,
+     0.1
+    ],
+    "rule": [
+     0.05,
+     0.05
+    ],
+    "synonym": [
+     0.4,
+     0.1
+    ]
+   },
+   "power-10-5-noisy": {
+    "more": [
+     0.3,
+     0.3
+    ],
+    "other": [
+     0.25,
+     0.25
+    ],
+    "relative": [
+     0.1,
+     0.1
+    ],
+    "rule": [
+     0.1,
+     0.05
+    ],
+    "synonym": [
+     0.4,
+     0.4
+    ]
+   },
+   "power-6-3": {
+    "other": [
+     0.1,
+     0.1
+    ],
+    "relative": [
+     0.1,
+     0.1
+    ],
+    "rule": [
+     0.06,
+     0.03
+    ],
+    "synonym": [
+     0.2,
+     0.2
+    ]
+   },
+   "power-8-4": {
+    "other": [
+     0.1,
+     0.1
+    ],
+    "relative": [
+     0.1,
+     0.1
+    ],
+    "rule": [
+     0.08,
+     0.04
+    ],
+    "synonym": [
+     0.2,
+     0.2
+    ]
+   }
+  },
+  "seeds": 400,
+  "settings": [
+   "literal-ending-k1",
+   "all-ending-k1",
+   "literal-ending-k2",
+   "all-ending-k2"
+  ],
+  "shards": 20
+ },
+ "settings": {
+  "all-ending-k1": {
+   "chance_rule": 0.33014821184369936,
+   "chance_rule_ci95": [
+    0.32942340909954976,
+    0.33087382244746383
+   ],
+   "chance_rule_n": [
+    533296,
+    1615323
+   ],
+   "classification": {
+    "other": {
+     "counts": {
+      "far": 10445,
+      "other": 1069059,
+      "rule": 533296,
+      "same": 2523
+     },
+     "far": 0.006466199020257868,
+     "n": 1615323,
+     "other": 0.6618236724172193,
+     "rule": 0.33014821184369936,
+     "same": 0.0015619167188234179
+    },
+    "relative": {
+     "counts": {
+      "far": 5826,
+      "other": 6416,
+      "rule": 17248,
+      "same": 1414838
+     },
+     "far": 0.004033709794451122,
+     "n": 1444328,
+     "other": 0.004442204263851424,
+     "rule": 0.011941885776637993,
+     "same": 0.9795822001650595
+    },
+    "rule": {
+     "counts": {
+      "far": 22008,
+      "other": 172923,
+      "rule": 536176,
+      "same": 868
+     },
+     "far": 0.030066600635267598,
+     "n": 731975,
+     "other": 0.23624167492059156,
+     "rule": 0.7325058915946583,
+     "same": 0.0011858328494825643
+    },
+    "synonym": {
+     "counts": {
+      "far": 3008405,
+      "other": 28562,
+      "rule": 696,
+      "same": 0
+     },
+     "far": 0.990368253489607,
+     "n": 3037663,
+     "other": 0.009402623003275873,
+     "rule": 0.00022912350711714894,
+     "same": 0.0
+    }
+   },
+   "scenarios": {
+    "null-clustered": {
+     "ci95": {
+      "reject_rate": [
+       0.1027452164309981,
+       0.16924632001395734
+      ],
+      "reject_share": [
+       0.16603379477003766,
+       0.24462602044730725
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 888,
+       "other": 90004,
+       "rule": 45009,
+       "same": 198
+      },
+      "relative": {
+       "far": 557,
+       "other": 616,
+       "rule": 1695,
+       "same": 133092
+      },
+      "rule": {
+       "far": 3421,
+       "other": 26996,
+       "rule": 82537,
+       "same": 144
+      },
+      "synonym": {
+       "far": 269695,
+       "other": 2510,
+       "rule": 72,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.1875,
+     "near_flagged": 220.6425,
+     "reject_rate": 0.1325,
+     "reject_rate_n": [
+      53,
+      400
+     ],
+     "reject_share": 0.2025,
+     "reject_share_n": [
+      81,
+      400
+     ],
+     "rule_control": 133.625,
+     "rule_flagged": 113.91,
+     "units_control": 1956.1325,
+     "units_flagged": 1545.255
+    },
+    "null-coverage-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.0,
+       0.009512294482932589
+      ],
+      "reject_share": [
+       0.02096129411457389,
+       0.05788513975455343
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 907,
+       "other": 90451,
+       "rule": 44999,
+       "same": 223
+      },
+      "relative": {
+       "far": 542,
+       "other": 617,
+       "rule": 1644,
+       "same": 133039
+      },
+      "rule": {
+       "far": 2132,
+       "other": 15989,
+       "rule": 50202,
+       "same": 68
+      },
+      "synonym": {
+       "far": 269648,
+       "other": 2470,
+       "rule": 62,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.6675,
+     "near_flagged": 220.2025,
+     "reject_rate": 0.0,
+     "reject_rate_n": [
+      0,
+      400
+     ],
+     "reject_share": 0.035,
+     "reject_share_n": [
+      14,
+      400
+     ],
+     "rule_control": 133.6475,
+     "rule_flagged": 104.1925,
+     "units_control": 1928.27,
+     "units_flagged": 1768.3
+    },
+    "null-equal": {
+     "ci95": {
+      "reject_rate": [
+       0.013635091682402706,
+       0.04540158807638326
+      ],
+      "reject_share": [
+       0.010168386739211567,
+       0.038963415964403725
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 826,
+       "other": 89618,
+       "rule": 44925,
+       "same": 201
+      },
+      "relative": {
+       "far": 580,
+       "other": 607,
+       "rule": 1682,
+       "same": 133760
+      },
+      "rule": {
+       "far": 2037,
+       "other": 16039,
+       "rule": 50233,
+       "same": 77
+      },
+      "synonym": {
+       "far": 269454,
+       "other": 2499,
+       "rule": 59,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.4475,
+     "near_flagged": 218.53,
+     "reject_rate": 0.025,
+     "reject_rate_n": [
+      10,
+      400
+     ],
+     "reject_share": 0.02,
+     "reject_share_n": [
+      8,
+      400
+     ],
+     "rule_control": 134.145,
+     "rule_flagged": 103.81,
+     "units_control": 1956.375,
+     "units_flagged": 1544.29
+    },
+    "null-nothing": {
+     "ci95": {
+      "reject_rate": [
+       0.008502291060486266,
+       0.03567707311554369
+      ],
+      "reject_share": [
+       0.006892291879069094,
+       0.03233463376937552
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 868,
+       "other": 90031,
+       "rule": 44603,
+       "same": 226
+      },
+      "relative": {
+       "far": 560,
+       "other": 629,
+       "rule": 1620,
+       "same": 133410
+      },
+      "rule": {
+       "far": 0,
+       "other": 0,
+       "rule": 0,
+       "same": 0
+      },
+      "synonym": {
+       "far": 269473,
+       "other": 2543,
+       "rule": 64,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 193.5375,
+     "near_flagged": 153.965,
+     "reject_rate": 0.0175,
+     "reject_rate_n": [
+      7,
+      400
+     ],
+     "reject_share": 0.015,
+     "reject_share_n": [
+      6,
+      400
+     ],
+     "rule_control": 65.495,
+     "rule_flagged": 50.1375,
+     "units_control": 1957.0575,
+     "units_flagged": 1544.7775
+    },
+    "null-other-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.9904877055170676,
+       1.0
+      ],
+      "reject_share": [
+       0.0,
+       0.009512294482932589
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 1215,
+       "other": 124573,
+       "rule": 61527,
+       "same": 287
+      },
+      "relative": {
+       "far": 546,
+       "other": 606,
+       "rule": 1610,
+       "same": 133513
+      },
+      "rule": {
+       "far": 2031,
+       "other": 16390,
+       "rule": 49552,
+       "same": 78
+      },
+      "synonym": {
+       "far": 269134,
+       "other": 2616,
+       "rule": 46,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 188.095,
+     "near_flagged": 429.2175,
+     "reject_rate": 1.0,
+     "reject_rate_n": [
+      400,
+      400
+     ],
+     "reject_share": 0.0,
+     "reject_share_n": [
+      0,
+      400
+     ],
+     "rule_control": 102.2525,
+     "rule_flagged": 173.6725,
+     "units_control": 1956.415,
+     "units_flagged": 1545.155
+    },
+    "null-relatives-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.026701694894358828,
+       0.0670020545575245
+      ],
+      "reject_share": [
+       0.022855029726723868,
+       0.06094384266998878
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 915,
+       "other": 89698,
+       "rule": 44934,
+       "same": 187
+      },
+      "relative": {
+       "far": 836,
+       "other": 889,
+       "rule": 2442,
+       "same": 214089
+      },
+      "rule": {
+       "far": 1989,
+       "other": 15982,
+       "rule": 49939,
+       "same": 99
+      },
+      "synonym": {
+       "far": 269840,
+       "other": 2593,
+       "rule": 56,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 275.4525,
+     "near_flagged": 222.9625,
+     "reject_rate": 0.0425,
+     "reject_rate_n": [
+      17,
+      400
+     ],
+     "reject_share": 0.0375,
+     "reject_share_n": [
+      15,
+      400
+     ],
+     "rule_control": 132.5975,
+     "rule_flagged": 106.56,
+     "units_control": 1948.0525,
+     "units_flagged": 1573.8575
+    },
+    "null-synonyms-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.008502291060486266,
+       0.03567707311554369
+      ],
+      "reject_share": [
+       0.00044144778192630255,
+       0.014023285228591623
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 848,
+       "other": 89720,
+       "rule": 45168,
+       "same": 209
+      },
+      "relative": {
+       "far": 529,
+       "other": 626,
+       "rule": 1593,
+       "same": 133082
+      },
+      "rule": {
+       "far": 1990,
+       "other": 16108,
+       "rule": 50343,
+       "same": 79
+      },
+      "synonym": {
+       "far": 313374,
+       "other": 3228,
+       "rule": 83,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 276.75,
+     "near_flagged": 222.0675,
+     "reject_rate": 0.0175,
+     "reject_rate_n": [
+      7,
+      400
+     ],
+     "reject_share": 0.0025,
+     "reject_share_n": [
+      1,
+      400
+     ],
+     "rule_control": 134.66,
+     "rule_flagged": 103.8275,
+     "units_control": 1937.8275,
+     "units_flagged": 1574.985
+    },
+    "power-10-5-noisy": {
+     "ci95": {
+      "reject_rate": [
+       0.8555490892367144,
+       0.9170313210665983
+      ],
+      "reject_share": [
+       0.5235553047379993,
+       0.6200654125619756
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 2279,
+       "other": 225327,
+       "rule": 111845,
+       "same": 536
+      },
+      "relative": {
+       "far": 534,
+       "other": 606,
+       "rule": 1647,
+       "same": 133517
+      },
+      "rule": {
+       "far": 4248,
+       "other": 32886,
+       "rule": 102660,
+       "same": 167
+      },
+      "synonym": {
+       "far": 538622,
+       "other": 4931,
+       "rule": 124,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 547.8275,
+     "near_flagged": 488.395,
+     "reject_rate": 0.89,
+     "reject_rate_n": [
+      356,
+      400
+     ],
+     "reject_share": 0.5725,
+     "reject_share_n": [
+      229,
+      400
+     ],
+     "rule_control": 229.91,
+     "rule_flagged": 232.8875,
+     "units_control": 1994.08,
+     "units_flagged": 1574.92
+    },
+    "power-6-3": {
+     "ci95": {
+      "reject_rate": [
+       0.6948757453954709,
+       0.7805583532527215
+      ],
+      "reject_share": [
+       0.25953936376231396,
+       0.3492179925584445
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 866,
+       "other": 89792,
+       "rule": 44847,
+       "same": 206
+      },
+      "relative": {
+       "far": 576,
+       "other": 577,
+       "rule": 1598,
+       "same": 133751
+      },
+      "rule": {
+       "far": 1806,
+       "other": 13976,
+       "rule": 43273,
+       "same": 71
+      },
+      "synonym": {
+       "far": 269121,
+       "other": 2615,
+       "rule": 66,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 243.575,
+     "near_flagged": 232.6375,
+     "reject_rate": 0.74,
+     "reject_rate_n": [
+      296,
+      400
+     ],
+     "reject_share": 0.3025,
+     "reject_share_n": [
+      121,
+      400
+     ],
+     "rule_control": 106.3225,
+     "rule_flagged": 114.2975,
+     "units_control": 1957.105,
+     "units_flagged": 1544.9975
+    },
+    "power-8-4": {
+     "ci95": {
+      "reject_rate": [
+       0.8389809021736974,
+       0.9038848769641032
+      ],
+      "reject_share": [
+       0.32172143817218946,
+       0.4157993198657878
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 833,
+       "other": 89845,
+       "rule": 45439,
+       "same": 250
+      },
+      "relative": {
+       "far": 566,
+       "other": 643,
+       "rule": 1717,
+       "same": 133585
+      },
+      "rule": {
+       "far": 2354,
+       "other": 18557,
+       "rule": 57437,
+       "same": 85
+      },
+      "synonym": {
+       "far": 270044,
+       "other": 2557,
+       "rule": 64,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 261.895,
+     "near_flagged": 258.42,
+     "reject_rate": 0.875,
+     "reject_rate_n": [
+      350,
+      400
+     ],
+     "reject_share": 0.3675,
+     "reject_share_n": [
+      147,
+      400
+     ],
+     "rule_control": 121.2775,
+     "rule_flagged": 135.485,
+     "units_control": 1956.315,
+     "units_flagged": 1544.8
+    }
+   }
+  },
+  "all-ending-k2": {
+   "chance_rule": 0.4237845929266159,
+   "chance_rule_ci95": [
+    0.4230227251429144,
+    0.424546823210766
+   ],
+   "chance_rule_n": [
+    684549,
+    1615323
+   ],
+   "classification": {
+    "other": {
+     "counts": {
+      "far": 10445,
+      "other": 917806,
+      "rule": 684549,
+      "same": 2523
+     },
+     "far": 0.006466199020257868,
+     "n": 1615323,
+     "other": 0.5681872913343028,
+     "rule": 0.4237845929266159,
+     "same": 0.0015619167188234179
+    },
+    "relative": {
+     "counts": {
+      "far": 5826,
+      "other": 4214,
+      "rule": 19450,
+      "same": 1414838
+     },
+     "far": 0.004033709794451122,
+     "n": 1444328,
+     "other": 0.0029176198204286007,
+     "rule": 0.013466470220060818,
+     "same": 0.9795822001650595
+    },
+    "rule": {
+     "counts": {
+      "far": 22008,
+      "other": 873,
+      "rule": 708226,
+      "same": 868
+     },
+     "far": 0.030066600635267598,
+     "n": 731975,
+     "other": 0.0011926636838689845,
+     "rule": 0.9675549028313809,
+     "same": 0.0011858328494825643
+    },
+    "synonym": {
+     "counts": {
+      "far": 3008405,
+      "other": 23862,
+      "rule": 5396,
+      "same": 0
+     },
+     "far": 0.990368253489607,
+     "n": 3037663,
+     "other": 0.007855380929352597,
+     "rule": 0.0017763655810404248,
+     "same": 0.0
+    }
+   },
+   "scenarios": {
+    "null-clustered": {
+     "ci95": {
+      "reject_rate": [
+       0.024769062977271727,
+       0.06398224794702626
+      ],
+      "reject_share": [
+       0.01724302089133973,
+       0.05169853592261691
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 888,
+       "other": 77218,
+       "rule": 57795,
+       "same": 198
+      },
+      "relative": {
+       "far": 557,
+       "other": 420,
+       "rule": 1891,
+       "same": 133092
+      },
+      "rule": {
+       "far": 3421,
+       "other": 116,
+       "rule": 109417,
+       "same": 144
+      },
+      "synonym": {
+       "far": 269695,
+       "other": 2079,
+       "rule": 503,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.1875,
+     "near_flagged": 220.6425,
+     "reject_rate": 0.04,
+     "reject_rate_n": [
+      16,
+      400
+     ],
+     "reject_share": 0.03,
+     "reject_share_n": [
+      12,
+      400
+     ],
+     "rule_control": 172.7,
+     "rule_flagged": 136.3025,
+     "units_control": 1956.1325,
+     "units_flagged": 1545.255
+    },
+    "null-coverage-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.0,
+       0.009512294482932589
+      ],
+      "reject_share": [
+       0.015423636191535604,
+       0.048565482094835695
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 907,
+       "other": 77581,
+       "rule": 57869,
+       "same": 223
+      },
+      "relative": {
+       "far": 542,
+       "other": 392,
+       "rule": 1869,
+       "same": 133039
+      },
+      "rule": {
+       "far": 2132,
+       "other": 87,
+       "rule": 66104,
+       "same": 68
+      },
+      "synonym": {
+       "far": 269648,
+       "other": 2049,
+       "rule": 483,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.6675,
+     "near_flagged": 220.2025,
+     "reject_rate": 0.0,
+     "reject_rate_n": [
+      0,
+      400
+     ],
+     "reject_share": 0.0275,
+     "reject_share_n": [
+      11,
+      400
+     ],
+     "rule_control": 172.805,
+     "rule_flagged": 135.385,
+     "units_control": 1928.27,
+     "units_flagged": 1768.3
+    },
+    "null-equal": {
+     "ci95": {
+      "reject_rate": [
+       0.022855029726723868,
+       0.06094384266998878
+      ],
+      "reject_share": [
+       0.011881583472389982,
+       0.042202657758810644
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 826,
+       "other": 77014,
+       "rule": 57529,
+       "same": 201
+      },
+      "relative": {
+       "far": 580,
+       "other": 409,
+       "rule": 1880,
+       "same": 133760
+      },
+      "rule": {
+       "far": 2037,
+       "other": 76,
+       "rule": 66196,
+       "same": 77
+      },
+      "synonym": {
+       "far": 269454,
+       "other": 2063,
+       "rule": 495,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.4475,
+     "near_flagged": 218.53,
+     "reject_rate": 0.0375,
+     "reject_rate_n": [
+      15,
+      400
+     ],
+     "reject_share": 0.0225,
+     "reject_share_n": [
+      9,
+      400
+     ],
+     "rule_control": 173.2,
+     "rule_flagged": 134.6575,
+     "units_control": 1956.375,
+     "units_flagged": 1544.29
+    },
+    "null-nothing": {
+     "ci95": {
+      "reject_rate": [
+       0.010168386739211567,
+       0.038963415964403725
+      ],
+      "reject_share": [
+       0.010168386739211567,
+       0.038963415964403725
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 868,
+       "other": 77232,
+       "rule": 57402,
+       "same": 226
+      },
+      "relative": {
+       "far": 560,
+       "other": 420,
+       "rule": 1829,
+       "same": 133410
+      },
+      "rule": {
+       "far": 0,
+       "other": 0,
+       "rule": 0,
+       "same": 0
+      },
+      "synonym": {
+       "far": 269473,
+       "other": 2133,
+       "rule": 474,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 193.5375,
+     "near_flagged": 153.965,
+     "reject_rate": 0.02,
+     "reject_rate_n": [
+      8,
+      400
+     ],
+     "reject_share": 0.02,
+     "reject_share_n": [
+      8,
+      400
+     ],
+     "rule_control": 83.6825,
+     "rule_flagged": 65.3625,
+     "units_control": 1957.0575,
+     "units_flagged": 1544.7775
+    },
+    "null-other-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.9904877055170676,
+       1.0
+      ],
+      "reject_share": [
+       0.0,
+       0.009512294482932589
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 1215,
+       "other": 106666,
+       "rule": 79434,
+       "same": 287
+      },
+      "relative": {
+       "far": 546,
+       "other": 400,
+       "rule": 1816,
+       "same": 133513
+      },
+      "rule": {
+       "far": 2031,
+       "other": 81,
+       "rule": 65861,
+       "same": 78
+      },
+      "synonym": {
+       "far": 269134,
+       "other": 2205,
+       "rule": 457,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 188.095,
+     "near_flagged": 429.2175,
+     "reject_rate": 1.0,
+     "reject_rate_n": [
+      400,
+      400
+     ],
+     "reject_share": 0.0,
+     "reject_share_n": [
+      0,
+      400
+     ],
+     "rule_control": 133.8275,
+     "rule_flagged": 224.8625,
+     "units_control": 1956.415,
+     "units_flagged": 1545.155
+    },
+    "null-relatives-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.03659849403266932,
+       0.08186744805714069
+      ],
+      "reject_share": [
+       0.024769062977271727,
+       0.06398224794702626
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 915,
+       "other": 77128,
+       "rule": 57504,
+       "same": 187
+      },
+      "relative": {
+       "far": 836,
+       "other": 569,
+       "rule": 2762,
+       "same": 214089
+      },
+      "rule": {
+       "far": 1989,
+       "other": 79,
+       "rule": 65842,
+       "same": 99
+      },
+      "synonym": {
+       "far": 269840,
+       "other": 2147,
+       "rule": 502,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 275.4525,
+     "near_flagged": 222.9625,
+     "reject_rate": 0.055,
+     "reject_rate_n": [
+      22,
+      400
+     ],
+     "reject_share": 0.04,
+     "reject_share_n": [
+      16,
+      400
+     ],
+     "rule_control": 170.775,
+     "rule_flagged": 138.2475,
+     "units_control": 1948.0525,
+     "units_flagged": 1573.8575
+    },
+    "null-synonyms-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.006892291879069094,
+       0.03233463376937552
+      ],
+      "reject_share": [
+       0.011881583472389982,
+       0.042202657758810644
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 848,
+       "other": 77084,
+       "rule": 57804,
+       "same": 209
+      },
+      "relative": {
+       "far": 529,
+       "other": 408,
+       "rule": 1811,
+       "same": 133082
+      },
+      "rule": {
+       "far": 1990,
+       "other": 88,
+       "rule": 66363,
+       "same": 79
+      },
+      "synonym": {
+       "far": 313374,
+       "other": 2714,
+       "rule": 597,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 276.75,
+     "near_flagged": 222.0675,
+     "reject_rate": 0.015,
+     "reject_rate_n": [
+      6,
+      400
+     ],
+     "reject_share": 0.0225,
+     "reject_share_n": [
+      9,
+      400
+     ],
+     "rule_control": 173.265,
+     "rule_flagged": 135.58,
+     "units_control": 1937.8275,
+     "units_flagged": 1574.985
+    },
+    "power-10-5-noisy": {
+     "ci95": {
+      "reject_rate": [
+       0.909365883611727,
+       0.957310858715707
+      ],
+      "reject_share": [
+       0.6379013663789354,
+       0.7285790846623798
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 2279,
+       "other": 193527,
+       "rule": 143645,
+       "same": 536
+      },
+      "relative": {
+       "far": 534,
+       "other": 396,
+       "rule": 1857,
+       "same": 133517
+      },
+      "rule": {
+       "far": 4248,
+       "other": 164,
+       "rule": 135382,
+       "same": 167
+      },
+      "synonym": {
+       "far": 538622,
+       "other": 4162,
+       "rule": 893,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 547.8275,
+     "near_flagged": 488.395,
+     "reject_rate": 0.9375,
+     "reject_rate_n": [
+      375,
+      400
+     ],
+     "reject_share": 0.685,
+     "reject_share_n": [
+      274,
+      400
+     ],
+     "rule_control": 288.375,
+     "rule_flagged": 290.545,
+     "units_control": 1994.08,
+     "units_flagged": 1574.92
+    },
+    "power-6-3": {
+     "ci95": {
+      "reject_rate": [
+       0.8417313726716423,
+       0.9060868449937435
+      ],
+      "reject_share": [
+       0.4363989287831383,
+       0.5338864400513497
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 866,
+       "other": 77030,
+       "rule": 57609,
+       "same": 206
+      },
+      "relative": {
+       "far": 576,
+       "other": 389,
+       "rule": 1786,
+       "same": 133751
+      },
+      "rule": {
+       "far": 1806,
+       "other": 86,
+       "rule": 57163,
+       "same": 71
+      },
+      "synonym": {
+       "far": 269121,
+       "other": 2199,
+       "rule": 482,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 243.575,
+     "near_flagged": 232.6375,
+     "reject_rate": 0.8775,
+     "reject_rate_n": [
+      351,
+      400
+     ],
+     "reject_share": 0.485,
+     "reject_share_n": [
+      194,
+      400
+     ],
+     "rule_control": 137.2325,
+     "rule_flagged": 148.91,
+     "units_control": 1957.105,
+     "units_flagged": 1544.9975
+    },
+    "power-8-4": {
+     "ci95": {
+      "reject_rate": [
+       0.9240363646933853,
+       0.9674025702719753
+      ],
+      "reject_share": [
+       0.6122516847047045,
+       0.7047043810607573
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 833,
+       "other": 77326,
+       "rule": 57958,
+       "same": 250
+      },
+      "relative": {
+       "far": 566,
+       "other": 411,
+       "rule": 1949,
+       "same": 133585
+      },
+      "rule": {
+       "far": 2354,
+       "other": 96,
+       "rule": 75898,
+       "same": 85
+      },
+      "synonym": {
+       "far": 270044,
+       "other": 2111,
+       "rule": 510,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 261.895,
+     "near_flagged": 258.42,
+     "reject_rate": 0.95,
+     "reject_rate_n": [
+      380,
+      400
+     ],
+     "reject_share": 0.66,
+     "reject_share_n": [
+      264,
+      400
+     ],
+     "rule_control": 156.22,
+     "rule_flagged": 176.195,
+     "units_control": 1956.315,
+     "units_flagged": 1544.8
+    }
+   }
+  },
+  "literal-ending-k1": {
+   "chance_rule": 0.1508552778608365,
+   "chance_rule_ci95": [
+    0.1503041711928173,
+    0.15140804515264933
+   ],
+   "chance_rule_n": [
+    243680,
+    1615323
+   ],
+   "classification": {
+    "other": {
+     "counts": {
+      "far": 10445,
+      "other": 1358675,
+      "rule": 243680,
+      "same": 2523
+     },
+     "far": 0.006466199020257868,
+     "n": 1615323,
+     "other": 0.8411166064000822,
+     "rule": 0.1508552778608365,
+     "same": 0.0015619167188234179
+    },
+    "relative": {
+     "counts": {
+      "far": 5826,
+      "other": 23664,
+      "rule": 0,
+      "same": 1414838
+     },
+     "far": 0.004033709794451122,
+     "n": 1444328,
+     "other": 0.016384090040489418,
+     "rule": 0.0,
+     "same": 0.9795822001650595
+    },
+    "rule": {
+     "counts": {
+      "far": 22008,
+      "other": 269140,
+      "rule": 439959,
+      "same": 868
+     },
+     "far": 0.030066600635267598,
+     "n": 731975,
+     "other": 0.367690153352232,
+     "rule": 0.6010574131630179,
+     "same": 0.0011858328494825643
+    },
+    "synonym": {
+     "counts": {
+      "far": 3008405,
+      "other": 28710,
+      "rule": 548,
+      "same": 0
+     },
+     "far": 0.990368253489607,
+     "n": 3037663,
+     "other": 0.009451344668582393,
+     "rule": 0.00018040184181062876,
+     "same": 0.0
+    }
+   },
+   "scenarios": {
+    "null-clustered": {
+     "ci95": {
+      "reject_rate": [
+       0.24533290277578762,
+       0.33370982237945873
+      ],
+      "reject_share": [
+       0.30008782765308767,
+       0.3928609836366214
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 888,
+       "other": 114548,
+       "rule": 20465,
+       "same": 198
+      },
+      "relative": {
+       "far": 557,
+       "other": 2311,
+       "rule": 0,
+       "same": 133092
+      },
+      "rule": {
+       "far": 3421,
+       "other": 42125,
+       "rule": 67408,
+       "same": 144
+      },
+      "synonym": {
+       "far": 269695,
+       "other": 2528,
+       "rule": 54,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.1875,
+     "near_flagged": 220.6425,
+     "reject_rate": 0.2875,
+     "reject_rate_n": [
+      115,
+      400
+     ],
+     "reject_share": 0.345,
+     "reject_share_n": [
+      138,
+      400
+     ],
+     "rule_control": 85.43,
+     "rule_flagged": 80.5175,
+     "units_control": 1956.1325,
+     "units_flagged": 1545.255
+    },
+    "null-coverage-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.00044144778192630255,
+       0.014023285228591623
+      ],
+      "reject_share": [
+       0.019089842300120428,
+       0.054804153041421555
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 907,
+       "other": 114783,
+       "rule": 20667,
+       "same": 223
+      },
+      "relative": {
+       "far": 542,
+       "other": 2261,
+       "rule": 0,
+       "same": 133039
+      },
+      "rule": {
+       "far": 2132,
+       "other": 24943,
+       "rule": 41248,
+       "same": 68
+      },
+      "synonym": {
+       "far": 269648,
+       "other": 2485,
+       "rule": 47,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.6675,
+     "near_flagged": 220.2025,
+     "reject_rate": 0.0025,
+     "reject_rate_n": [
+      1,
+      400
+     ],
+     "reject_share": 0.0325,
+     "reject_share_n": [
+      13,
+      400
+     ],
+     "rule_control": 86.05,
+     "rule_flagged": 67.2275,
+     "units_control": 1928.27,
+     "units_flagged": 1768.3
+    },
+    "null-equal": {
+     "ci95": {
+      "reject_rate": [
+       0.02865145855289397,
+       0.0700047294265747
+      ],
+      "reject_share": [
+       0.011881583472389982,
+       0.042202657758810644
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 826,
+       "other": 113768,
+       "rule": 20775,
+       "same": 201
+      },
+      "relative": {
+       "far": 580,
+       "other": 2289,
+       "rule": 0,
+       "same": 133760
+      },
+      "rule": {
+       "far": 2037,
+       "other": 25021,
+       "rule": 41251,
+       "same": 77
+      },
+      "synonym": {
+       "far": 269454,
+       "other": 2514,
+       "rule": 44,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.4475,
+     "near_flagged": 218.53,
+     "reject_rate": 0.045,
+     "reject_rate_n": [
+      18,
+      400
+     ],
+     "reject_share": 0.0225,
+     "reject_share_n": [
+      9,
+      400
+     ],
+     "rule_control": 86.4275,
+     "rule_flagged": 67.2625,
+     "units_control": 1956.375,
+     "units_flagged": 1544.29
+    },
+    "null-nothing": {
+     "ci95": {
+      "reject_rate": [
+       0.013635091682402706,
+       0.04540158807638326
+      ],
+      "reject_share": [
+       0.011881583472389982,
+       0.042202657758810644
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 868,
+       "other": 114306,
+       "rule": 20328,
+       "same": 226
+      },
+      "relative": {
+       "far": 560,
+       "other": 2249,
+       "rule": 0,
+       "same": 133410
+      },
+      "rule": {
+       "far": 0,
+       "other": 0,
+       "rule": 0,
+       "same": 0
+      },
+      "synonym": {
+       "far": 269473,
+       "other": 2564,
+       "rule": 43,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 193.5375,
+     "near_flagged": 153.965,
+     "reject_rate": 0.025,
+     "reject_rate_n": [
+      10,
+      400
+     ],
+     "reject_share": 0.0225,
+     "reject_share_n": [
+      9,
+      400
+     ],
+     "rule_control": 28.7975,
+     "rule_flagged": 22.13,
+     "units_control": 1957.0575,
+     "units_flagged": 1544.7775
+    },
+    "null-other-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.9710762636252322,
+       0.9946492492539086
+      ],
+      "reject_share": [
+       0.0,
+       0.009512294482932589
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 1215,
+       "other": 157944,
+       "rule": 28156,
+       "same": 287
+      },
+      "relative": {
+       "far": 546,
+       "other": 2216,
+       "rule": 0,
+       "same": 133513
+      },
+      "rule": {
+       "far": 2031,
+       "other": 25276,
+       "rule": 40666,
+       "same": 78
+      },
+      "synonym": {
+       "far": 269134,
+       "other": 2627,
+       "rule": 35,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 188.095,
+     "near_flagged": 429.2175,
+     "reject_rate": 0.9875,
+     "reject_rate_n": [
+      395,
+      400
+     ],
+     "reject_share": 0.0,
+     "reject_share_n": [
+      0,
+      400
+     ],
+     "rule_control": 70.91,
+     "rule_flagged": 99.1625,
+     "units_control": 1956.415,
+     "units_flagged": 1545.155
+    },
+    "null-relatives-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.013635091682402706,
+       0.04540158807638326
+      ],
+      "reject_share": [
+       0.015423636191535604,
+       0.048565482094835695
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 915,
+       "other": 114149,
+       "rule": 20483,
+       "same": 187
+      },
+      "relative": {
+       "far": 836,
+       "other": 3331,
+       "rule": 0,
+       "same": 214089
+      },
+      "rule": {
+       "far": 1989,
+       "other": 24932,
+       "rule": 40989,
+       "same": 99
+      },
+      "synonym": {
+       "far": 269840,
+       "other": 2599,
+       "rule": 50,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 275.4525,
+     "near_flagged": 222.9625,
+     "reject_rate": 0.025,
+     "reject_rate_n": [
+      10,
+      400
+     ],
+     "reject_share": 0.0275,
+     "reject_share_n": [
+      11,
+      400
+     ],
+     "rule_control": 85.73,
+     "rule_flagged": 66.5825,
+     "units_control": 1948.0525,
+     "units_flagged": 1573.8575
+    },
+    "null-synonyms-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.006892291879069094,
+       0.03233463376937552
+      ],
+      "reject_share": [
+       0.011881583472389982,
+       0.042202657758810644
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 848,
+       "other": 114229,
+       "rule": 20659,
+       "same": 209
+      },
+      "relative": {
+       "far": 529,
+       "other": 2219,
+       "rule": 0,
+       "same": 133082
+      },
+      "rule": {
+       "far": 1990,
+       "other": 25055,
+       "rule": 41396,
+       "same": 79
+      },
+      "synonym": {
+       "far": 313374,
+       "other": 3241,
+       "rule": 70,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 276.75,
+     "near_flagged": 222.0675,
+     "reject_rate": 0.015,
+     "reject_rate_n": [
+      6,
+      400
+     ],
+     "reject_share": 0.0225,
+     "reject_share_n": [
+      9,
+      400
+     ],
+     "rule_control": 86.635,
+     "rule_flagged": 67.14,
+     "units_control": 1937.8275,
+     "units_flagged": 1574.985
+    },
+    "power-10-5-noisy": {
+     "ci95": {
+      "reject_rate": [
+       0.9181325519428594,
+       0.9634015059673307
+      ],
+      "reject_share": [
+       0.7368470075474832,
+       0.8178261075420746
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 2279,
+       "other": 286130,
+       "rule": 51042,
+       "same": 536
+      },
+      "relative": {
+       "far": 534,
+       "other": 2253,
+       "rule": 0,
+       "same": 133517
+      },
+      "rule": {
+       "far": 4248,
+       "other": 51261,
+       "rule": 84285,
+       "same": 167
+      },
+      "synonym": {
+       "far": 538622,
+       "other": 4954,
+       "rule": 101,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 547.8275,
+     "near_flagged": 488.395,
+     "reject_rate": 0.945,
+     "reject_rate_n": [
+      378,
+      400
+     ],
+     "reject_share": 0.78,
+     "reject_share_n": [
+      312,
+      400
+     ],
+     "rule_control": 134.8175,
+     "rule_flagged": 154.265,
+     "units_control": 1994.08,
+     "units_flagged": 1574.92
+    },
+    "power-6-3": {
+     "ci95": {
+      "reject_rate": [
+       0.7263071912157604,
+       0.808556169763456
+      ],
+      "reject_share": [
+       0.3897078500703693,
+       0.48648118673999735
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 866,
+       "other": 114110,
+       "rule": 20529,
+       "same": 206
+      },
+      "relative": {
+       "far": 576,
+       "other": 2175,
+       "rule": 0,
+       "same": 133751
+      },
+      "rule": {
+       "far": 1806,
+       "other": 21813,
+       "rule": 35436,
+       "same": 71
+      },
+      "synonym": {
+       "far": 269121,
+       "other": 2626,
+       "rule": 55,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 243.575,
+     "near_flagged": 232.6375,
+     "reject_rate": 0.77,
+     "reject_rate_n": [
+      308,
+      400
+     ],
+     "reject_share": 0.4375,
+     "reject_share_n": [
+      175,
+      400
+     ],
+     "rule_control": 63.01,
+     "rule_flagged": 75.65,
+     "units_control": 1957.105,
+     "units_flagged": 1544.9975
+    },
+    "power-8-4": {
+     "ci95": {
+      "reject_rate": [
+       0.8751014143285968,
+       0.9321460656678132
+      ],
+      "reject_share": [
+       0.4760571108802418,
+       0.5734672743956116
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 833,
+       "other": 114708,
+       "rule": 20576,
+       "same": 250
+      },
+      "relative": {
+       "far": 566,
+       "other": 2360,
+       "rule": 0,
+       "same": 133585
+      },
+      "rule": {
+       "far": 2354,
+       "other": 28714,
+       "rule": 47280,
+       "same": 85
+      },
+      "synonym": {
+       "far": 270044,
+       "other": 2572,
+       "rule": 49,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 261.895,
+     "near_flagged": 258.42,
+     "reject_rate": 0.9075,
+     "reject_rate_n": [
+      363,
+      400
+     ],
+     "reject_share": 0.525,
+     "reject_share_n": [
+      210,
+      400
+     ],
+     "rule_control": 74.985,
+     "rule_flagged": 93.105,
+     "units_control": 1956.315,
+     "units_flagged": 1544.8
+    }
+   }
+  },
+  "literal-ending-k2": {
+   "chance_rule": 0.1797634281193297,
+   "chance_rule_ci95": [
+    0.17917203047955865,
+    0.18035634888815621
+   ],
+   "chance_rule_n": [
+    290376,
+    1615323
+   ],
+   "classification": {
+    "other": {
+     "counts": {
+      "far": 10445,
+      "other": 1311979,
+      "rule": 290376,
+      "same": 2523
+     },
+     "far": 0.006466199020257868,
+     "n": 1615323,
+     "other": 0.812208456141589,
+     "rule": 0.1797634281193297,
+     "same": 0.0015619167188234179
+    },
+    "relative": {
+     "counts": {
+      "far": 5826,
+      "other": 23524,
+      "rule": 140,
+      "same": 1414838
+     },
+     "far": 0.004033709794451122,
+     "n": 1444328,
+     "other": 0.016287159149445278,
+     "rule": 9.693089104413956e-05,
+     "same": 0.9795822001650595
+    },
+    "rule": {
+     "counts": {
+      "far": 22008,
+      "other": 142741,
+      "rule": 566358,
+      "same": 868
+     },
+     "far": 0.030066600635267598,
+     "n": 731975,
+     "other": 0.19500802623040403,
+     "rule": 0.7737395402848458,
+     "same": 0.0011858328494825643
+    },
+    "synonym": {
+     "counts": {
+      "far": 3008405,
+      "other": 26167,
+      "rule": 3091,
+      "same": 0
+     },
+     "far": 0.990368253489607,
+     "n": 3037663,
+     "other": 0.008614187946457524,
+     "rule": 0.001017558563935499,
+     "same": 0.0
+    }
+   },
+   "scenarios": {
+    "null-clustered": {
+     "ci95": {
+      "reject_rate": [
+       0.10496299040564636,
+       0.17198098456689445
+      ],
+      "reject_share": [
+       0.1363689819616431,
+       0.2099091323970924
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 888,
+       "other": 110663,
+       "rule": 24350,
+       "same": 198
+      },
+      "relative": {
+       "far": 557,
+       "other": 2293,
+       "rule": 18,
+       "same": 133092
+      },
+      "rule": {
+       "far": 3421,
+       "other": 22339,
+       "rule": 87194,
+       "same": 144
+      },
+      "synonym": {
+       "far": 269695,
+       "other": 2308,
+       "rule": 274,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.1875,
+     "near_flagged": 220.6425,
+     "reject_rate": 0.135,
+     "reject_rate_n": [
+      54,
+      400
+     ],
+     "reject_share": 0.17,
+     "reject_share_n": [
+      68,
+      400
+     ],
+     "rule_control": 107.26,
+     "rule_flagged": 92.6025,
+     "units_control": 1956.1325,
+     "units_flagged": 1545.255
+    },
+    "null-coverage-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.00044144778192630255,
+       0.014023285228591623
+      ],
+      "reject_share": [
+       0.015423636191535604,
+       0.048565482094835695
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 907,
+       "other": 110719,
+       "rule": 24731,
+       "same": 223
+      },
+      "relative": {
+       "far": 542,
+       "other": 2254,
+       "rule": 7,
+       "same": 133039
+      },
+      "rule": {
+       "far": 2132,
+       "other": 13213,
+       "rule": 52978,
+       "same": 68
+      },
+      "synonym": {
+       "far": 269648,
+       "other": 2268,
+       "rule": 264,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.6675,
+     "near_flagged": 220.2025,
+     "reject_rate": 0.0025,
+     "reject_rate_n": [
+      1,
+      400
+     ],
+     "reject_share": 0.0275,
+     "reject_share_n": [
+      11,
+      400
+     ],
+     "rule_control": 107.7625,
+     "rule_flagged": 84.6925,
+     "units_control": 1928.27,
+     "units_flagged": 1768.3
+    },
+    "null-equal": {
+     "ci95": {
+      "reject_rate": [
+       0.01724302089133973,
+       0.05169853592261691
+      ],
+      "reject_share": [
+       0.019089842300120428,
+       0.054804153041421555
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 826,
+       "other": 109865,
+       "rule": 24678,
+       "same": 201
+      },
+      "relative": {
+       "far": 580,
+       "other": 2272,
+       "rule": 17,
+       "same": 133760
+      },
+      "rule": {
+       "far": 2037,
+       "other": 13266,
+       "rule": 53006,
+       "same": 77
+      },
+      "synonym": {
+       "far": 269454,
+       "other": 2293,
+       "rule": 265,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 277.4475,
+     "near_flagged": 218.53,
+     "reject_rate": 0.03,
+     "reject_rate_n": [
+      12,
+      400
+     ],
+     "reject_share": 0.0325,
+     "reject_share_n": [
+      13,
+      400
+     ],
+     "rule_control": 108.0575,
+     "rule_flagged": 84.4825,
+     "units_control": 1956.375,
+     "units_flagged": 1544.29
+    },
+    "null-nothing": {
+     "ci95": {
+      "reject_rate": [
+       0.022855029726723868,
+       0.06094384266998878
+      ],
+      "reject_share": [
+       0.01724302089133973,
+       0.05169853592261691
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 868,
+       "other": 110362,
+       "rule": 24272,
+       "same": 226
+      },
+      "relative": {
+       "far": 560,
+       "other": 2236,
+       "rule": 13,
+       "same": 133410
+      },
+      "rule": {
+       "far": 0,
+       "other": 0,
+       "rule": 0,
+       "same": 0
+      },
+      "synonym": {
+       "far": 269473,
+       "other": 2330,
+       "rule": 277,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 193.5375,
+     "near_flagged": 153.965,
+     "reject_rate": 0.0375,
+     "reject_rate_n": [
+      15,
+      400
+     ],
+     "reject_share": 0.03,
+     "reject_share_n": [
+      12,
+      400
+     ],
+     "rule_control": 34.5675,
+     "rule_flagged": 26.825,
+     "units_control": 1957.0575,
+     "units_flagged": 1544.7775
+    },
+    "null-other-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.9781842791097156,
+       0.9974461108245959
+      ],
+      "reject_share": [
+       0.0,
+       0.009512294482932589
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 1215,
+       "other": 152537,
+       "rule": 33563,
+       "same": 287
+      },
+      "relative": {
+       "far": 546,
+       "other": 2204,
+       "rule": 12,
+       "same": 133513
+      },
+      "rule": {
+       "far": 2031,
+       "other": 13412,
+       "rule": 52530,
+       "same": 78
+      },
+      "synonym": {
+       "far": 269134,
+       "other": 2403,
+       "rule": 259,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 188.095,
+     "near_flagged": 429.2175,
+     "reject_rate": 0.9925,
+     "reject_rate_n": [
+      397,
+      400
+     ],
+     "reject_share": 0.0,
+     "reject_share_n": [
+      0,
+      400
+     ],
+     "rule_control": 90.2825,
+     "rule_flagged": 122.4,
+     "units_control": 1956.415,
+     "units_flagged": 1545.155
+    },
+    "null-relatives-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.024769062977271727,
+       0.06398224794702626
+      ],
+      "reject_share": [
+       0.015423636191535604,
+       0.048565482094835695
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 915,
+       "other": 110242,
+       "rule": 24390,
+       "same": 187
+      },
+      "relative": {
+       "far": 836,
+       "other": 3309,
+       "rule": 22,
+       "same": 214089
+      },
+      "rule": {
+       "far": 1989,
+       "other": 13296,
+       "rule": 52625,
+       "same": 99
+      },
+      "synonym": {
+       "far": 269840,
+       "other": 2346,
+       "rule": 303,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 275.4525,
+     "near_flagged": 222.9625,
+     "reject_rate": 0.04,
+     "reject_rate_n": [
+      16,
+      400
+     ],
+     "reject_share": 0.0275,
+     "reject_share_n": [
+      11,
+      400
+     ],
+     "rule_control": 107.0975,
+     "rule_flagged": 83.8975,
+     "units_control": 1948.0525,
+     "units_flagged": 1573.8575
+    },
+    "null-synonyms-uneven": {
+     "ci95": {
+      "reject_rate": [
+       0.006892291879069094,
+       0.03233463376937552
+      ],
+      "reject_share": [
+       0.015423636191535604,
+       0.048565482094835695
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 848,
+       "other": 110347,
+       "rule": 24541,
+       "same": 209
+      },
+      "relative": {
+       "far": 529,
+       "other": 2208,
+       "rule": 11,
+       "same": 133082
+      },
+      "rule": {
+       "far": 1990,
+       "other": 13238,
+       "rule": 53213,
+       "same": 79
+      },
+      "synonym": {
+       "far": 313374,
+       "other": 2965,
+       "rule": 346,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 276.75,
+     "near_flagged": 222.0675,
+     "reject_rate": 0.015,
+     "reject_rate_n": [
+      6,
+      400
+     ],
+     "reject_share": 0.0275,
+     "reject_share_n": [
+      11,
+      400
+     ],
+     "rule_control": 108.275,
+     "rule_flagged": 84.6075,
+     "units_control": 1937.8275,
+     "units_flagged": 1574.985
+    },
+    "power-10-5-noisy": {
+     "ci95": {
+      "reject_rate": [
+       0.9610365840355963,
+       0.9898316132607885
+      ],
+      "reject_share": [
+       0.8362345295635175,
+       0.9016788110466979
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 2279,
+       "other": 276227,
+       "rule": 60945,
+       "same": 536
+      },
+      "relative": {
+       "far": 534,
+       "other": 2236,
+       "rule": 17,
+       "same": 133517
+      },
+      "rule": {
+       "far": 4248,
+       "other": 27320,
+       "rule": 108226,
+       "same": 167
+      },
+      "synonym": {
+       "far": 538622,
+       "other": 4510,
+       "rule": 545,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 547.8275,
+     "near_flagged": 488.395,
+     "reject_rate": 0.98,
+     "reject_rate_n": [
+      392,
+      400
+     ],
+     "reject_share": 0.8725,
+     "reject_share_n": [
+      349,
+      400
+     ],
+     "rule_control": 161.7875,
+     "rule_flagged": 185.8125,
+     "units_control": 1994.08,
+     "units_flagged": 1574.92
+    },
+    "power-6-3": {
+     "ci95": {
+      "reject_rate": [
+       0.8751014143285968,
+       0.9321460656678132
+      ],
+      "reject_share": [
+       0.5639027290586998,
+       0.6589570046826405
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 866,
+       "other": 110246,
+       "rule": 24393,
+       "same": 206
+      },
+      "relative": {
+       "far": 576,
+       "other": 2162,
+       "rule": 13,
+       "same": 133751
+      },
+      "rule": {
+       "far": 1806,
+       "other": 11420,
+       "rule": 45829,
+       "same": 71
+      },
+      "synonym": {
+       "far": 269121,
+       "other": 2399,
+       "rule": 282,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 243.575,
+     "near_flagged": 232.6375,
+     "reject_rate": 0.9075,
+     "reject_rate_n": [
+      363,
+      400
+     ],
+     "reject_share": 0.6125,
+     "reject_share_n": [
+      245,
+      400
+     ],
+     "rule_control": 78.535,
+     "rule_flagged": 95.5525,
+     "units_control": 1957.105,
+     "units_flagged": 1544.9975
+    },
+    "power-8-4": {
+     "ci95": {
+      "reject_rate": [
+       0.9360177520529738,
+       0.9752309370227283
+      ],
+      "reject_share": [
+       0.663701495287283,
+       0.7523033410298853
+      ]
+     },
+     "classes": {
+      "other": {
+       "far": 833,
+       "other": 110771,
+       "rule": 24513,
+       "same": 250
+      },
+      "relative": {
+       "far": 566,
+       "other": 2350,
+       "rule": 10,
+       "same": 133585
+      },
+      "rule": {
+       "far": 2354,
+       "other": 15237,
+       "rule": 60757,
+       "same": 85
+      },
+      "synonym": {
+       "far": 270044,
+       "other": 2345,
+       "rule": 276,
+       "same": 0
+      }
+     },
+     "mixed": 0.0,
+     "near_control": 261.895,
+     "near_flagged": 258.42,
+     "reject_rate": 0.96,
+     "reject_rate_n": [
+      384,
+      400
+     ],
+     "reject_share": 0.71,
+     "reject_share_n": [
+      284,
+      400
+     ],
+     "rule_control": 93.7175,
+     "rule_flagged": 117.5525,
+     "units_control": 1956.315,
+     "units_flagged": 1544.8
+    }
+   }
+  }
+ }
+}
