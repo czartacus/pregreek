@@ -26,3 +26,8 @@ The lexicon is A Greek-English Lexicon by Henry George Liddell and Robert Scott,
 
 ## greek_profile.json
 Counts of adjacent sound segments and of citation endings over 109,022 LSJ headwords (main entries, first spelling, lower case). It holds no words, only counts. It is derived from the Perseus LSJ (CC BY-SA 4.0, attribution above) and is used to invent Greek-sounding words for the synthetic lexicons (`pregreek/synth2.py`).
+
+## Cross-references and etymology labels (kept outside the repository)
+Both tables were built twice independently and compared byte for byte (D-022).
+- LSJ cross-references: `python3 -I tools/run_isolated.py ingest.xref_a LSJ_DIR ENTRIES.csv OUT/xrefs.csv` (or `ingest.xref_b`). sha256 of the table from commit 1c34cdf of the Perseus files: `b97a9ad140052dc601ba69c42f27d3f554fd239c3a2fc8ca501bb5cefcd3b9a3`.
+- Wiktionary labels: `python3 -I tools/run_isolated.py ingest.wikt_a EXTRACT.jsonl FORMS.csv OUT_DIR` (or `ingest.wikt_b`). sha256 of `labels.csv` from the extract recorded in `sources.csv`: `af186f137ea1c281ba916915c7fe88621ed9121e87ad12af1ba3603c5cd1a37f`.

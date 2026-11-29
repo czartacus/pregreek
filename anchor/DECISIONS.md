@@ -142,3 +142,39 @@ Context: the owner asked that intensive code be parallelised on GitHub Actions. 
 Chosen: a `study` workflow runs up to 20 parts at once, each on its own four-core machine, each with its own range of seeds, and a last job merges them and refuses if a part is missing. Every random number depends only on (setting, scenario, seed), so the merged numbers are identical to a single run; a test checks this, including under different hash seeds. The test suite itself now runs on all cores of its machine.
 Limits: anything that needs material kept out of the repository (the transcription of the source's examples) cannot run there; the fidelity column is added afterwards from the downloaded parts. The runners have open internet, which the coordinator's workspace does not; downloading sources there is possible but each case needs its licence checked first.
 Decided by: owner (instruction); design by Claude.
+
+## D-021 · 2026-11-29 · What "similar in meaning" is, for real dictionary entries (definition; the cap is still open)
+Context: the tests count word pairs that are related in form AND similar in meaning. On invented lexicons similarity is given. For LSJ it has to be defined, and defined without looking at word forms or the rule list.
+Options considered: a hand-made list of meaning classes (needs a judgement per word); a language model's similarity score (opaque, a further dependency, hard to replicate); shared gloss words.
+Chosen: two entries are similar when their English glosses share a word that occurs in at most `cap` entries (`pregreek/meaning.py`). The cap does the work of a stop-word list without one. An entry with no English gloss takes the gloss words of what it is linked to, one step: the target of an "=" cross-reference, or the word a Greek-language gloss defines it by (22% of entries have no English gloss; many are exactly such pointers).
+How the cap will be chosen: from two numbers per candidate cap, both blind to word forms: how often two random entries count as similar, and how often pairs that LSJ itself equates (both having glosses of their own) are recognised. Measured by T-020; the choice is recorded separately.
+Revisit if: recall on LSJ's own equated pairs is poor at every cap with an acceptable random rate; then a second, stricter definition ("LSJ says so") may be needed beside it.
+Decided by: Claude under Level 2. Goes into the pre-registration, where the owner can change it before freeze.
+
+## D-022 · 2026-11-29 · Two more tables built twice: LSJ cross-references and Wiktionary labels
+Context: T-019 and T-021, each built by two agents that did not see each other's code.
+Outcome: after one round of adjudication both pairs are byte-identical (cross-references: 32,703 rows; labels: 15,289 LSJ entries). The comparison caught an error in MY card: I had described LSJ's comparison spelling as free of length marks; it keeps them, so about a thousand entries failed to join in both builds. Corrected in the card and the fixture; both builds re-run. It also caught one misreading of row order (build A) and one of capital letters (build B).
+Kept outside the repository: both tables. The cross-reference table is derived from LSJ (CC BY-SA) and could be committed later; the label table waits for the Wiktionary licence evidence.
+Decided by: Claude under Level 2.
+
+## D-023 · 2026-11-29 · PROPOSAL: use LSJ's own "equals" links as the list of variant pairs
+Context: two measurements of this round (`reports/meaning-001.md`, `reports/labels-001.md`).
+1. The shared-gloss-word rule (D-021) recognises 39% of the pairs LSJ itself equates (cap 400, both entries having glosses of their own; 45% with no cap at all), while 0.27% of random pairs count as similar. It works, but it misses more than half.
+2. Counting variant pairs inside a labelled group sees under a tenth of them, because the partner is almost never labelled.
+Proposed: turn the test round. Take as given the pairs that LSJ equates (11,543 resolved links; a judgement made by lexicographers decades before the rule list, and independent of it). For each labelled group take the links with at least one end in the group (1,209 for Pre-Greek, 1,340 for inherited). Ask: among those pairs, what share differs in a way the rule list describes, and by which rules? Compare the groups. The shared-gloss-word rule stays as a second, looser definition for a sensitivity check.
+What this gains: no chance-similarity noise to subtract, ten times the pairs, no dependence on the partner being labelled, and a per-rule comparison that leads directly to the "one source or several" question.
+What it costs or leaves open: "equals" also links plain synonyms, so pairs must first pass a neutral test of nearness in form that owes nothing to the rule list; dialect variants of inherited words will be in the comparison group and are the right contrast, but scope rules must say so; the Pre-Greek label's circularity is untouched. The contrast test built so far (D-017) would become the secondary analysis.
+Decided by: proposed by Claude. This changes the planned primary analysis before any real-data statistic exists; it is the owner's call.
+
+## D-024 · 2026-11-29 · Third red-team round accepted (R-003)
+Context: a separate agent attacked the set-counting contrast test, the stem-by-ending unit, the fairness of the cost-versus-fidelity study, the rule amendments and the parallel-run machinery (T-022).
+What it found, and what was done:
+- F1 (false alarm risk): the stem unit removes endings, not prefixes. The initial-vowel rules relate a word to the same word with a one-vowel prefix, so prefixed relatives count as variants. With such families at 15% against 5% the primary setting rejected in 60 of 60 synthetic lexicons; at 6% against 3% in 43 of 60. The study never tested this. Not repaired; it becomes a scope rule to design, and a reason to prefer D-023, where a word and its negated relative are never equated.
+- F2 (false alarm risk): the test compares numbers of SETS of variants, not shares of words that vary. One group with many doublets against another with few large sets, same share of varying words: 59 of 100 rejected. By design (D-017); now a stated condition, with set sizes per group to be reported.
+- F3, F4 (false alarm risk / limitation): a one-sound stem extension, and any family whose members differ by an alternation the rules express, cannot be told from variants. Inherent in the rule list; stated in the pre-registration.
+- F5, F7 (limitation): the citation ending hides stem changes (contracted verbs are 35% of LSJ verbs) and the study's lexicons rarely contain such cases; the study flattered the stem unit. Harder synthetic lexicons are queued.
+- F6 (limitation): power falls steeply with chance partners per word (0.76 at 0.19 partners, 0.18 at 0.77). The "under one chance partner" condition of D-017 is tightened to "under about 0.2".
+- F8 (limitation): of my two overrulings in D-018, removing the 1,100-rule schema was defensible but left the literal list without the equal-consonant alternation the source prints an example of; the 15 equal-consonant rules are promoted from extended to literal (third encoder pass). The aspiration rule stays out; one printed pair remains unreproduced, moderate confidence in the reading.
+- F9 (limitation): a merge could accept parts made from a different rule file, or a run missing its first part. Repaired: parts record hashes of their inputs and the merge checks the expected seed range; tested.
+Could not break: the contrast test's level at any density tried (0 of 100 at 1.5 chance partners per word); a sparse group against a dense one; the coverage figure of D-015.
+Decided by: Claude under Level 2.

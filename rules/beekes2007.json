@@ -3863,7 +3863,7 @@
     "s",
     "s"
    ],
-   "name": "x:6.2 a s s/ā s",
+   "name": "6.2 a s s/ā s",
    "position": "any",
    "right": [
     "ā",
@@ -3879,7 +3879,7 @@
     "l",
     "l"
    ],
-   "name": "x:6.2 a l l/ā l",
+   "name": "6.2 a l l/ā l",
    "position": "any",
    "right": [
     "ā",
@@ -3895,7 +3895,7 @@
     "m",
     "m"
    ],
-   "name": "x:6.2 a m m/ā m",
+   "name": "6.2 a m m/ā m",
    "position": "any",
    "right": [
     "ā",
@@ -3911,7 +3911,7 @@
     "n",
     "n"
    ],
-   "name": "x:6.2 a n n/ā n",
+   "name": "6.2 a n n/ā n",
    "position": "any",
    "right": [
     "ā",
@@ -3927,7 +3927,7 @@
     "r",
     "r"
    ],
-   "name": "x:6.2 a r r/ā r",
+   "name": "6.2 a r r/ā r",
    "position": "any",
    "right": [
     "ā",
@@ -3943,7 +3943,7 @@
     "s",
     "s"
    ],
-   "name": "x:6.2 i s s/ī s",
+   "name": "6.2 i s s/ī s",
    "position": "any",
    "right": [
     "ī",
@@ -3959,7 +3959,7 @@
     "l",
     "l"
    ],
-   "name": "x:6.2 i l l/ī l",
+   "name": "6.2 i l l/ī l",
    "position": "any",
    "right": [
     "ī",
@@ -3975,7 +3975,7 @@
     "m",
     "m"
    ],
-   "name": "x:6.2 i m m/ī m",
+   "name": "6.2 i m m/ī m",
    "position": "any",
    "right": [
     "ī",
@@ -3991,7 +3991,7 @@
     "n",
     "n"
    ],
-   "name": "x:6.2 i n n/ī n",
+   "name": "6.2 i n n/ī n",
    "position": "any",
    "right": [
     "ī",
@@ -4007,7 +4007,7 @@
     "r",
     "r"
    ],
-   "name": "x:6.2 i r r/ī r",
+   "name": "6.2 i r r/ī r",
    "position": "any",
    "right": [
     "ī",
@@ -4023,7 +4023,7 @@
     "s",
     "s"
    ],
-   "name": "x:6.2 u s s/ū s",
+   "name": "6.2 u s s/ū s",
    "position": "any",
    "right": [
     "ū",
@@ -4039,7 +4039,7 @@
     "l",
     "l"
    ],
-   "name": "x:6.2 u l l/ū l",
+   "name": "6.2 u l l/ū l",
    "position": "any",
    "right": [
     "ū",
@@ -4055,7 +4055,7 @@
     "m",
     "m"
    ],
-   "name": "x:6.2 u m m/ū m",
+   "name": "6.2 u m m/ū m",
    "position": "any",
    "right": [
     "ū",
@@ -4071,7 +4071,7 @@
     "n",
     "n"
    ],
-   "name": "x:6.2 u n n/ū n",
+   "name": "6.2 u n n/ū n",
    "position": "any",
    "right": [
     "ū",
@@ -4087,7 +4087,7 @@
     "r",
     "r"
    ],
-   "name": "x:6.2 u r r/ū r",
+   "name": "6.2 u r r/ū r",
    "position": "any",
    "right": [
     "ū",

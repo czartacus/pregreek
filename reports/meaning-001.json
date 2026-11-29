@@ -1,0 +1,1272 @@
+{
+ "settings": {
+  "entries_file": "/tmp/lsj_a/entries.csv",
+  "xrefs_file": "/tmp/xref_b/xrefs.csv",
+  "caps": [
+   "10",
+   "25",
+   "50",
+   "100",
+   "200",
+   "400",
+   "800",
+   "1600",
+   "none"
+  ],
+  "pairs": 2000000,
+  "seed": 1,
+  "entries_with_a_meaning_without_cap": 97344,
+  "same_random_pairs_for_every_cap": true,
+  "interval": "95% Wilson"
+ },
+ "caps": {
+  "10": {
+   "entries": 116497,
+   "with_own": 35193,
+   "inherited_eq": 4404,
+   "inherited_gloss": 631,
+   "without": 76269,
+   "by_entry_type": {
+    "gloss": {
+     "with_own": 159,
+     "inherited_eq": 67,
+     "inherited_gloss": 631,
+     "without": 3745
+    },
+    "main": {
+     "with_own": 35034,
+     "inherited_eq": 4337,
+     "inherited_gloss": 0,
+     "without": 72524
+    }
+   },
+   "by_pos": {
+    "adj": {
+     "with_own": 9723,
+     "inherited_eq": 953,
+     "inherited_gloss": 8,
+     "without": 19585
+    },
+    "adv": {
+     "with_own": 769,
+     "inherited_eq": 56,
+     "inherited_gloss": 2,
+     "without": 1453
+    },
+    "name": {
+     "with_own": 1176,
+     "inherited_eq": 83,
+     "inherited_gloss": 6,
+     "without": 1392
+    },
+    "noun": {
+     "with_own": 14469,
+     "inherited_eq": 2217,
+     "inherited_gloss": 11,
+     "without": 20995
+    },
+    "unknown": {
+     "with_own": 2468,
+     "inherited_eq": 516,
+     "inherited_gloss": 584,
+     "without": 12606
+    },
+    "verb": {
+     "with_own": 6588,
+     "inherited_eq": 579,
+     "inherited_gloss": 20,
+     "without": 20238
+    }
+   },
+   "random_pairs": 2000000,
+   "random_similar": 62,
+   "random_rate": 3.1e-05,
+   "random_rate_ci": [
+    2.418451821295753e-05,
+    3.973608842320043e-05
+   ],
+   "random_pairs_same_pos": 537285,
+   "random_similar_same_pos": 37,
+   "random_rate_same_pos": 6.886475520440735e-05,
+   "random_rate_same_pos_ci": [
+    4.996457364987002e-05,
+    9.491366094987106e-05
+   ],
+   "recall_pairs": 4913,
+   "recall_similar": 335,
+   "recall": 0.06818644412782414,
+   "recall_ci": [
+    0.061470132588514165,
+    0.07557749533771049
+   ],
+   "recall_see_pairs": 872,
+   "recall_see_similar": 30,
+   "recall_see": 0.034403669724770644,
+   "recall_see_ci": [
+    0.024203477308640097,
+    0.04868809248146276
+   ],
+   "dropped_examples": [
+    {
+     "word": "the",
+     "entries": 10343
+    },
+    {
+     "word": "with",
+     "entries": 6618
+    },
+    {
+     "word": "one",
+     "entries": 4301
+    },
+    {
+     "word": "for",
+     "entries": 3216
+    },
+    {
+     "word": "from",
+     "entries": 2199
+    },
+    {
+     "word": "mak",
+     "entries": 1868
+    },
+    {
+     "word": "out",
+     "entries": 1724
+    },
+    {
+     "word": "lik",
+     "entries": 1553
+    },
+    {
+     "word": "together",
+     "entries": 1450
+    },
+    {
+     "word": "not",
+     "entries": 1409
+    },
+    {
+     "word": "hav",
+     "entries": 1398
+    },
+    {
+     "word": "must",
+     "entries": 1396
+    },
+    {
+     "word": "and",
+     "entries": 1290
+    },
+    {
+     "word": "who",
+     "entries": 1201
+    },
+    {
+     "word": "off",
+     "entries": 1015
+    }
+   ]
+  },
+  "25": {
+   "entries": 116497,
+   "with_own": 54494,
+   "inherited_eq": 5285,
+   "inherited_gloss": 784,
+   "without": 55934,
+   "by_entry_type": {
+    "gloss": {
+     "with_own": 198,
+     "inherited_eq": 70,
+     "inherited_gloss": 784,
+     "without": 3550
+    },
+    "main": {
+     "with_own": 54296,
+     "inherited_eq": 5215,
+     "inherited_gloss": 0,
+     "without": 52384
+    }
+   },
+   "by_pos": {
+    "adj": {
+     "with_own": 15477,
+     "inherited_eq": 1169,
+     "inherited_gloss": 7,
+     "without": 13616
+    },
+    "adv": {
+     "with_own": 1130,
+     "inherited_eq": 64,
+     "inherited_gloss": 1,
+     "without": 1085
+    },
+    "name": {
+     "with_own": 1406,
+     "inherited_eq": 82,
+     "inherited_gloss": 6,
+     "without": 1163
+    },
+    "noun": {
+     "with_own": 20817,
+     "inherited_eq": 2505,
+     "inherited_gloss": 10,
+     "without": 14360
+    },
+    "unknown": {
+     "with_own": 3714,
+     "inherited_eq": 617,
+     "inherited_gloss": 730,
+     "without": 11113
+    },
+    "verb": {
+     "with_own": 11950,
+     "inherited_eq": 848,
+     "inherited_gloss": 30,
+     "without": 14597
+    }
+   },
+   "random_pairs": 2000000,
+   "random_similar": 231,
+   "random_rate": 0.0001155,
+   "random_rate_ci": [
+    0.0001015356621781532,
+    0.0001313846198553579
+   ],
+   "random_pairs_same_pos": 537285,
+   "random_similar_same_pos": 108,
+   "random_rate_same_pos": 0.00020101063681286468,
+   "random_rate_same_pos_ci": [
+    0.00016650981126725703,
+    0.00024265829694022258
+   ],
+   "recall_pairs": 4913,
+   "recall_similar": 729,
+   "recall": 0.14838184408711583,
+   "recall_ci": [
+    0.13871661861869905,
+    0.15859649815837057
+   ],
+   "recall_see_pairs": 872,
+   "recall_see_similar": 61,
+   "recall_see": 0.06995412844036697,
+   "recall_see_ci": [
+    0.054842829660927725,
+    0.08883780746047269
+   ],
+   "dropped_examples": [
+    {
+     "word": "the",
+     "entries": 10343
+    },
+    {
+     "word": "with",
+     "entries": 6618
+    },
+    {
+     "word": "one",
+     "entries": 4301
+    },
+    {
+     "word": "for",
+     "entries": 3216
+    },
+    {
+     "word": "from",
+     "entries": 2199
+    },
+    {
+     "word": "mak",
+     "entries": 1868
+    },
+    {
+     "word": "out",
+     "entries": 1724
+    },
+    {
+     "word": "lik",
+     "entries": 1553
+    },
+    {
+     "word": "together",
+     "entries": 1450
+    },
+    {
+     "word": "not",
+     "entries": 1409
+    },
+    {
+     "word": "hav",
+     "entries": 1398
+    },
+    {
+     "word": "must",
+     "entries": 1396
+    },
+    {
+     "word": "and",
+     "entries": 1290
+    },
+    {
+     "word": "who",
+     "entries": 1201
+    },
+    {
+     "word": "off",
+     "entries": 1015
+    }
+   ]
+  },
+  "50": {
+   "entries": 116497,
+   "with_own": 68509,
+   "inherited_eq": 5581,
+   "inherited_gloss": 851,
+   "without": 41556,
+   "by_entry_type": {
+    "gloss": {
+     "with_own": 210,
+     "inherited_eq": 75,
+     "inherited_gloss": 851,
+     "without": 3466
+    },
+    "main": {
+     "with_own": 68299,
+     "inherited_eq": 5506,
+     "inherited_gloss": 0,
+     "without": 38090
+    }
+   },
+   "by_pos": {
+    "adj": {
+     "with_own": 19664,
+     "inherited_eq": 1258,
+     "inherited_gloss": 9,
+     "without": 9338
+    },
+    "adv": {
+     "with_own": 1391,
+     "inherited_eq": 65,
+     "inherited_gloss": 1,
+     "without": 823
+    },
+    "name": {
+     "with_own": 1513,
+     "inherited_eq": 84,
+     "inherited_gloss": 6,
+     "without": 1054
+    },
+    "noun": {
+     "with_own": 24925,
+     "inherited_eq": 2557,
+     "inherited_gloss": 10,
+     "without": 10200
+    },
+    "unknown": {
+     "with_own": 4676,
+     "inherited_eq": 648,
+     "inherited_gloss": 790,
+     "without": 10060
+    },
+    "verb": {
+     "with_own": 16340,
+     "inherited_eq": 969,
+     "inherited_gloss": 35,
+     "without": 10081
+    }
+   },
+   "random_pairs": 2000000,
+   "random_similar": 599,
+   "random_rate": 0.0002995,
+   "random_rate_ci": [
+    0.00027645965726709427,
+    0.00032445991793935146
+   ],
+   "random_pairs_same_pos": 537285,
+   "random_similar_same_pos": 250,
+   "random_rate_same_pos": 0.00046530240002977933,
+   "random_rate_same_pos_ci": [
+    0.0004110986339319801,
+    0.0005266492214909766
+   ],
+   "recall_pairs": 4913,
+   "recall_similar": 1084,
+   "recall": 0.22063912070018318,
+   "recall_ci": [
+    0.2092644695997802,
+    0.23245029322310143
+   ],
+   "recall_see_pairs": 872,
+   "recall_see_similar": 112,
+   "recall_see": 0.12844036697247707,
+   "recall_see_ci": [
+    0.10785197801967226,
+    0.15228809245321775
+   ],
+   "dropped_examples": [
+    {
+     "word": "the",
+     "entries": 10343
+    },
+    {
+     "word": "with",
+     "entries": 6618
+    },
+    {
+     "word": "one",
+     "entries": 4301
+    },
+    {
+     "word": "for",
+     "entries": 3216
+    },
+    {
+     "word": "from",
+     "entries": 2199
+    },
+    {
+     "word": "mak",
+     "entries": 1868
+    },
+    {
+     "word": "out",
+     "entries": 1724
+    },
+    {
+     "word": "lik",
+     "entries": 1553
+    },
+    {
+     "word": "together",
+     "entries": 1450
+    },
+    {
+     "word": "not",
+     "entries": 1409
+    },
+    {
+     "word": "hav",
+     "entries": 1398
+    },
+    {
+     "word": "must",
+     "entries": 1396
+    },
+    {
+     "word": "and",
+     "entries": 1290
+    },
+    {
+     "word": "who",
+     "entries": 1201
+    },
+    {
+     "word": "off",
+     "entries": 1015
+    }
+   ]
+  },
+  "100": {
+   "entries": 116497,
+   "with_own": 80408,
+   "inherited_eq": 5698,
+   "inherited_gloss": 877,
+   "without": 29514,
+   "by_entry_type": {
+    "gloss": {
+     "with_own": 230,
+     "inherited_eq": 76,
+     "inherited_gloss": 877,
+     "without": 3419
+    },
+    "main": {
+     "with_own": 80178,
+     "inherited_eq": 5622,
+     "inherited_gloss": 0,
+     "without": 26095
+    }
+   },
+   "by_pos": {
+    "adj": {
+     "with_own": 23393,
+     "inherited_eq": 1320,
+     "inherited_gloss": 9,
+     "without": 5547
+    },
+    "adv": {
+     "with_own": 1664,
+     "inherited_eq": 59,
+     "inherited_gloss": 1,
+     "without": 556
+    },
+    "name": {
+     "with_own": 1578,
+     "inherited_eq": 81,
+     "inherited_gloss": 6,
+     "without": 992
+    },
+    "noun": {
+     "with_own": 27896,
+     "inherited_eq": 2559,
+     "inherited_gloss": 9,
+     "without": 7228
+    },
+    "unknown": {
+     "with_own": 5624,
+     "inherited_eq": 658,
+     "inherited_gloss": 815,
+     "without": 9077
+    },
+    "verb": {
+     "with_own": 20253,
+     "inherited_eq": 1021,
+     "inherited_gloss": 37,
+     "without": 6114
+    }
+   },
+   "random_pairs": 2000000,
+   "random_similar": 1504,
+   "random_rate": 0.000752,
+   "random_rate_ci": [
+    0.0007149560358358817,
+    0.0007909618011137862
+   ],
+   "random_pairs_same_pos": 537285,
+   "random_similar_same_pos": 580,
+   "random_rate_same_pos": 0.0010795015680690882,
+   "random_rate_same_pos_ci": [
+    0.0009951908646288364,
+    0.001170946544182201
+   ],
+   "recall_pairs": 4913,
+   "recall_similar": 1430,
+   "recall": 0.2910645226948911,
+   "recall_ci": [
+    0.2785296573463516,
+    0.30392586472118055
+   ],
+   "recall_see_pairs": 872,
+   "recall_see_similar": 171,
+   "recall_see": 0.19610091743119265,
+   "recall_see_ci": [
+    0.1711048978646413,
+    0.22376275236781498
+   ],
+   "dropped_examples": [
+    {
+     "word": "the",
+     "entries": 10343
+    },
+    {
+     "word": "with",
+     "entries": 6618
+    },
+    {
+     "word": "one",
+     "entries": 4301
+    },
+    {
+     "word": "for",
+     "entries": 3216
+    },
+    {
+     "word": "from",
+     "entries": 2199
+    },
+    {
+     "word": "mak",
+     "entries": 1868
+    },
+    {
+     "word": "out",
+     "entries": 1724
+    },
+    {
+     "word": "lik",
+     "entries": 1553
+    },
+    {
+     "word": "together",
+     "entries": 1450
+    },
+    {
+     "word": "not",
+     "entries": 1409
+    },
+    {
+     "word": "hav",
+     "entries": 1398
+    },
+    {
+     "word": "must",
+     "entries": 1396
+    },
+    {
+     "word": "and",
+     "entries": 1290
+    },
+    {
+     "word": "who",
+     "entries": 1201
+    },
+    {
+     "word": "off",
+     "entries": 1015
+    }
+   ]
+  },
+  "200": {
+   "entries": 116497,
+   "with_own": 87188,
+   "inherited_eq": 5724,
+   "inherited_gloss": 883,
+   "without": 22702,
+   "by_entry_type": {
+    "gloss": {
+     "with_own": 244,
+     "inherited_eq": 75,
+     "inherited_gloss": 883,
+     "without": 3400
+    },
+    "main": {
+     "with_own": 86944,
+     "inherited_eq": 5649,
+     "inherited_gloss": 0,
+     "without": 19302
+    }
+   },
+   "by_pos": {
+    "adj": {
+     "with_own": 25585,
+     "inherited_eq": 1337,
+     "inherited_gloss": 9,
+     "without": 3338
+    },
+    "adv": {
+     "with_own": 1837,
+     "inherited_eq": 65,
+     "inherited_gloss": 1,
+     "without": 377
+    },
+    "name": {
+     "with_own": 1630,
+     "inherited_eq": 80,
+     "inherited_gloss": 6,
+     "without": 941
+    },
+    "noun": {
+     "with_own": 29494,
+     "inherited_eq": 2546,
+     "inherited_gloss": 9,
+     "without": 5643
+    },
+    "unknown": {
+     "with_own": 6105,
+     "inherited_eq": 666,
+     "inherited_gloss": 820,
+     "without": 8583
+    },
+    "verb": {
+     "with_own": 22537,
+     "inherited_eq": 1030,
+     "inherited_gloss": 38,
+     "without": 3820
+    }
+   },
+   "random_pairs": 2000000,
+   "random_similar": 3129,
+   "random_rate": 0.0015645,
+   "random_rate_ci": [
+    0.001510674234198553,
+    0.0016202404815718178
+   ],
+   "random_pairs_same_pos": 537285,
+   "random_similar_same_pos": 1158,
+   "random_rate_same_pos": 0.002155280716937938,
+   "random_rate_same_pos_ci": [
+    0.0020347874014999055,
+    0.002282892922033286
+   ],
+   "recall_pairs": 4913,
+   "recall_similar": 1745,
+   "recall": 0.35518013433747203,
+   "recall_ci": [
+    0.3419161157349798,
+    0.3686704443732025
+   ],
+   "recall_see_pairs": 872,
+   "recall_see_similar": 233,
+   "recall_see": 0.2672018348623853,
+   "recall_see_ci": [
+    0.2388997374974633,
+    0.29754604739758805
+   ],
+   "dropped_examples": [
+    {
+     "word": "the",
+     "entries": 10343
+    },
+    {
+     "word": "with",
+     "entries": 6618
+    },
+    {
+     "word": "one",
+     "entries": 4301
+    },
+    {
+     "word": "for",
+     "entries": 3216
+    },
+    {
+     "word": "from",
+     "entries": 2199
+    },
+    {
+     "word": "mak",
+     "entries": 1868
+    },
+    {
+     "word": "out",
+     "entries": 1724
+    },
+    {
+     "word": "lik",
+     "entries": 1553
+    },
+    {
+     "word": "together",
+     "entries": 1450
+    },
+    {
+     "word": "not",
+     "entries": 1409
+    },
+    {
+     "word": "hav",
+     "entries": 1398
+    },
+    {
+     "word": "must",
+     "entries": 1396
+    },
+    {
+     "word": "and",
+     "entries": 1290
+    },
+    {
+     "word": "who",
+     "entries": 1201
+    },
+    {
+     "word": "off",
+     "entries": 1015
+    }
+   ]
+  },
+  "400": {
+   "entries": 116497,
+   "with_own": 89911,
+   "inherited_eq": 5739,
+   "inherited_gloss": 884,
+   "without": 19963,
+   "by_entry_type": {
+    "gloss": {
+     "with_own": 251,
+     "inherited_eq": 76,
+     "inherited_gloss": 884,
+     "without": 3391
+    },
+    "main": {
+     "with_own": 89660,
+     "inherited_eq": 5663,
+     "inherited_gloss": 0,
+     "without": 16572
+    }
+   },
+   "by_pos": {
+    "adj": {
+     "with_own": 26378,
+     "inherited_eq": 1330,
+     "inherited_gloss": 9,
+     "without": 2552
+    },
+    "adv": {
+     "with_own": 1915,
+     "inherited_eq": 68,
+     "inherited_gloss": 1,
+     "without": 296
+    },
+    "name": {
+     "with_own": 1646,
+     "inherited_eq": 80,
+     "inherited_gloss": 6,
+     "without": 925
+    },
+    "noun": {
+     "with_own": 30106,
+     "inherited_eq": 2564,
+     "inherited_gloss": 9,
+     "without": 5013
+    },
+    "unknown": {
+     "with_own": 6341,
+     "inherited_eq": 663,
+     "inherited_gloss": 821,
+     "without": 8349
+    },
+    "verb": {
+     "with_own": 23525,
+     "inherited_eq": 1034,
+     "inherited_gloss": 38,
+     "without": 2828
+    }
+   },
+   "random_pairs": 2000000,
+   "random_similar": 5387,
+   "random_rate": 0.0026935,
+   "random_rate_ci": [
+    0.0026226189007671928,
+    0.0027662914780045003
+   ],
+   "random_pairs_same_pos": 537285,
+   "random_similar_same_pos": 1998,
+   "random_rate_same_pos": 0.0037186967810379965,
+   "random_rate_same_pos_ci": [
+    0.0035594527922110175,
+    0.0038850373035827414
+   ],
+   "recall_pairs": 4913,
+   "recall_similar": 1916,
+   "recall": 0.38998575208630165,
+   "recall_ci": [
+    0.37643818530001844,
+    0.4037052240302312
+   ],
+   "recall_see_pairs": 872,
+   "recall_see_similar": 280,
+   "recall_see": 0.3211009174311927,
+   "recall_see_ci": [
+    0.2909542486275082,
+    0.3528168964149945
+   ],
+   "dropped_examples": [
+    {
+     "word": "the",
+     "entries": 10343
+    },
+    {
+     "word": "with",
+     "entries": 6618
+    },
+    {
+     "word": "one",
+     "entries": 4301
+    },
+    {
+     "word": "for",
+     "entries": 3216
+    },
+    {
+     "word": "from",
+     "entries": 2199
+    },
+    {
+     "word": "mak",
+     "entries": 1868
+    },
+    {
+     "word": "out",
+     "entries": 1724
+    },
+    {
+     "word": "lik",
+     "entries": 1553
+    },
+    {
+     "word": "together",
+     "entries": 1450
+    },
+    {
+     "word": "not",
+     "entries": 1409
+    },
+    {
+     "word": "hav",
+     "entries": 1398
+    },
+    {
+     "word": "must",
+     "entries": 1396
+    },
+    {
+     "word": "and",
+     "entries": 1290
+    },
+    {
+     "word": "who",
+     "entries": 1201
+    },
+    {
+     "word": "off",
+     "entries": 1015
+    }
+   ]
+  },
+  "800": {
+   "entries": 116497,
+   "with_own": 90496,
+   "inherited_eq": 5732,
+   "inherited_gloss": 884,
+   "without": 19385,
+   "by_entry_type": {
+    "gloss": {
+     "with_own": 252,
+     "inherited_eq": 76,
+     "inherited_gloss": 884,
+     "without": 3390
+    },
+    "main": {
+     "with_own": 90244,
+     "inherited_eq": 5656,
+     "inherited_gloss": 0,
+     "without": 15995
+    }
+   },
+   "by_pos": {
+    "adj": {
+     "with_own": 26537,
+     "inherited_eq": 1333,
+     "inherited_gloss": 9,
+     "without": 2390
+    },
+    "adv": {
+     "with_own": 1936,
+     "inherited_eq": 68,
+     "inherited_gloss": 1,
+     "without": 275
+    },
+    "name": {
+     "with_own": 1653,
+     "inherited_eq": 80,
+     "inherited_gloss": 6,
+     "without": 918
+    },
+    "noun": {
+     "with_own": 30197,
+     "inherited_eq": 2560,
+     "inherited_gloss": 9,
+     "without": 4926
+    },
+    "unknown": {
+     "with_own": 6405,
+     "inherited_eq": 662,
+     "inherited_gloss": 821,
+     "without": 8286
+    },
+    "verb": {
+     "with_own": 23768,
+     "inherited_eq": 1029,
+     "inherited_gloss": 38,
+     "without": 2590
+    }
+   },
+   "random_pairs": 2000000,
+   "random_similar": 8675,
+   "random_rate": 0.0043375,
+   "random_rate_ci": [
+    0.004247370102515844,
+    0.004429533960909677
+   ],
+   "random_pairs_same_pos": 537285,
+   "random_similar_same_pos": 3328,
+   "random_rate_same_pos": 0.006194105549196423,
+   "random_rate_same_pos_ci": [
+    0.005987816661613642,
+    0.006407455573592683
+   ],
+   "recall_pairs": 4913,
+   "recall_similar": 2020,
+   "recall": 0.41115408100956646,
+   "recall_ci": [
+    0.39746998159682456,
+    0.42497700854684595
+   ],
+   "recall_see_pairs": 872,
+   "recall_see_similar": 299,
+   "recall_see": 0.34288990825688076,
+   "recall_see_ci": [
+    0.3121351204425682,
+    0.3750228723191168
+   ],
+   "dropped_examples": [
+    {
+     "word": "the",
+     "entries": 10343
+    },
+    {
+     "word": "with",
+     "entries": 6618
+    },
+    {
+     "word": "one",
+     "entries": 4301
+    },
+    {
+     "word": "for",
+     "entries": 3216
+    },
+    {
+     "word": "from",
+     "entries": 2199
+    },
+    {
+     "word": "mak",
+     "entries": 1868
+    },
+    {
+     "word": "out",
+     "entries": 1724
+    },
+    {
+     "word": "lik",
+     "entries": 1553
+    },
+    {
+     "word": "together",
+     "entries": 1450
+    },
+    {
+     "word": "not",
+     "entries": 1409
+    },
+    {
+     "word": "hav",
+     "entries": 1398
+    },
+    {
+     "word": "must",
+     "entries": 1396
+    },
+    {
+     "word": "and",
+     "entries": 1290
+    },
+    {
+     "word": "who",
+     "entries": 1201
+    },
+    {
+     "word": "off",
+     "entries": 1015
+    }
+   ]
+  },
+  "1600": {
+   "entries": 116497,
+   "with_own": 90648,
+   "inherited_eq": 5732,
+   "inherited_gloss": 884,
+   "without": 19233,
+   "by_entry_type": {
+    "gloss": {
+     "with_own": 252,
+     "inherited_eq": 76,
+     "inherited_gloss": 884,
+     "without": 3390
+    },
+    "main": {
+     "with_own": 90396,
+     "inherited_eq": 5656,
+     "inherited_gloss": 0,
+     "without": 15843
+    }
+   },
+   "by_pos": {
+    "adj": {
+     "with_own": 26616,
+     "inherited_eq": 1334,
+     "inherited_gloss": 9,
+     "without": 2310
+    },
+    "adv": {
+     "with_own": 1945,
+     "inherited_eq": 68,
+     "inherited_gloss": 1,
+     "without": 266
+    },
+    "name": {
+     "with_own": 1654,
+     "inherited_eq": 80,
+     "inherited_gloss": 6,
+     "without": 917
+    },
+    "noun": {
+     "with_own": 30202,
+     "inherited_eq": 2560,
+     "inherited_gloss": 9,
+     "without": 4921
+    },
+    "unknown": {
+     "with_own": 6426,
+     "inherited_eq": 659,
+     "inherited_gloss": 821,
+     "without": 8268
+    },
+    "verb": {
+     "with_own": 23805,
+     "inherited_eq": 1031,
+     "inherited_gloss": 38,
+     "without": 2551
+    }
+   },
+   "random_pairs": 2000000,
+   "random_similar": 13922,
+   "random_rate": 0.006961,
+   "random_rate_ci": [
+    0.006846716793632421,
+    0.007077177191745242
+   ],
+   "random_pairs_same_pos": 537285,
+   "random_similar_same_pos": 6055,
+   "random_rate_same_pos": 0.011269624128721257,
+   "random_rate_same_pos_ci": [
+    0.010990844255698094,
+    0.01155539256159701
+   ],
+   "recall_pairs": 4913,
+   "recall_similar": 2073,
+   "recall": 0.42194178709546104,
+   "recall_ci": [
+    0.4081982537228029,
+    0.43580729202770724
+   ],
+   "recall_see_pairs": 872,
+   "recall_see_similar": 318,
+   "recall_see": 0.3646788990825688,
+   "recall_see_ci": [
+    0.33338917196146284,
+    0.3971556685194045
+   ],
+   "dropped_examples": [
+    {
+     "word": "the",
+     "entries": 10343
+    },
+    {
+     "word": "with",
+     "entries": 6618
+    },
+    {
+     "word": "one",
+     "entries": 4301
+    },
+    {
+     "word": "for",
+     "entries": 3216
+    },
+    {
+     "word": "from",
+     "entries": 2199
+    },
+    {
+     "word": "mak",
+     "entries": 1868
+    },
+    {
+     "word": "out",
+     "entries": 1724
+    }
+   ]
+  },
+  "none": {
+   "entries": 116497,
+   "with_own": 90729,
+   "inherited_eq": 5731,
+   "inherited_gloss": 884,
+   "without": 19153,
+   "by_entry_type": {
+    "gloss": {
+     "with_own": 252,
+     "inherited_eq": 76,
+     "inherited_gloss": 884,
+     "without": 3390
+    },
+    "main": {
+     "with_own": 90477,
+     "inherited_eq": 5655,
+     "inherited_gloss": 0,
+     "without": 15763
+    }
+   },
+   "by_pos": {
+    "adj": {
+     "with_own": 26669,
+     "inherited_eq": 1333,
+     "inherited_gloss": 9,
+     "without": 2258
+    },
+    "adv": {
+     "with_own": 1946,
+     "inherited_eq": 68,
+     "inherited_gloss": 1,
+     "without": 265
+    },
+    "name": {
+     "with_own": 1661,
+     "inherited_eq": 80,
+     "inherited_gloss": 6,
+     "without": 910
+    },
+    "noun": {
+     "with_own": 30209,
+     "inherited_eq": 2560,
+     "inherited_gloss": 9,
+     "without": 4914
+    },
+    "unknown": {
+     "with_own": 6431,
+     "inherited_eq": 659,
+     "inherited_gloss": 821,
+     "without": 8263
+    },
+    "verb": {
+     "with_own": 23813,
+     "inherited_eq": 1031,
+     "inherited_gloss": 38,
+     "without": 2543
+    }
+   },
+   "random_pairs": 2000000,
+   "random_similar": 59470,
+   "random_rate": 0.029735,
+   "random_rate_ci": [
+    0.029500498605509087,
+    0.029971307894653423
+   ],
+   "random_pairs_same_pos": 537285,
+   "random_similar_same_pos": 18343,
+   "random_rate_same_pos": 0.03414016769498497,
+   "random_rate_same_pos_ci": [
+    0.03365793692181191,
+    0.03462905999255208
+   ],
+   "recall_pairs": 4913,
+   "recall_similar": 2203,
+   "recall": 0.44840219824954203,
+   "recall_ci": [
+    0.4345413219936787,
+    0.4623436997736077
+   ],
+   "recall_see_pairs": 872,
+   "recall_see_similar": 350,
+   "recall_see": 0.4013761467889908,
+   "recall_see_ci": [
+    0.36934287021445356,
+    0.4342745558987209
+   ],
+   "dropped_examples": []
+  }
+ }
+}
