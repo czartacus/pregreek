@@ -1,9 +1,9 @@
-# Status · 2026-11-29 (fifth round)
+# Status · 2026-11-29 (sixth round)
 
 ## Done criteria
 - [x] 1 Lexicon table: LSJ ingested twice independently, byte-identical. Now with two companion tables, each also built twice: LSJ's own cross-references (32,703 rows) and etymology labels from Wiktionary joined to LSJ (15,289 entries).
 - [x] 2 Rule set encoded and signed off, in the limited sense of D-012. Amended again after the third red-team round (D-024).
-- [ ] 3 Pre-registration frozen. Two definitions measured this round (meaning similarity, group labels). The primary design is now an open question for the owner (D-023).
+- [ ] 3 Pre-registration frozen. Meaning similarity and group labels are measured; the candidate primary design (D-023) is defined and calibrated on synthetic lexicons (D-025, D-026). The owner's choice among the designs is still open.
 - [ ] 4 Calibrated harness. Third red-team round done: the contrast test held its level at every density tried, but the stem unit lets word-building prefixes and some suffixes pass as variants.
 - [ ] 5 Results, blind replication, red team on results. Not started; no statistic on rule-related pairs of real words has been computed.
 - [ ] 6 Write-up. Not started.
@@ -16,28 +16,32 @@
 - **Third red-team round** (T-022, `redteam/R-003.md`), dispositions in D-024. Main result: under the proposed primary setting a word and its relative with a one-vowel prefix count as variants; if such families are unevenly spread the test fires in 72% to 100% of synthetic lexicons.
 - **Merge machinery hardened** after the red team showed a merged study could mix parts made from different inputs: each part now records hashes of the rule file, sound profile and code.
 
+- **Sixth round: the equated-pairs analysis built and calibrated** (`pregreek/equated.py`, T-023, `reports/equated-calibration-001-reading.md`): 400 synthetic lexicons per scenario at the real group sizes, on GitHub Actions. It holds its level in five of seven no-difference situations. Its per-word test is fooled when one group merely has more near variants of any kind (the literal rule list "describes" 15% of arbitrary one-sound differences); requiring both of its tests removes that. It is not neutral to the number of variants per word (23% rejections); a repair is queued. Power with both tests required: about 50% for 8% against 4%, about 80% for 10% against 5%.
+- **Feasibility on the real tables, without the rule list** (`reports/equated-plumbing-001.md`): 243 Pre-Greek and 299 inherited units have a near variant. Disclosure: this showed that the two groups have near variants equally often (16% and 15%).
+- **Cost-versus-fidelity study rerun** with the amended rule list (`reports/permissiveness-003.md`): same picture.
+
 ## Activity that did NOT move a criterion
 - My first card for the label join described LSJ's comparison spelling wrongly; both builds had to be re-run. The double build caught it.
 
 ## Decisions made without the owner
-D-021 (definition of meaning similarity), D-022 (two tables accepted), D-024 (red-team dispositions, rule promotion). D-023 is a proposal.
+D-021 (definition of meaning similarity), D-022 (two tables accepted), D-024 (red-team dispositions, rule promotion), D-025 (candidate analysis defined; one real-data count disclosed), D-026 (reading of its calibration). D-023 is a proposal.
 
 ## Assumptions made (correct me if wrong)
 - A label attaches to an LSJ entry when spelling (without accents and length marks) and capitalisation match; homographs share labels.
 - Labels are not passed along LSJ's "equals" links, because those also join plain synonyms.
 
 ## Waiting for the owner: nothing here blocks the queue
-1. **Primary design (D-023).** (a) Recommended: take the pairs LSJ itself equates as the list of variant pairs, and ask, per group, what share differs in a way the rule list describes and by which rules; the within-group contrast test becomes secondary. (b) Keep the within-group contrast test as primary and accept that it sees under a tenth of the pairs. (c) Both as co-primary, with a correction for two tests.
+1. **Primary design (D-023, now with calibration).** (a) Recommended: take the pairs LSJ itself equates as the list of variant pairs; claim support only if BOTH of its tests reject (more such variants per word, and a larger share of the variants); the within-group contrast test becomes secondary. (b) Keep the within-group contrast test as primary and accept that it sees under a tenth of the pairs. (c) Both as co-primary, with a correction for two tests.
 2. **Which word group stands for "alleged substrate" (pre-registration item 9).** (a) Wiktionary's Pre-Greek label (1,619 entries; follows the author whose rules are being tested, so partly circular). (b) Unknown or uncertain etymology (1,018; less circular, noisier). (c) Recommended: (a) as primary with (b) reported beside it, and the circularity stated with every result.
 3. **How the rules are applied (D-019, from the fourth round).** Recommended: stem by ending, literal rules, one rule at a time.
 4. **Repository licence.** Recommended: CC BY-SA 4.0 for data and reports, MIT for code.
 5. **Wiktionary copyright page**: the fetch still needs an in-app approval.
 
 ## Next most valuable step
-If the owner accepts D-023: define the neutral test of nearness in form and the scope rules, plant "equals" links in the synthetic lexicons, and calibrate the new primary analysis there before anything real is counted.
+Make the equated-pairs analysis neutral to the number of variants per word (judge each unit on one near link drawn at random), add the missing reverse scenario, and send it to a fourth red-team round.
 
 ## Queue:
-1. Design and calibrate the D-023 analysis on synthetic lexicons with planted links (criteria 3, 4). Heavy runs on Actions.
+1. Equated-pairs analysis: one-link-per-unit variant, reverse scenario, recalibration on Actions, fourth red-team round (criteria 3, 4).
 2. Scope rules: prefixes and one-sound suffixes (R-003 F1, F3), dialect-marked forms, names, spellings; part of speech in the strata (criterion 3).
 3. Harder synthetic lexicons: prefixed and suffixed families, contracted verbs, hidden stems (R-003 F5, F7) (criterion 4).
 4. Pass Wiktionary labels to its own alternative-form records (1,858), built twice (criterion 1).
