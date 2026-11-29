@@ -9,22 +9,24 @@ Three units of comparison were tried: whole words; words with up to three final 
 
 ## What came out
 
-Numbers from the second run, `reports/permissiveness-002.md`: 120 lexicons per scenario and all twelve settings, computed in 20 parallel parts on GitHub Actions (D-020). The first 30 lexicons are the ones of the first run and give identical numbers.
+Numbers from the third run, `reports/permissiveness-003.md`: 120 lexicons per scenario, all twelve settings, computed in 20 parallel parts on GitHub Actions with the rule list as amended on 2026-11-29 (160 literal rules, 132 extended). The second run (`-002`, 145 literal rules) gave the same picture.
 
 | Way of applying the rules | Unrelated pairs tied together, per 1,000 words | Planted variants recognised | Word-family pairs counted as variants | False alarms when the labelled group only has more word families | False alarms: nothing planted / equal rates | Power, 3% of labelled words have a variant (95% interval) | Author's own example pairs reproduced |
 |---|---|---|---|---|---|---|---|
-| whole words, literal, k=1 | 51 | 30% | 12% | 47% | 1% / 1% | 78% (70–85) | 30% |
-| whole words, literal, k=2 | 280 | 43% | 12% | 43% | 2% / 2% | 81% (73–87) | 40% |
-| whole words, all, k=1 | 62 | 36% | 16% | 61% | 1% / 3% | 82% (75–88) | 36% |
+| whole words, literal, k=1 | 51 | 31% | 12% | 47% | 1% / 1% | 78% (70–85) | 31% |
+| whole words, literal, k=2 | 280 | 43% | 12% | 43% | 2% / 2% | 80% (72–86) | 41% |
+| whole words, all, k=1 | 62 | 36% | 16% | 61% | 1% / 3% | 83% (76–89) | 36% |
 | whole words, all, k=2 | 482 | 55% | 43% | 96% | 1% / 5% | 87% (79–92) | 49% |
-| trim3, literal, k=1 | 3,985 | 61% | 2% | 2% | 2% / 1% | 57% (49–66) | 48% |
+| trim3, literal, k=1 | 3,985 | 61% | 2% | 2% | 2% / 2% | 57% (49–66) | 48% |
 | trim3, literal, k=2 | 15,349 | 75% | 2% | 0% | 0% / 1% | 32% (24–40) | 62% |
-| trim3, all, k=1 | 4,853 | 72% | 3% | 2% | 2% / 3% | 62% (54–71) | 56% |
-| trim3, all, k=2 | 25,866 | 90% | 3% | 0% | 0% / 2% | 30% (23–39) | 74% |
+| trim3, all, k=1 | 4,853 | 72% | 3% | 2% | 2% / 2% | 62% (54–71) | 56% |
+| trim3, all, k=2 | 25,866 | 90% | 3% | 0% | 0% / 3% | 29% (22–38) | 74% |
 | ending, literal, k=1 | 372 | 62% | 0% | 2% | 2% / 3% | 94% (88–97) | 37% |
 | ending, literal, k=2 | 1,679 | 79% | 0% | 2% | 2% / 2% | 85% (78–90) | 50% |
-| ending, all, k=1 | 451 | 77% | 1% | 3% | 2% / 2% | 98% (93–99) | 44% |
+| ending, all, k=1 | 451 | 77% | 1% | 3% | 2% / 2% | 97% (92–99) | 44% |
 | ending, all, k=2 | 2,865 | 99% | 1% | 1% | 2% / 2% | 88% (80–92) | 62% |
+
+Read with the third red-team round in mind (`redteam/R-003.md`): the families in this study differ only in their ENDING. Families that differ by a one-vowel prefix or a one-sound suffix do pass as variants under the stem-by-ending unit, and the study did not contain them.
 
 ## What it means
 1. **Whole-word comparison is unsafe.** The rule list contains alternations that also connect ordinary Greek endings. A group that merely has more word families (same stem, different ending) is then reported as richer in variants in 43% to 96% of lexicons. It also cannot see a variant whose ending differs.

@@ -18,6 +18,11 @@ name: study
 on:
   workflow_dispatch:
     inputs:
+      tool:
+        description: "Which study to run"
+        type: choice
+        options: ["permissiveness", "equated_study"]
+        default: "permissiveness"
       parts:
         description: "Parallel parts (1 to 20)"
         default: "20"
@@ -28,7 +33,7 @@ on:
         description: "Labelled base words per lexicon"
         default: "300"
       n_unflagged:
-        description: "Other base words per lexicon"
+        description: "Other base words per lexicon (for equated_study: comparison-group words)"
         default: "1200"
       skip:
         description: "Settings to leave out, separated by spaces"
@@ -40,6 +45,7 @@ permissions:
   contents: read
 
 env:
+  TOOL: ${{ inputs.tool || 'permissiveness' }}
   PARTS: ${{ inputs.parts || '20' }}
   SEEDS_PER_PART: ${{ inputs.seeds_per_part || '6' }}
   N_FLAGGED: ${{ inputs.n_flagged || '300' }}
@@ -83,9 +89,17 @@ jobs:
           first=$(( PART * SEEDS_PER_PART ))
           skip_args=()
           if [ -n "$SKIP" ]; then read -r -a names <<< "$SKIP"; skip_args=(--skip "${names[@]}"); fi
-          python -m tools.permissiveness --first-seed "$first" --seeds "$SEEDS_PER_PART" \
-            --n-flagged "$N_FLAGGED" --n-unflagged "$N_UNFLAGGED" --jobs "$(nproc)" \
-            "${skip_args[@]}" --raw-out "raw-$PART.json"
+          case "$TOOL" in
+            permissiveness)
+              python -m tools.permissiveness --first-seed "$first" --seeds "$SEEDS_PER_PART" \
+                --n-flagged "$N_FLAGGED" --n-unflagged "$N_UNFLAGGED" --jobs "$(nproc)" \
+                "${skip_args[@]}" --raw-out "raw-$PART.json" ;;
+            equated_study)
+              python -m tools.equated_study --first-seed "$first" --seeds "$SEEDS_PER_PART" \
+                --n-flagged "$N_FLAGGED" --n-control "$N_UNFLAGGED" --n-unlabelled 500 \
+                --jobs "$(nproc)" --raw-out "raw-$PART.json" ;;
+            *) echo "unknown tool: $TOOL"; exit 1 ;;
+          esac
       - uses: actions/upload-artifact@v4
         with:
           name: raw-${{ matrix.part }}
@@ -111,15 +125,16 @@ jobs:
           merge-multiple: true
       - name: Merge the parts
         run: |
-          python -m tools.permissiveness --merge raw/raw-*.json --expect-first-seed 0 \
-            --expect-seeds "$(( PARTS * SEEDS_PER_PART ))" --out permissiveness.json --md permissiveness.md
-          cat permissiveness.md >> "$GITHUB_STEP_SUMMARY"
+          case "$TOOL" in permissiveness|equated_study) ;; *) echo "unknown tool: $TOOL"; exit 1 ;; esac
+          python -m "tools.$TOOL" --merge raw/raw-*.json --expect-first-seed 0 \
+            --expect-seeds "$(( PARTS * SEEDS_PER_PART ))" --out "$TOOL.json" --md "$TOOL.md"
+          cat "$TOOL.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: study-result
           path: |
-            permissiveness.json
-            permissiveness.md
+            ${{ env.TOOL }}.json
+            ${{ env.TOOL }}.md
             raw/
       - name: Publish the result to a branch
         # The coordinator's workspace can reach GitHub but not the artifact store,
@@ -128,7 +143,7 @@ jobs:
           DEST: results/run-${{ env.SOURCE_RUN }}
         run: |
           mkdir -p "/tmp/out/study-$SOURCE_RUN"
-          cp -r permissiveness.json permissiveness.md raw "/tmp/out/study-$SOURCE_RUN/"
+          cp -r "$TOOL.json" "$TOOL.md" raw "/tmp/out/study-$SOURCE_RUN/"
           git switch --orphan "$DEST"
           git clean -fdxq
           cp -r /tmp/out/. .
